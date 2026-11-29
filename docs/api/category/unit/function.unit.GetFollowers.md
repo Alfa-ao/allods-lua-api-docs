@@ -6,7 +6,7 @@ description: Возвращает список юнитов, подчинённ�
 
 Возвращает список юнитов, подчинённых персонажу (петы, ассистенты, турель и т.п.).
 
-[<Badge type="warning" text="17.0.01.43" />](/index.md#17.0.0-unit.GetFollowers)
+[<Badge type="warning" text="17.0.01.43" />](/changelog/17.0.0.md#17.0.0-unit.GetFollowers)
 
 ## Описание
 

@@ -1583,9 +1583,14 @@ EVENT_AVATAR_WALK_MODE_CHANGED
 
 ### Описание
 
+::: danger Удалено
+
+<Badge type="danger" text="18.0.0" />
+
 ```
 EVENT_AVATAR_WARRIOR_COMBAT_ADVANTAGE_CHANGED
 ```
+:::
 
 Событие присылается каждый раз, когда у основного игрока-воина (Warrior) меняется боевой дух. Уведомляет об изменении боевого духа воина.
 

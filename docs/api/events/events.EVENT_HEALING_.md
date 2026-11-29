@@ -2,9 +2,9 @@
 
 ### Описание
 
-::: danger Deprecated
+::: danger Удалено
 
-[<Badge type="warning" text="^18.0.0" />](/index.md#18.0.0-EVENT_*) <Badge type="tip" text="Pre-Release" />
+[<Badge type="danger" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
 
 ```
 EVENT_HEALING_RECEIVED

@@ -6,12 +6,10 @@ description: Поведение, параметры и возвращаемые 
 
 Поведение, параметры и возвращаемые значения идентичны [TextView:GetTextStyle](/api/category/widget/TextView/method.GetTextStyle.md)
 
-## Описание
+[<Badge type="success" text="17.0.01.46" />](/changelog/17.0.0.md#17.0.0-Widget-TextStyle)
 
-::: success VERSION: [<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-Widget-TextStyle) <Badge type="warning" text="Process" />
-Новая API
+## Описание
 
 ```lua
 ButtonSafe:GetTextStyle()
 ```
-:::

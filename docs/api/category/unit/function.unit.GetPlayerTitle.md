@@ -1,41 +1,44 @@
 ---
-description: Возвращает все возможные титулы игрока.
+description: Возвращает титул игрока.
 ---
 
-# unit.GetPlayerTitles
+# unit.GetPlayerTitle
 
-Возвращает все возможные титулы игрока.
+Возвращает титул игрока.
 
 ## Описание
 
-```lua
-unit.GetPlayerTitles( unitId: ObjectId ): table | nil
-```
+::: danger Удалено
 
-Функция извлекает и возвращает набор всех возможных титулов игрока.
+<Badge type="danger" text="18.0.0" />
+
+```lua
+unit.GetPlayerTitle( unitId: ObjectId ): table | nil
+```
+:::
+
+Функция извлекает и возвращает информацию о титуле игрока по идентификатору юнита. Если получить информацию не удалось, возвращается `nil`.
 
 ## Список параметров
 
-- **`unitId`** `(ObjectId)` - идентификатор юнита.
+- **`unitId`** `(ObjectId)` - Идентификатор юнита. Не может быть `nil`.
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil` - набор (индексируется с `1`) таблиц с полями:
+Возвращает `table` | `nil` - таблица с информацией о титуле юнита или `nil`, если информация недоступна.
 
-- **`name`** `(WString)` - титул юнита.
+- **`name`** `(WString)` - Титул юнита.
 
-- **`id`** `(ObjectId)` - идентификатор титула.
-
-или `nil`, если получить информацию не удалось.
+- **`id`** `(ObjectId)` - Идентификатор титула.
 
 ## Примеры
 
-### Получение и вывод титулов игрока
+### Получение и вывод титула игрока
 
 ```lua
-local titles = unit.GetPlayerTitles( unitId )
-if titles then
-    LogInfo( titles )
+local title = unit.GetPlayerTitle( unitId )
+if title then
+    LogInfo( title.name )
 end
 ```
 

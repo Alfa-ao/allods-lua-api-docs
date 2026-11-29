@@ -1,6 +1,6 @@
 ## EVENT_PARTY_MEMBER_ACTIVE_PET_CHANGED
 
-[<Badge type="warning" text="17.0.01.43" />](/index.md#17.0.0-..._MEMBER_ACTIVE_PET_CHANGED)
+[<Badge type="warning" text="17.0.01.43" />](/changelog/17.0.0.md#17.0.0-..._MEMBER_ACTIVE_PET_CHANGED)
 
 ### Описание
 

@@ -6,7 +6,7 @@ description: Находится ли указанный игрок или нае
 
 Находится ли указанный игрок или наемник-NPC в группе главного игрока.
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ## Описание
 

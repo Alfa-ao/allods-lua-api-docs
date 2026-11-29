@@ -6,7 +6,7 @@ description: Возвращает текущее и максимально до�
 
 Возвращает текущее и максимально допустимое количество заданий в журнале заданий.
 
-[<Badge type="warning" text="17.0.01.23" />](/index.md#17.0.0-avatar.GetQuestsLimit)
+[<Badge type="warning" text="17.0.01.23" />](/changelog/17.0.0.md#17.0.0-avatar.GetQuestsLimit)
 
 ## Описание
 

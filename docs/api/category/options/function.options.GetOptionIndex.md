@@ -6,17 +6,13 @@ description: Возвращает номер варианта опции (baseIn
 
 Возвращает номер варианта опции (baseIndex).
 
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-options.IsOptionEnabled)
+
 ## Описание
-
-::: success VERSION: [<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-options.IsOptionEnabled) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-options.IsOptionEnabled) <Badge type="warning" text="Process" />
-
-Новая API.
 
 ```lua
 options.GetOptionIndex( id: ObjectId | string ): number
 ```
-
-:::
 
 Функция возвращает номер варианта опции (baseIndex).
 
@@ -37,7 +33,7 @@ options.GetOptionIndex( id: ObjectId | string ): number
 ### Проверка номера варианта опции
 
 ```lua
-if options.GetOptionIndex( id ) == 2 then
+if options.GetOptionIndex( id ) == 2 then -- (HELP) 2 ?
     -- ...
 end
 ```
@@ -45,5 +41,5 @@ end
 ## Смотрите также
 
 - [options.IsOptionEnabled](/api/category/options/function.options.IsOptionEnabled.md)
-- [UI_OPTION_DATA_*](index.md)
+- [UI_OPTION_DATA_*] (HELP)
 - [options.GetOptionInfo](/api/category/options/function.options.GetOptionInfo.md)

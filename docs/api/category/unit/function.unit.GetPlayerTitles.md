@@ -1,43 +1,49 @@
 ---
-description: Возвращает новый экземпляр ValuedObject по имени игрока.
+description: Возвращает все возможные титулы игрока.
 ---
 
-# unit.GetPlayerValuedObject
+# unit.GetPlayerTitles
 
-Возвращает новый экземпляр ValuedObject по имени игрока.
+Возвращает все возможные титулы игрока.
 
 ## Описание
 
+::: danger Удалено
+
+<Badge type="danger" text="18.0.0" />
+
 ```lua
-unit.GetPlayerValuedObject( name: WString, shardName: WString, uniqueId: WString ): ValuedObject
+unit.GetPlayerTitles( unitId: ObjectId ): table | nil
 ```
-
-Функция формирует и возвращает новый экземпляр `ValuedObject`. Тип объекта устанавливается в `VAL_OBJ_TYPE_PLAYER`. Текстовое представление содержит имя игрока, изображение отсутствует, а в качестве идентификатора `(Id)` выступает имя игрока `(WString)`.
-
-::: warning Замечание
-Поскольку `ValuedObject` является userdata, Lua работает с ними по ссылке, а не по значению.
 :::
+
+Функция извлекает и возвращает набор всех возможных титулов игрока.
 
 ## Список параметров
 
-- **`name`** `(WString)` - Имя персонажа.
-
-- **`shardName`** `(WString)` - Имя шарда персонажа. Параметр является необязательным. Значение упаковывается в `ValuedObject` и может быть извлечено с помощью `GetShardName`.
-
-- **`uniqueId`** `(WString)` - Уникальный идентификатор персонажа. Параметр является необязательным. Значение аналогично извлекается с помощью метода `GetId`.
+- **`unitId`** `(ObjectId)` - идентификатор юнита.
 
 ## Возвращаемые значения
 
-Возвращает `ValuedObject` - новый экземпляр `ValuedObject`.
+Возвращает `table` | `nil` - набор (индексируется с `1`) таблиц с полями:
+
+- **`name`** `(WString)` - титул юнита.
+
+- **`id`** `(ObjectId)` - идентификатор титула.
+
+или `nil`, если получить информацию не удалось.
 
 ## Примеры
 
-### Получение объекта игрока
+### Получение и вывод титулов игрока
 
 ```lua
-local valuedObject = unit.GetPlayerValuedObject( playerName, playerShardName )
+local titles = unit.GetPlayerTitles( unitId )
+if titles then
+    LogInfo( titles )
+end
 ```
 
 ## Смотрите также
 
-- [GetShardName](/api/category/ValuedObject/method.GetShardName.md)
+- [EVENT_PLAYER_TITLE_CHANGED](/api/events/events.EVENT_PLAYER_.md#event-player-title-changed)

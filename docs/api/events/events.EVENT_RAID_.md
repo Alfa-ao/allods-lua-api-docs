@@ -243,7 +243,7 @@ EVENT_RAID_LEADER_CHANGED
 
 ## EVENT_RAID_LEADER_HELPER_CHANGED
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 
@@ -262,7 +262,7 @@ EVENT_RAID_LEADER_HELPER_CHANGED
 
 ## EVENT_RAID_LOOT_MASTER_CHANGED
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 
@@ -281,7 +281,7 @@ EVENT_RAID_LOOT_MASTER_CHANGED
 
 ## EVENT_RAID_MEMBER_ACTIVE_PET_CHANGED
 
-[<Badge type="success" text="17.0.01.43" />](/index.md#17.0.0-..._MEMBER_ACTIVE_PET_CHANGED)
+[<Badge type="success" text="17.0.01.43" />](/changelog/17.0.0.md#17.0.0-..._MEMBER_ACTIVE_PET_CHANGED)
 
 ### Описание
 
@@ -307,7 +307,7 @@ EVENT_RAID_MEMBER_ACTIVE_PET_CHANGED
 
 ## EVENT_RAID_MEMBER_ADDED
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 
@@ -327,7 +327,7 @@ EVENT_RAID_MEMBER_ADDED
 
 ## EVENT_RAID_MEMBER_CHANGED
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 
@@ -367,7 +367,7 @@ EVENT_RAID_MEMBER_POSITION_UPDATED
 
 ## EVENT_RAID_MEMBER_REMOVED
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 

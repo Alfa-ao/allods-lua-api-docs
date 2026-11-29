@@ -6,7 +6,7 @@ description: Определяет, связан ли объект с авата�
 
 Определяет, связан ли объект с аватаром.
 
-[<Badge type="success" text="17.0.01.43" />](/index.md#17.0.0-unit.IsAvatarRelated)
+[<Badge type="success" text="17.0.01.43" />](/changelog/17.0.0.md#17.0.0-unit.IsAvatarRelated)
 
 ## Описание
 
@@ -14,7 +14,11 @@ description: Определяет, связан ли объект с авата�
 unit.IsAvatarRelated( objectId: ObjectId ): boolean
 ```
 
-Идентификатор обязан быть валидным идентификатором, но не обязан быть валидным идентификатором объекта. При передаче невалидного идентификатора объекта, например идентификатора экземпляра бафа, функция возвращает `false` без ошибок. Если функция возвращает `true`, гарантируется, что был передан идентификатор валидного юнита.
+Идентификатор обязан быть валидным идентификатором, но не обязан быть валидным идентификатором объекта. При передаче невалидного идентификатора объекта, например идентификатора экземпляра бафа, функция возвращает `false` без ошибок.
+
+::: warning Замечание
+При возврате значения `true` гарантируется, что `unitId` является идентификатором валидного юнита.
+:::
 
 ## Список параметров
 
@@ -29,9 +33,9 @@ unit.IsAvatarRelated( objectId: ObjectId ): boolean
 ### Проверка связи с аватаром
 
 ```lua
-local isRelated = unit.IsAvatarRelated( objectId )
-
-if isRelated then
-    LogInfo( "Объект связан с аватаром" )
+if ( event.casterId and unit.IsAvatarRelated( event.casterId ) ) or
+   ( event.targetId and unit.IsAvatarRelated( event.targetId ) )
+then
+    LogInfo( "Event related to avatar" )
 end
 ```

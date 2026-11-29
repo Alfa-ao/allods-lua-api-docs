@@ -6,7 +6,7 @@ description: Возвращает идентификатор специальн�
 
 Возвращает идентификатор специального баффа, связанного с умением.
 
-[<Badge type="success" text="17.0.01.41" />](/index.md#17.0.0-spellLib.GetDurationBuffId)
+[<Badge type="success" text="17.0.01.41" />](/changelog/17.0.0.md#17.0.0-spellLib.GetDurationBuffId)
 
 ## Описание
 

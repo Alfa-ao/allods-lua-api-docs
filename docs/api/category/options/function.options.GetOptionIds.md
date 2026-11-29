@@ -6,7 +6,7 @@ description: Возвращает таблицу с идентификатора
 
 Возвращает таблицу с идентификаторами всех опций для указанного блока.
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-options.Get...Ids) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-options.Get...Ids) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-options.Get...Ids)
 
 ## Описание
 
@@ -22,7 +22,7 @@ options.GetOptionIds( blockId: ObjectId ): table
 
 ## Возвращаемые значения
 
-Возвращает `table` - таблица с идентификаторами опций, индексация с 1.
+Возвращает `table` - таблица с идентификаторами опций, индексация с `1`.
 
 ## Примеры
 

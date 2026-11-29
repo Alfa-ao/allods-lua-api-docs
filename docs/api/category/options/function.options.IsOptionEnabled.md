@@ -6,17 +6,13 @@ description: Возвращает значение логической опци
 
 Возвращает значение логической опции.
 
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-options.IsOptionEnabled)
+
 ## Описание
-
-::: success VERSION: [<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-options.IsOptionEnabled) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-options.IsOptionEnabled) <Badge type="warning" text="Process" />
-
-Новая API.
 
 ```lua
 options.IsOptionEnabled( id: ObjectId | string ): boolean
 ```
-
-:::
 
 Функция извлекает и возвращает текущее состояние опции, предназначенной для хранения логических значений.
 
@@ -46,4 +42,4 @@ end
 
 - [options.GetOptionIndex](/api/category/options/function.options.GetOptionIndex.md)
 - [options.GetOptionValue](/api/category/options/function.options.GetOptionValue.md)
-- [UI_OPTION_DATA_*](index.md)
+- [UI_OPTION_DATA_*] (HELP)

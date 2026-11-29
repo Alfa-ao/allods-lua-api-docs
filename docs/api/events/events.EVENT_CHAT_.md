@@ -23,7 +23,7 @@ EVENT_CHAT_AVATAR_MUTED
 
 ## EVENT_CHAT_MESSAGE
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 
@@ -108,7 +108,7 @@ EVENT_CHAT_MESSAGE_REJECTED
 
 ## EVENT_CHAT_MESSAGE_WITH_OBJECTS
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 

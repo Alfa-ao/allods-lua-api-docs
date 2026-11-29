@@ -6,15 +6,13 @@ description: Извлекает текстовое содержимое видж
 
 Извлекает текстовое содержимое виджета из текущего варианта кнопки.
 
-## Описание
+[<Badge type="success" text="17.0.01.46" />](/changelog/17.0.0.md#17.0.0-ButtonSafe:GetValuedText)
 
-::: success VERSION: [<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-ButtonSafe:GetValuedText) <Badge type="warning" text="Process" />
-Новая API
+## Описание
 
 ```lua
 ButtonSafe:GetValuedText(): WString
 ```
-:::
 
 Функция возвращает текстовое содержимое виджета (ValuedText), соответствующее текущему варианту кнопки.
 

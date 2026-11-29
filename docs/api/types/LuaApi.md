@@ -21,7 +21,7 @@ description: В LuaApi используются встроенные Lua тип�
 
 - **`string`** - встроенная строка Lua. Не локализуемая. Для локализованных строк используется `WString`.
 
-- **`boolean`** - логическое значение (`true` или `false`).
+- **`boolean`** - логическое значение `true` или `false`.
 
 - **`table`** - таблица Lua.
 
@@ -43,7 +43,7 @@ description: В LuaApi используются встроенные Lua тип�
 
 Уникальный постоянный (кросс-серверный) идентификатор аватара `userdata`.
 
-[<Badge type="warning" text="Process" />](/index.md#17.0.0-UniqueId) - Тип меняется с `userdata` на `number (int64)` во всех связанных API.
+[<Badge type="tip" text="Pre-Release" />](/changelog/18.0.0.md#18.0.0-UniqueId) - Тип меняется с `userdata` на `number (int64)` во всех связанных API.
 
 ---
 
@@ -63,7 +63,7 @@ description: В LuaApi используются встроенные Lua тип�
 
 Цвет в виде таблицы с полями `a`, `r`, `g`, `b` типа `number (float)`. Диапазон значений `[0..1]`. Пример: `{ r = 1, g = 0, b = 0, a = 0.2 }`.
     
-[<Badge type="warning" text="15.0.02.04" />](/index.md#15.0.0-LuaApiTypes-Color) - Теперь цвет можно передать не только в виде таблицы, но и в виде числа `0xAA0000FF` или hex-строки `"0xAA0000FF"`.
+[<Badge type="success" text="15.0.02.04" />](/changelog/15.0.0.md#15.0.0-LuaApiTypes-Color) - Теперь цвет можно передать не только в виде таблицы, но и в виде числа `0xAA0000FF` или hex-строки `"0xAA0000FF"`.
 
 ---
 

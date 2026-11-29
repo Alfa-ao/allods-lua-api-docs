@@ -8,9 +8,9 @@ description: Ищет на аватаре экземпляр бафа макси
 
 ## Описание
 
-::: danger Deprecated
+::: danger VERSION: [<Badge type="danger" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-spellLib._DurationBuff)
 
-VERSION: [<Badge type="warning" text="18.0.0" />](/index.md#18.0.0-spellLib._DurationBuff) <Badge type="tip" text="Pre-release" />
+Функция удалена.
 
 ```lua
 spellLib.GetDurationBuff( spellId: SpellId ): ObjectId | nil

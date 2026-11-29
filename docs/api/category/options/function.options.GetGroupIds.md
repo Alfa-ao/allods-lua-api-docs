@@ -6,7 +6,7 @@ description: Возвращает таблицу с идентификатора
 
 Возвращает таблицу с идентификаторами всех групп для указанной страницы опций.
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-options.Get...Ids) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-options.Get...Ids) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-options.Get...Ids)
 
 ## Описание
 
@@ -22,7 +22,7 @@ options.GetGroupIds( pageId: ObjectId ): table
 
 ## Возвращаемые значения
 
-Возвращает `table` - таблицу с идентификаторами групп `(ObjectId)`. Индексация элементов начинается с 1.
+Возвращает `table` - таблицу с идентификаторами групп `(ObjectId)`. Индексация элементов начинается с `1`.
 
 ## Примеры
 

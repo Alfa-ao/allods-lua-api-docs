@@ -61,7 +61,7 @@
 
 Оповещение о начале эффекта для элемента в каком-либо контейнере.
 
-[<Badge type="warning" text="^18.0.0" />](/index.md#18.0.0-EVENT__EFFECT) <Badge type="tip" text="Pre-Release" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT__EFFECT) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 

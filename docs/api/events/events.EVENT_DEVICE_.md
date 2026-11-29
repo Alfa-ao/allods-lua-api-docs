@@ -146,7 +146,7 @@ common.RegisterEventHandler( OnDeviceCooldownStarted, "EVENT_DEVICE_COOLDOWN_STA
 
 ## EVENT_DEVICE_DAMAGE_RECEIVED
 
-[<Badge type="warning" text="^18.0.0" />](/index.md#18.0.0-EVENT_*) <Badge type="tip" text="Pre-Release" />
+[<Badge type="warning" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
 
 ### Описание
 
@@ -154,26 +154,33 @@ common.RegisterEventHandler( OnDeviceCooldownStarted, "EVENT_DEVICE_COOLDOWN_STA
 EVENT_DEVICE_DAMAGE_RECEIVED
 ```
 
-Событие присылается при нанесении повреждения устройству. Для срабатывания данного события требуется указание идентификатора объекта `ObjectId` `(number)` в качестве параметра функции `common.RegisterEventHandler`.
+Событие присылается при нанесении повреждения устройству.
+
+Для данного события существует событие обновления информации о источнике и цели, подробности смотри в `EVENT_DEVICE_DAMAGE_RECEIVED_UPDATE`
 
 ### Список параметров
 
-Параметры идентичны параметрам события `EVENT_UNIT_DAMAGE_RECEIVED`.
+Поля и логика работы события полностью идентичны [EVENT_UNIT_DAMAGE_RECEIVED](/api/events/events.EVENT_UNIT_.md#event-unit-damage-received).
 
-### Примеры
+---
+
+## EVENT_DEVICE_DAMAGE_RECEIVED_UPDATE
+
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
+
+### Описание
 
 ```lua
-function OnDeviceDamageReceived( eventData )
-    LogInfo( "Устройство ", eventData.id, " получило повреждение" )
-end
-
-common.RegisterEventHandler( OnDeviceDamageReceived, "EVENT_DEVICE_DAMAGE_RECEIVED" )
+EVENT_DEVICE_DAMAGE_RECEIVED_UPDATE
 ```
 
-## Смотрите также
+Событие присылается если появились новые данные об источнике или цели урона: стали доступны идентификаторы, имя, информация о владельцах и тп. 
 
-- [EVENT_UNIT_DAMAGE_RECEIVED](/api/events/events.EVENT_UNIT_.md#event-unit-damage-received)
-- [common.RegisterEventHandler](/api/category/common/function.common.RegisterEventHandler.md)
+Событие наследует фильтр от основного события [EVENT_DEVICE_DAMAGE_RECEIVED](/api/events/events.EVENT_DEVICE_.md#event-device-damage-received) к которому оно относится.
+
+### Список параметров
+
+В данном событии имеются общие поля описывающие источник и цель, список смотри в EVENT_*_(DAMAGE/HEAL)_RECEIVED(_UPDATE), иных полей событие не имеет. (HELP)
 
 ---
 
@@ -191,15 +198,43 @@ EVENT_DEVICE_DEAD_CHANGED
 
 - **`deviceId`** `(ObjectId)` - Идентификатор устройства.
 
-### Примеры
+---
+
+## EVENT_DEVICE_HEAL_RECEIVED
+
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
+
+### Описание
 
 ```lua
-function OnDeviceDeadChanged( eventData )
-    LogInfo( "Статус смерти устройства ", eventData.deviceId, " изменен" )
-end
-
-common.RegisterEventHandler( OnDeviceDeadChanged, "EVENT_DEVICE_DEAD_CHANGED" )
+EVENT_DEVICE_HEAL_RECEIVED
 ```
+
+Событие существует в коде (по аналогии с [EVENT_UNIT_HEAL_RECEIVED](/api/events/events.EVENT_UNIT_.md#event-unit-heal-received)), но никогда не присылается. Полностью идентично с точностью до типа объекта.
+
+(HELP)
+
+---
+
+## EVENT_DEVICE_HEAL_RECEIVED_UPDATE
+
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
+
+### Описание
+
+```lua
+EVENT_DEVICE_HEAL_RECEIVED_UPDATE
+```
+
+Событие присылается если появились новые данные об источнике или цели восстановления: стали доступны идентификаторы, имя, информация о владельцах и тп.
+
+Событие наследует фильтр от основного события [EVENT_DEVICE_HEAL_RECEIVED](/api/events/events.EVENT_DEVICE_.md#event-device-heal-received) к которому оно относится.
+
+### Список параметров
+
+В данном событии имеются общие поля описывающие источник и цель, список смотри в EVENT_*_(DAMAGE/HEAL)_RECEIVED(_UPDATE), иных полей событие не имеет.
+
+(HELP)
 
 ---
 
@@ -261,7 +296,7 @@ end
 common.RegisterEventHandler( OnDeviceOfflineReason, "EVENT_DEVICE_OFFLINE_REASON" )
 ```
 
-## Смотрите также
+### Смотрите также
 
 - [ENUM_TurnReason](/api/enums/enums.ENUM_TurnReason.md)
 

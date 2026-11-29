@@ -32,7 +32,7 @@ EVENT_READY_CHECK_INFO_CHANGED
 
 ## EVENT_READY_CHECK_STARTED
 
-[<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-UniqueId) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-UniqueId) <Badge type="warning" text="Process" />
+[<Badge type="warning" text="^18.0.0" />](/changelog/18.0.0.md#18.0.0-UniqueId) <Badge type="tip" text="Pre-Release" />
 
 ### Описание
 

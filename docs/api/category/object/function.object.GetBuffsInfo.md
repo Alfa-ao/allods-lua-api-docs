@@ -6,7 +6,7 @@ description: Возвращает таблицу с информацией о б
 
 Возвращает таблицу с информацией о бафах указанного объекта или списка бафов.
 
-[<Badge type="warning" text="17.0.01.41" />](/index.md#17.0.0-object.GetBuffProducer)
+[<Badge type="warning" text="17.0.01.41" />](/changelog/17.0.0.md#17.0.0-object.GetBuffProducer)
 
 ## Описание
 

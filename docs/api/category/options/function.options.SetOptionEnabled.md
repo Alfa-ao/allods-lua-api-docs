@@ -6,17 +6,13 @@ description: Задает новое значение для опции.
 
 Задает новое значение для опции.
 
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-options.SetOptionCurrentIndex)
+
 ## Описание
-
-::: success VERSION: [<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-options.SetOptionCurrentIndex) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-options.SetOptionCurrentIndex) <Badge type="warning" text="Process" />
-
-Новая API.
 
 ```lua
 options.SetOptionEnabled( id: ObjectId | string, value: boolean, apply: boolean | nil )
 ```
-
-:::
 
 Функция задает новое значение для опции, которое используется при выполнении команды Apply. При передаче `true` в параметре `apply` значение применяется немедленно.
 

@@ -26,8 +26,8 @@ description: Документация по библиотеке базовых �
 
 ## Список классов
 
-- `advUIBasicElement` - бинарное состояние (`true` / `false`) хранимое в поле `active`, не управляет видимостью виджета.
-- `advWidgetBasicElement` - бинарное состояние (`true` / `false`) хранимое в поле `active`, состояние управляет видимостью виджета (виден если активен).
+- `advUIBasicElement` - бинарное состояние `true` / `false` хранимое в поле `active`, не управляет видимостью виджета.
+- `advWidgetBasicElement` - бинарное состояние `true` / `false` хранимое в поле `active`, состояние управляет видимостью виджета (виден если активен).
 - `advUIObjectMonitor` - произвольное состояние хранимое в поле `object`, активным считается все кроме `nil` (даже `false`), не управляет видимостью виджета.
 - `advWidgetObjectMonitor` - произвольное состояние хранимое в поле `object`, активным считается все кроме `nil` (даже `false`), состояние управляет видимостью виджета (виден если активен).
 
@@ -37,7 +37,7 @@ description: Документация по библиотеке базовых �
 
 ```lua
 -- Простой не виджетный элемент, слушающий события через наследование от advEvent
-Class( "myLogicElement", advUIBasicElement(), advEvent() )
+Class( "myLogicElement", advUIBasicElement( advEvent() ) )
 
 function myLogicElement:Init()
     return advUIBasicElement.Init( self )

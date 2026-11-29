@@ -8,7 +8,7 @@ description: Проверяет возможность вставания ава
 
 ## Описание
 
-::: danger VERSION: [<Badge type="warning" text="17.0.01.43" />](/index.md#17.0.0-matchMaking.CanJoinInstancedEvent)
+::: danger VERSION: [<Badge type="warning" text="17.0.01.43" />](/changelog/17.0.0.md#17.0.0-matchMaking.CanJoinInstancedEvent)
 
 Функция удалена.
 

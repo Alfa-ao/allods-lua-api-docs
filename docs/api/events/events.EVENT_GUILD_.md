@@ -172,9 +172,14 @@ EVENT_GUILD_AUTHORITY_CHANGED
 
 ### Описание
 
+::: danger Удалено
+
+<Badge type="danger" text="18.0.0" />
+
 ```
 EVENT_GUILD_AVATAR_HISTORY
 ```
+:::
 
 Событие приходит после вызова функции `guild.GetAvatarHistory()` и содержит гильдейскую банковскую историю аватара.
 
@@ -1145,6 +1150,51 @@ EVENT_GUILD_NEED_RENAME_CHANGED
 
 ---
 
+## EVENT_GUILD_OPERATION_HISTORY_READY
+
+<Badge type="warning" text="18.0.0" />
+
+### Описание
+
+```
+EVENT_GUILD_OPERATION_HISTORY_READY
+```
+
+Событие присылается в ответ на запрос [guild.RequestOperationHistory](/api/category/guild/function.guild.RequestOperationHistory.md).
+
+После этого данные можно получить через [guild.GetOperationHistory](/api/category/guild/function.guild.GetOperationHistory.md).
+
+Доступность и корректность данных гарантированы только в процессе обработки данного события.
+
+### Список параметров
+
+- **`historyType`** `(number (ENUM_GuildHistoryType_*))` - тип истории
+- **`page`** `(number (int32_t))` - номер страницы
+- **`orderBy`** `(number (ENUM_*))` - критерий сортировки
+- **`rearOrder`** `(boolean)` - обратный порядок сортировки
+
+::: tip Примечание
+Поля идентичны запросу.
+:::
+
+### Примеры
+
+```lua
+function OnHistory( params )
+    guild.GetOperationHistory( ... )
+end
+
+common.RegisterEventHandler( OnHistory, "EVENT_GUILD_OPERATION_HISTORY_READY" )
+```
+
+### Смотрите также
+
+- [ENUM_MoneyChangeReason](/api/enums/enums.ENUM_MoneyChangeReason.md)
+- [ENUM_GuildHistoryType](/api/enums/enums.ENUM_GuildHistoryType.md)
+- [EnumTabardType](/api/enums/enums.ENUM_TabardType.md)
+
+---
+
 ## EVENT_GUILD_SEASON_AUTHORITY_BONUS_POOL_CHANGED
 
 ### Описание
@@ -1206,6 +1256,46 @@ EVENT_GUILD_SEASON_SECURE_AUTHORITY_CHANGED
 ### Список параметров
 
 Параметры отсутствуют.
+
+---
+
+## EVENT_GUILD_SELF_OPERATION_HISTORY_READY
+
+<Badge type="warning" text="18.0.0" />
+
+### Описание
+
+```
+EVENT_GUILD_SELF_OPERATION_HISTORY_READY
+```
+
+Событие присылается в ответ на запрос guild.RequestSelfOperationHistory( historyType ). После этого данные можно получить через guild.GetSelfOperationHistory( historyType ). 
+
+Доступность и корректность данных гарантированы только в процессе обработки данного события.
+
+::: tip Примечание
+На данный момент собственная история поддерживается только для типа `ENUM_GuildHistoryType_Money`.
+:::
+
+### Список параметров
+
+- **`historyType`** `(number (ENUM_GuildHistoryType_*))` - тип истории
+
+### Примеры
+
+```lua
+function OnSelfHistory( params )
+    guild.GetSelfOperationHistory( ... )
+end
+
+common.RegisterEventHandler( OnSelfHistory, "EVENT_GUILD_OPERATION_HISTORY_READY" )
+```
+
+### Смотрите также
+
+- [ENUM_MoneyChangeReason](/api/enums/enums.ENUM_MoneyChangeReason.md)
+- [ENUM_GuildHistoryType](/api/enums/enums.ENUM_GuildHistoryType.md)
+- [EnumTabardType](/api/enums/enums.ENUM_TabardType.md)
 
 ---
 

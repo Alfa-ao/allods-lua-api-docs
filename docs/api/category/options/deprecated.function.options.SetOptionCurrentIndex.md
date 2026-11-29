@@ -8,9 +8,9 @@ description: Задает новое значение для опции.
 
 ## Описание
 
-::: danger Deprecated
+::: danger VERSION: [<Badge type="danger" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-options.SetOptionCurrentIndex)
 
-VERSION: [<Badge type="warning" text="^17.1.*" />](/index.md#17.0.0-options.SetOptionCurrentIndex) [<Badge type="warning" text="^18.0.0" />](/index.md#17.0.0-options.SetOptionCurrentIndex) <Badge type="warning" text="Process" />
+Функция удалена.
 
 ```lua
 options.SetOptionCurrentIndex( optionId: ObjectId, index: number )

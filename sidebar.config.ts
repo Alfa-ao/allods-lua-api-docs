@@ -223,6 +223,10 @@ export default [
                                 link: "/api/category/auction/function.auction.IsSearchNameValid"
                             },
                             {
+                                text: "Open",
+                                link: "/api/category/auction/function.auction.Open"
+                            },
+                            {
                                 text: "Search",
                                 link: "/api/category/auction/function.auction.Search"
                             }
@@ -937,6 +941,10 @@ export default [
                                 link: "/api/category/avatar/function.avatar.GetRecommendedStats"
                             },
                             {
+                                text: "GetRegaliaList",
+                                link: "/api/category/avatar/function.avatar.GetRegaliaList"
+                            },
+                            {
                                 text: "GetReputationInfo",
                                 link: "/api/category/avatar/function.avatar.GetReputationInfo"
                             },
@@ -1423,6 +1431,10 @@ export default [
                             {
                                 text: "SetPetMoveMode",
                                 link: "/api/category/avatar/function.avatar.SetPetMoveMode"
+                            },
+                            {
+                                text: "SetRegalia",
+                                link: "/api/category/avatar/function.avatar.SetRegalia"
                             },
                             {
                                 text: "SetRitualActivePreset",
@@ -2107,6 +2119,10 @@ export default [
                                 link: "/api/category/common/function.common.GetFPSData"
                             },
                             {
+                                text: "GetIntIdFromResource",
+                                link: "/api/category/common/function.common.GetIntIdFromResource"
+                            },
+                            {
                                 text: "GetLocalDateTime",
                                 link: "/api/category/common/function.common.GetLocalDateTime"
                             },
@@ -2147,6 +2163,10 @@ export default [
                                 link: "/api/category/common/function.common.GetRandInt"
                             },
                             {
+                                text: "GetResourceFromIntId",
+                                link: "/api/category/common/function.common.GetResourceFromIntId"
+                            },
+                            {
                                 text: "GetScriptCfgVar",
                                 link: "/api/category/common/function.common.GetScriptCfgVar"
                             },
@@ -2165,6 +2185,10 @@ export default [
                             {
                                 text: "GetStateName",
                                 link: "/api/category/common/function.common.GetStateName"
+                            },
+                            {
+                                text: "GetStateRelatedResourceGroup",
+                                link: "/api/category/common/function.common.GetStateRelatedResourceGroup"
                             },
                             {
                                 text: "GetStateRelatedSoundGroup",
@@ -2989,6 +3013,10 @@ export default [
                                 link: "/api/category/guild/function.guild.EnableProgressReply"
                             },
                             {
+                                text: "GetAbilities",
+                                link: "/api/category/guild/function.guild.GetAbilities"
+                            },
+                            {
                                 text: "GetAbilityInfo",
                                 link: "/api/category/guild/function.guild.GetAbilityInfo"
                             },
@@ -3049,6 +3077,10 @@ export default [
                                 link: "/api/category/guild/function.guild.GetHistory"
                             },
                             {
+                                text: "GetHistoryInfo",
+                                link: "/api/category/guild/function.guild.GetHistoryInfo"
+                            },
+                            {
                                 text: "GetItemsHistory",
                                 link: "/api/category/guild/function.guild.GetItemsHistory"
                             },
@@ -3063,6 +3095,10 @@ export default [
                             {
                                 text: "GetLeader",
                                 link: "/api/category/guild/function.guild.GetLeader"
+                            },
+                            {
+                                text: "GetLifestyle",
+                                link: "/api/category/guild/function.guild.GetLifestyle"
                             },
                             {
                                 text: "GetLimits",
@@ -3153,6 +3189,22 @@ export default [
                                 link: "/api/category/guild/function.guild.GetSeasonProgress"
                             },
                             {
+                                text: "GetSelfOperationHistory",
+                                link: "/api/category/guild/function.guild.GetSelfOperationHistory"
+                            },
+                            {
+                                text: "GetSpells",
+                                link: "/api/category/guild/function.guild.GetSpells"
+                            },
+                            {
+                                text: "GetStorageActiveTab",
+                                link: "/api/category/guild/function.guild.GetStorageActiveTab"
+                            },
+                            {
+                                text: "GetStorageTabsInfo",
+                                link: "/api/category/guild/function.guild.GetStorageTabsInfo"
+                            },
+                            {
                                 text: "GetStoredTalentsCount",
                                 link: "/api/category/guild/function.guild.GetStoredTalentsCount"
                             },
@@ -3175,6 +3227,18 @@ export default [
                             {
                                 text: "GetTexture",
                                 link: "/api/category/guild/function.guild.GetTexture"
+                            },
+                            {
+                                text: "GetTitles",
+                                link: "/api/category/guild/function.guild.GetTitles"
+                            },
+                            {
+                                text: "HasRight",
+                                link: "/api/category/guild/function.guild.HasRight"
+                            },
+                            {
+                                text: "HasStorage",
+                                link: "/api/category/guild/function.guild.HasStorage"
                             },
                             {
                                 text: "Invite",
@@ -3209,6 +3273,14 @@ export default [
                                 link: "/api/category/guild/function.guild.Rename"
                             },
                             {
+                                text: "RequestOperationHistory",
+                                link: "/api/category/guild/function.guild.RequestOperationHistory"
+                            },
+                            {
+                                text: "RequestSelfOperationHistory",
+                                link: "/api/category/guild/function.guild.RequestSelfOperationHistory"
+                            },
+                            {
                                 text: "SetDescription",
                                 link: "/api/category/guild/function.guild.SetDescription"
                             },
@@ -3223,6 +3295,14 @@ export default [
                             {
                                 text: "SetMinimumTransaction",
                                 link: "/api/category/guild/function.guild.SetMinimumTransaction"
+                            },
+                            {
+                                text: "SetStorageActiveTab",
+                                link: "/api/category/guild/function.guild.SetStorageActiveTab"
+                            },
+                            {
+                                text: "SetStorageTabParams",
+                                link: "/api/category/guild/function.guild.SetStorageTabParams"
                             },
                             {
                                 text: "StoreTalent",
@@ -3675,6 +3755,10 @@ export default [
                                 link: "/api/category/itemLib/function.itemLib.GetCategoryInfo"
                             },
                             {
+                                text: "GetCategorySysName",
+                                link: "/api/category/itemLib/function.itemLib.GetCategorySysName"
+                            },
+                            {
                                 text: "GetChildCategories",
                                 link: "/api/category/itemLib/function.itemLib.GetChildCategories"
                             },
@@ -3705,6 +3789,10 @@ export default [
                             {
                                 text: "GetCraftToolInfo",
                                 link: "/api/category/itemLib/function.itemLib.GetCraftToolInfo"
+                            },
+                            {
+                                text: "GetDescription",
+                                link: "/api/category/itemLib/function.itemLib.GetDescription"
                             },
                             {
                                 text: "GetDestroyValue",
@@ -3741,6 +3829,10 @@ export default [
                             {
                                 text: "GetGearScore",
                                 link: "/api/category/itemLib/function.itemLib.GetGearScore"
+                            },
+                            {
+                                text: "GetIcon",
+                                link: "/api/category/itemLib/function.itemLib.GetIcon"
                             },
                             {
                                 text: "GetIncludedMob",
@@ -3791,6 +3883,10 @@ export default [
                                 link: "/api/category/itemLib/function.itemLib.GetRelatedQuestObjectives"
                             },
                             {
+                                text: "GetRequiredLevel",
+                                link: "/api/category/itemLib/function.itemLib.GetRequiredLevel"
+                            },
+                            {
                                 text: "GetResourceId",
                                 link: "/api/category/itemLib/function.itemLib.GetResourceId"
                             },
@@ -3815,6 +3911,10 @@ export default [
                                 link: "/api/category/itemLib/function.itemLib.GetSetBonusRoot"
                             },
                             {
+                                text: "GetSlotFullInfo",
+                                link: "/api/category/itemLib/function.itemLib.GetSlotFullInfo"
+                            },
+                            {
                                 text: "GetSource",
                                 link: "/api/category/itemLib/function.itemLib.GetSource"
                             },
@@ -3829,6 +3929,10 @@ export default [
                             {
                                 text: "GetStateCooldownMs",
                                 link: "/api/category/itemLib/function.itemLib.GetStateCooldownMs"
+                            },
+                            {
+                                text: "GetSysName",
+                                link: "/api/category/itemLib/function.itemLib.GetSysName"
                             },
                             {
                                 text: "GetTemporaryInfo",
@@ -3915,6 +4019,10 @@ export default [
                                 link: "/api/category/itemLib/function.itemLib.IsGuildCreator"
                             },
                             {
+                                text: "IsGuildItem",
+                                link: "/api/category/itemLib/function.itemLib.IsGuildItem"
+                            },
+                            {
                                 text: "IsHideLifestyleWhileNotEquipped",
                                 link: "/api/category/itemLib/function.itemLib.IsHideLifestyleWhileNotEquipped"
                             },
@@ -3931,6 +4039,10 @@ export default [
                                 link: "/api/category/itemLib/function.itemLib.IsMultipleUse"
                             },
                             {
+                                text: "IsNeedCheckPredicates",
+                                link: "/api/category/itemLib/function.itemLib.IsNeedCheckPredicates"
+                            },
+                            {
                                 text: "IsPointed",
                                 link: "/api/category/itemLib/function.itemLib.IsPointed"
                             },
@@ -3945,6 +4057,14 @@ export default [
                             {
                                 text: "IsQuestRelated",
                                 link: "/api/category/itemLib/function.itemLib.IsQuestRelated"
+                            },
+                            {
+                                text: "IsRitual",
+                                link: "/api/category/itemLib/function.itemLib.IsRitual"
+                            },
+                            {
+                                text: "IsShowOnlyIconInLink",
+                                link: "/api/category/itemLib/function.itemLib.IsShowOnlyIconInLink"
                             },
                             {
                                 text: "IsSOSMessageSender",
@@ -4213,10 +4333,6 @@ export default [
                             {
                                 text: "CanJoinInstancedEvent",
                                 link: "/api/category/matchMaking/function.matchMaking.CanJoinInstancedEvent"
-                            },
-                            {
-                                text: "CanJoinInstancedEventById",
-                                link: "/api/category/matchMaking/function.matchMaking.CanJoinInstancedEventById"
                             },
                             {
                                 text: "CanReturnToBattle",
@@ -4819,6 +4935,10 @@ export default [
                         collapsed: true,
                         items: [
                             {
+                                text: "StartCheckDiminishing",
+                                link: "/api/category/object/deprecated.function.object.StartCheckDiminishing"
+                            },
+                            {
                                 text: "AddToProjected",
                                 link: "/api/category/object/function.object.AddToProjected"
                             },
@@ -4999,12 +5119,20 @@ export default [
                                 link: "/api/category/object/function.object.IsInCombat"
                             },
                             {
+                                text: "IsInteractable",
+                                link: "/api/category/object/function.object.IsInteractable"
+                            },
+                            {
                                 text: "IsInUsageRange",
                                 link: "/api/category/object/function.object.IsInUsageRange"
                             },
                             {
                                 text: "IsMob",
                                 link: "/api/category/object/function.object.IsMob"
+                            },
+                            {
+                                text: "IsPet",
+                                link: "/api/category/object/function.object.IsPet"
                             },
                             {
                                 text: "IsPlayer",
@@ -5780,6 +5908,10 @@ export default [
                                 link: "/api/category/ResourceId/method.GetInstanceId"
                             },
                             {
+                                text: "GetIntId",
+                                link: "/api/category/ResourceId/method.GetIntId"
+                            },
+                            {
                                 text: "GetPath",
                                 link: "/api/category/ResourceId/method.GetPath"
                             },
@@ -6378,8 +6510,16 @@ export default [
                                 link: "/api/category/unit/function.unit.GetPetOwner"
                             },
                             {
+                                text: "GetPlayerRegalia",
+                                link: "/api/category/unit/function.unit.GetPlayerRegalia"
+                            },
+                            {
                                 text: "GetPlayerShardName",
                                 link: "/api/category/unit/function.unit.GetPlayerShardName"
+                            },
+                            {
+                                text: "GetPlayerSoulLevel",
+                                link: "/api/category/unit/function.unit.GetPlayerSoulLevel"
                             },
                             {
                                 text: "GetPlayerTitle",
@@ -6522,6 +6662,10 @@ export default [
                                 link: "/api/category/unit/function.unit.IsPet"
                             },
                             {
+                                text: "IsPlayerSameShard",
+                                link: "/api/category/unit/function.unit.IsPlayerSameShard"
+                            },
+                            {
                                 text: "IsRitualEnabled",
                                 link: "/api/category/unit/function.unit.IsRitualEnabled"
                             },
@@ -6599,8 +6743,7 @@ export default [
                                 text: "ToWString",
                                 link: "/api/category/userMods/function.userMods.ToWString"
                             }
-                        ],
-                        link: "/api/category/userMods/index"
+                        ]
                     },
                     {
                         text: "ValuedObject",
@@ -7442,6 +7585,10 @@ export default [
                                         link: "/api/category/widget/Widget/method.PlayRotationWithChildrenEffectSequence"
                                     },
                                     {
+                                        text: "Reposition",
+                                        link: "/api/category/widget/Widget/method.Reposition"
+                                    },
+                                    {
                                         text: "Rotate",
                                         link: "/api/category/widget/Widget/method.Rotate"
                                     },
@@ -7844,6 +7991,10 @@ export default [
                         link: "/api/enums/enums.ENUM_CURRENCY_VISUALIZE_MODE"
                     },
                     {
+                        text: "ENUM_DamageSource",
+                        link: "/api/enums/enums.ENUM_DamageSource"
+                    },
+                    {
                         text: "ENUM_DayOfWeek",
                         link: "/api/enums/enums.ENUM_DayOfWeek"
                     },
@@ -7932,12 +8083,32 @@ export default [
                         link: "/api/enums/enums.ENUM_GuildBossAbilitySlot"
                     },
                     {
+                        text: "ENUM_GuildFinderSortColumn",
+                        link: "/api/enums/enums.ENUM_GuildFinderSortColumn"
+                    },
+                    {
+                        text: "ENUM_GuildFocus",
+                        link: "/api/enums/enums.ENUM_GuildFocus"
+                    },
+                    {
                         text: "ENUM_GuildHistoryOrder",
                         link: "/api/enums/enums.ENUM_GuildHistoryOrder"
                     },
                     {
+                        text: "ENUM_GuildHistoryType",
+                        link: "/api/enums/enums.ENUM_GuildHistoryType"
+                    },
+                    {
                         text: "ENUM_GuildItemsHistoryOrder",
                         link: "/api/enums/enums.ENUM_GuildItemsHistoryOrder"
+                    },
+                    {
+                        text: "ENUM_GuildPlayStyle",
+                        link: "/api/enums/enums.ENUM_GuildPlayStyle"
+                    },
+                    {
+                        text: "ENUM_GuildRecruitmentMode",
+                        link: "/api/enums/enums.ENUM_GuildRecruitmentMode"
                     },
                     {
                         text: "ENUM_GUILD_RESULT",
@@ -8014,6 +8185,10 @@ export default [
                     {
                         text: "ENUM_MsgRenameResultResult",
                         link: "/api/enums/enums.ENUM_MsgRenameResultResult"
+                    },
+                    {
+                        text: "ENUM_PLAYER_REGALIA",
+                        link: "/api/enums/enums.ENUM_PLAYER_REGALIA"
                     },
                     {
                         text: "ENUM_PridenFactionChoice",
@@ -8977,6 +9152,14 @@ export default [
                         link: "/api/types/AstralSectorId"
                     },
                     {
+                        text: "AuctionId",
+                        link: "/api/types/AuctionId"
+                    },
+                    {
+                        text: "BannerId",
+                        link: "/api/types/BannerId"
+                    },
+                    {
                         text: "BattlegroundMarkId",
                         link: "/api/types/BattlegroundMarkId"
                     },
@@ -9047,6 +9230,14 @@ export default [
                     {
                         text: "GoalId",
                         link: "/api/types/GoalId"
+                    },
+                    {
+                        text: "GuildFlagId",
+                        link: "/api/types/GuildFlagId"
+                    },
+                    {
+                        text: "GuildRankId",
+                        link: "/api/types/GuildRankId"
                     },
                     {
                         text: "InnateStatSecondary",
@@ -9137,12 +9328,20 @@ export default [
                         link: "/api/types/MutationInfo"
                     },
                     {
+                        text: "NavigationLinkId",
+                        link: "/api/types/NavigationLinkId"
+                    },
+                    {
                         text: "OrderBonusId",
                         link: "/api/types/OrderBonusId"
                     },
                     {
                         text: "PersistentId",
                         link: "/api/types/PersistentId"
+                    },
+                    {
+                        text: "PortraitId",
+                        link: "/api/types/PortraitId"
                     },
                     {
                         text: "PostTypeId",
@@ -9231,6 +9430,10 @@ export default [
                     {
                         text: "TimeTableId",
                         link: "/api/types/TimeTableId"
+                    },
+                    {
+                        text: "TitleId",
+                        link: "/api/types/TitleId"
                     },
                     {
                         text: "TutorialCategoryId",

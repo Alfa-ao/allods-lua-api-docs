@@ -8,7 +8,7 @@ description: Возвращает информацию о мане персон�
 
 ## Описание
 
-::: danger VERSION: [<Badge type="warning" text="17.0.01.43" />](/index.md#17.0.0-UNIT_MANA)
+::: danger VERSION: [<Badge type="warning" text="17.0.01.43" />](/changelog/17.0.0.md#17.0.0-UNIT_MANA)
 
 Функция удалена.
 

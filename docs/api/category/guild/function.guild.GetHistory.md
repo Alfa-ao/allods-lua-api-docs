@@ -8,9 +8,14 @@ description: Запрашивает у сервера историю опера�
 
 ## Описание
 
+::: danger Удалено
+
+<Badge type="danger" text="18.0.0" />
+
 ```lua
 guild.GetHistory( page: number, orderBy: number, rearOrder: boolean )
 ```
+:::
 
 Функция посылает запрос на сервер для получения истории операций казны гильдии. В ответ передается событие `EVENT_GUILD_BANK_OPERATION_RESULT` с параметром `sysOperationType`, равным `"ENUM_GuildBankOperation_GetHistory"`. Успешным итогом вызова является передача события `EVENT_GUILD_BANK_HISTORY_CHANGED`.
 

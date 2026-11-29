@@ -16,7 +16,7 @@ EVENT_UNIT_CLASS_CHANGED
 
 ## EVENT_UNIT_DAMAGE_RECEIVED
 
-[<Badge type="warning" text="^18.0.0" />](/index.md#18.0.0-EVENT_*) <Badge type="tip" text="Pre-Release" />
+[<Badge type="warning" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
 
 ### Описание
 
@@ -24,16 +24,13 @@ EVENT_UNIT_CLASS_CHANGED
 EVENT_UNIT_DAMAGE_RECEIVED
 ```
 
-Событие присылается при нанесении повреждения юниту. Тип повреждения соответствует перечислению `ENUM_SubElement_...`. Для срабатывания данного события требуется указание идентификатора объекта `ObjectId``(number)` в качестве параметра функции common.RegisterEventHandler( eventFunction, sysEventName, params, requireMainThread ).(HELP)
+Событие присылается при нанесении повреждения юниту. Тип повреждения соответствует перечислению `ENUM_SubElement_...`. Для срабатывания данного события требуется указание идентификатора объекта `ObjectId(number)` в качестве параметра функции `common.RegisterEventHandler( eventFunction, sysEventName, params, requireMainThread )`.
 
 В зависимости от того, чем был нанесен урон, одно из следующих полей будет не nil. Следующие поля заполняются, если был факт срабатывания соответствующего модификатора. В данный момент: `overallAbsorbedDamage` = `absorb` + `barrier` + `toMount`, `overallPreventedDamage` = `multipliersAbsorb` + `runesAbsorb`.
 
 ::: warning Замечание
-Если повреждений нет, то может быть несколько факторов, повлиявших на это (вовсе не обязательно, что такой фактор только один).
-:::
-
-::: warning Замечание
-Если повреждений нет и ни один из факторов не сработал, то можно считать, что урон был полностью поглощен (full absorb).
+- Если повреждений нет, то может быть несколько факторов, повлиявших на это (вовсе не обязательно, что такой фактор только один).
+- Если повреждений нет и ни один из факторов не сработал, то можно считать, что урон был полностью поглощен (full absorb).
 :::
 
 ### Список параметров
@@ -63,7 +60,14 @@ EVENT_UNIT_DAMAGE_RECEIVED
 - **`toMount`** `(number)` - Неотрицательная величина урона, поглощенного маунтом.
 - **`multipliersAbsorb`** `(number)` - Величина, на которую уменьшился урон из-за множителей урона на цели (может быть отрицательной, если урон увеличился).
 - **`runesAbsorb`** `(number)` - Неотрицательная величина урона, отраженного защитными рунами.
-- **`damageSource`** `(string)` - Тип источника урона. Возможные значения: `DamageSource_SPELL`, `DamageSource_DOT`, `DamageSource_MAINATTACK`, `DamageSource_RANGEDATTACK`, `DamageSource_BARRIER`, `DamageSource_DAMAGEPOOL`, `DamageSource_OTHER`.
+- **`damageSource`** `(string)` - Тип источника урона. Возможные значения: 
+    - `DamageSource_SPELL`
+    - `DamageSource_DOT`
+    - `DamageSource_MAINATTACK`
+    - `DamageSource_RANGEDATTACK`
+    - `DamageSource_BARRIER`
+    - `DamageSource_DAMAGEPOOL`
+    - `DamageSource_OTHER`
 - **`overallAbsorbedDamage`** `(number)` - Величина всего поглощенного урона (урон ушёл в какую-то сущность).
 - **`overallPreventedDamage`** `(number)` - Величина всего предотвращённого урона (урон вообще не попал в игрока).
 - **`sourceTags`** (`table` of `CombatTagId` | `nil`) - Список усиливающих и ослабляющих эффектов на том, кто наносит повреждения.
@@ -122,10 +126,47 @@ table(19) {
 ```
 :::
 
+### Примеры
+
+```lua
+common.RegisterEventHandler( OnFunc, "EVENT_UNIT_DAMAGE_RECEIVED", {
+    sourceId = petId, -- кто нанёс урон (источник)
+    targetId = bossId, -- кто получил урон (цель)
+} )
+```
+
+::: success UIAddon
+Так можно, это будет работать. Но это жесткий фильтр, событие будет приходить для конкретной пары источник / таргет.
+
+Для событий урона / отхила, вероятно, будет удобнее зарегистрировать обработчик без фильтров и включать / выключать фильтр руками. Используя `common.EnablePersonalEvent` и `common.DisablePersonalEvent`. Событие будет сформировано если хотя-бы одно из полей `sourceId` / `targetId` / `sourceMasterId` / `targetMasterId` совпадет с каким-нибудь `personalEventFilter`. Только учитывайте что он общий на все аддоны. И важно быть аккуратным и следить чтобы неактуальные id не повисли в списках навечно.
+
+- [Post](https://discord.com/channels/481020470448226305/982615796926799902/1576172173566017566)
+:::
+
 ### Смотрите также
 
 - [CombatTagId](/api/types/CombatTagId.md)
 - [ENUM_SubElement](/api/enums/enums.ENUM_SubElement.md)
+
+---
+
+## EVENT_UNIT_DAMAGE_RECEIVED_UPDATE
+
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
+
+### Описание
+
+```
+EVENT_UNIT_DAMAGE_RECEIVED_UPDATE
+```
+
+Событие присылается если появились новые данные об источнике или цели урона: стали доступны идентификаторы, имя, информация о владельцах и тп.
+
+Событие наследует фильтр от основного события [EVENT_UNIT_DAMAGE_RECEIVED](/api/events/events.EVENT_UNIT_.md#event-unit-damage-received) к которому оно относится.
+
+### Список параметров
+
+В данном событии имеются общие поля описывающие источник и цель, список смотри в EVENT_*_(DAMAGE/HEAL)_RECEIVED(_UPDATE), иных полей событие не имеет. (HELP)
 
 ---
 
@@ -264,6 +305,66 @@ EVENT_UNIT_GUILD_CHANGED
 
 ---
 
+## EVENT_UNIT_HEAL_RECEIVED
+
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
+
+### Описание
+
+```
+EVENT_UNIT_HEAL_RECEIVED
+```
+
+Событие присылается при получении исцеления юнитом.
+
+Для срабатывания данного события требуется срабатывание персонального фильтра по источнику, получателю или их владельцам. Смотри `common.RegisterEventHandler` и `common.EnablePersonalEvent`.
+
+Для данного события существует событие обновления информации о источнике и цели, подробности смотри в `EVENT_UNIT_HEAL_RECEIVED_UPDATE`
+
+### Список параметров
+
+В данном событии имеются общие поля описывающие источник и цель, список смотри в EVENT_*_(DAMAGE/HEAL)_RECEIVED(_UPDATE) (HELP)
+
+- **`heal`** `(number(int))` - на сколько единиц юнит был вылечен
+- **`healthLevel`** `(number(int))` - уровень лечения
+- **`isCritical`** `(boolean)` - был ли крит при лечении
+- **`isGlancing`** `(boolean)` - было ли лечение ослабленным
+- **`isLifeSteal`** `(boolean)` - это лечение от характеристики "Кровожадность"
+- **`resisted`** `(number(int))` - величина лечения, которая поглощена из-за сложности ран
+- **`runeResisted`** `(number(int))` - величина лечения, которая поглощена рунической сложностью ран
+- **`absorbed`** `(number(int))` - величина лечения, которая поглощена другими причинами (например, дебуффами).
+- **`overload`** `(number(int))` - величина избыточного лечения, которую не получила цель, т.к. упёрлась в лимит здоровья
+- **`lethality`** `(number(float))` - величина сложности ран цели в момент лечения
+
+В зависимости от того чем был похилен юнит (одно из трех):
+- **`spellId`** `(SpellId|nil)` - Id спелла, которым лечили, если лечили спеллом.
+- **`abilityId`** `(AbilityId|nil)` - Id абилки, которой лечили, если лечили абилкой.
+- **`buffId`** `(BuffId|nil)` - Id буффа, которым лечили, если лечили буффом.
+
+- **`isFall`** `(boolean)` - `true`, если здоровье изменено из-за падения
+
+---
+
+## EVENT_UNIT_HEAL_RECEIVED_UPDATE
+
+[<Badge type="success" text="18.0.0" />](/changelog/18.0.0.md#18.0.0-EVENT_(DAMAGE.DEVICE.UNIT))
+
+### Описание
+
+```
+EVENT_UNIT_HEAL_RECEIVED_UPDATE
+```
+
+Событие присылается если появились новые данные об источнике или цели исцеления: стали доступны идентификаторы, имя, информация о владельцах и тп.
+
+Событие наследует фильтр от основного события `EVENT_UNIT_HEAL_RECEIVED` к которому оно относится.
+
+### Список параметров
+
+В данном событии имеются общие поля описывающие источник и цель, список смотри в EVENT_*_(DAMAGE/HEAL)_RECEIVED(_UPDATE), иных полей событие не имеет. (HELP)
+
+---
+
 ## EVENT_UNIT_HONOR_VALUE_CHANGED
 
 ### Описание
@@ -301,7 +402,7 @@ EVENT_UNIT_LEVEL_CHANGED
 
 ### Описание
 
-::: danger VERSION: [<Badge type="warning" text="17.0.01.43" />](/index.md#17.0.0-UNIT_MANA)
+::: danger VERSION: [<Badge type="warning" text="17.0.01.43" />](/changelog/17.0.0.md#17.0.0-UNIT_MANA)
 
 Событие удалено.
 
@@ -326,7 +427,7 @@ EVENT_UNIT_MANA_CHANGED
 
 ### Описание
 
-::: danger VERSION: [<Badge type="warning" text="17.0.01.43" />](/index.md#17.0.0-UNIT_MANA)
+::: danger VERSION: [<Badge type="warning" text="17.0.01.43" />](/changelog/17.0.0.md#17.0.0-UNIT_MANA)
 
 Событие удалено.
 

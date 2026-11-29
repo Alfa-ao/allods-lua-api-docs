@@ -8,9 +8,14 @@ description: Устанавливает текущий титул персона
 
 ## Описание
 
+::: danger Удалено
+
+<Badge type="danger" text="18.0.0" />
+
 ```lua
 unit.SetPlayerTitle( unitId: ObjectId, titleId: ObjectId | nil )
 ```
+:::
 
 Установка титула доступна только для собственного персонажа.
 

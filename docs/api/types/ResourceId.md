@@ -93,6 +93,18 @@ description: Группа типов, являющихся идентифика�
 
 ---
 
+### [AuctionId](/api/types/AuctionId.md)
+
+Идентификатор аукциона.
+
+---
+
+### [BannerId](/api/types/BannerId.md)
+
+Идентификатор баннера персонажа.
+
+---
+
 ### [BattlegroundMarkId](/api/types/BattlegroundMarkId.md)
 
 Команда в массовых сражениях.
@@ -174,6 +186,18 @@ description: Группа типов, являющихся идентифика�
 ### [GoalId](/api/types/GoalId.md)
 
 Идентификатор цели.
+
+---
+
+### [GuildFlagId](/api/types/GuildFlagId.md)
+
+Идентификатор гильдейского `флага`.
+
+---
+
+### [GuildRankId](/api/types/GuildRankId.md)
+
+Идентификатор гильдейского `ранга`.
 
 ---
 
@@ -273,9 +297,21 @@ description: Группа типов, являющихся идентифика�
 
 ---
 
+### [NavigationLinkId](/api/types/NavigationLinkId.md)
+
+Идентификатор точки для автобега.
+
+---
+
 ### [OrderBonusId](/api/types/OrderBonusId.md)
 
 Идентификатор бонуса ордена.
+
+---
+
+### [PortraitId](/api/types/PortraitId.md)
+
+Идентификатор рамки портрета персонажа.
 
 ---
 
@@ -347,7 +383,13 @@ description: Группа типов, являющихся идентифика�
 
 ### [TimeTableId](/api/types/TimeTableId.md)
 
-Идентификатор таблицы с предустановленным списком времен/дат (как правило обозначают периодически повторяющиеся события).
+Идентификатор таблицы с предустановленным списком времен/дат.
+
+---
+
+### [TitleId](/api/types/TitleId.md)
+
+Идентификатор титула персонажа.
 
 ---
 
