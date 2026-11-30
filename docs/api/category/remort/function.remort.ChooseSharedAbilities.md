@@ -6,6 +6,8 @@ description: Расшаривает умения и заклинания гла�
 
 Расшаривает умения и заклинания главного игрока для использования альтом.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -16,7 +18,7 @@ remort.ChooseSharedAbilities( abilities: table )
 
 ## Список параметров
 
-- **`abilities`** `(table)` - Список умений и заклинаний для расшаривания. Элементами таблицы выступают идентификаторы умений `(AbilityId)` или заклинаний `(SpellId)`.
+- **`abilities`** `(table of (AbilityId|SpellId))` - список (индексированный с `1`) умений и заклинаний для расшаривания.
 
 ## Возвращаемые значения
 
@@ -27,14 +29,19 @@ remort.ChooseSharedAbilities( abilities: table )
 ### Выбор умений и заклинаний для расшаривания
 
 ```lua
-local abilities = remort.GetAbilitiesForSharing()
-local spells = remort.GetSpellsForSharing() -- deprecated
-remort.ChooseSharedAbilities( { abilities[ 2 ], spells[ 0 ] } )
-```
+local allAbilities = remort.GetAbilitiesForSharing()
+local selectedAblilities = {}
 
-::: info Описание примера
-В примере запрашиваются списки доступных для расшаривания умений и заклинаний. Затем формируется новая таблица, содержащая второе умение и первое заклинание из полученных списков, которая передается в функцию для их расшаривания.
-:::
+if allAbilities[ 1 ] then
+    table.insert( selectedAblilities, allAbilities[ 1 ].spellId or allAbilities[ 1 ].abilityId )
+end
+
+if allAbilities[ 2 ] then
+    table.insert( selectedAblilities, allAbilities[ 2 ].spellId or allAbilities[ 2 ].abilityId )
+end
+
+remort.ChooseSharedAbilities( selectedAblilities )
+```
 
 ## Смотрите также
 

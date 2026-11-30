@@ -6,13 +6,15 @@ description: Возвращает список предметов, входящ�
 
 Возвращает список предметов, входящих в бандл, если указанный предмет является бандлом.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
 itemLib.GetBundle( itemId: ObjectId ): table | nil
 ```
 
-Функция возвращает индексированный с 0 список идентификаторов предметов, входящих в состав бандла.
+Функция возвращает индексированный с `1` список идентификаторов предметов, входящих в состав бандла.
 
 ::: warning Замечание
 При появлении бандла на клиенте информация о его составе приходит не сразу, а через некоторое время. После изменения приходит событие `EVENT_GAME_ITEM_CHANGED` и соответствующие события об изменениях в слоте контейнера, если предмет находится в контейнере (сумка, экипировка и т.п.).
@@ -24,7 +26,7 @@ itemLib.GetBundle( itemId: ObjectId ): table | nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil` - индексированный с 0 список идентификаторов предметов, входящих в бандл, если предмет является бандлом, или `nil`, если предмет не является бандлом.
+Возвращает `table of ObjectId` | `nil` - индексированный с `1` список идентификаторов предметов, входящих в бандл, если предмет является бандлом, или `nil`, если предмет не является бандлом.
 
 ## Примеры
 
@@ -32,7 +34,7 @@ itemLib.GetBundle( itemId: ObjectId ): table | nil
 
 ```lua
 local bundle = itemLib.GetBundle( itemId )
-local firstBundleItemId = bundle and bundle[ 0 ]
+local firstBundleItemId = bundle and bundle[ 1 ]
 if firstBundleItemId then
     local bundleItemInfo = itemLib.GetItemInfo( firstBundleItemId )
     LogInfo( bundleItemInfo.name )

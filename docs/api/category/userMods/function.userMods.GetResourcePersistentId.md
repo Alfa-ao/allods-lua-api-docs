@@ -8,9 +8,14 @@ description: Возвращает постоянный уникальный ст
 
 ## Описание
 
+::: danger VERSION: <Badge type="warning" text="18.0.0" />
+
+DEPRECATED: Функция устарела и помечена к удалению, используйте `ResourceId:GetIntId()` или `common.GetIntIdFromResource( resourceId )`
+
 ```lua
 userMods.GetResourcePersistentId( resourceId: userdata ): string|nil
 ```
+:::
 
 Возвращает постоянный уникальный строковый идентификатор произвольного ресурса. Представляет собой строку длинной 32 символа, состоящую из символов шестнадцатеричной системы исчисления, записанных в верхнем регистре.
 

@@ -6,13 +6,15 @@ description: Извлекает информацию о качестве пре�
 
 Извлекает информацию о качестве предмета.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-itemLib.GetQuality( itemId: ObjectId ): table|nil
+itemLib.GetQuality( itemId: ObjectId ): table
 ```
 
-Функция возвращает таблицу с информацией о качестве указанного предмета. Если предмет не найден или информация недоступна, функция возвращает `nil`.
+Функция возвращает таблицу с информацией о качестве указанного предмета.
 
 ## Список параметров
 
@@ -20,8 +22,7 @@ itemLib.GetQuality( itemId: ObjectId ): table|nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil`.
-При успешном получении информации возвращается таблица со следующими полями:
+Возвращает `table` - таблица со следующими полями:
 
 - **`quality`** `(number(ITEM_QUALITY_*))` - Качество предмета.
 
@@ -37,7 +38,7 @@ itemLib.GetQuality( itemId: ObjectId ): table|nil
 
 ```lua
 local itemQuality = itemLib.GetQuality( itemId )
-local quality = itemQuality and itemQuality.quality
+local quality = itemQuality.quality
 ```
 
 ## Смотрите также

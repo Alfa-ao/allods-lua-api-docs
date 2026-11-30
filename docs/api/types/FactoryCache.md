@@ -26,8 +26,8 @@ description: Описание специального кэширующего в
 - [FactoryCache:GetName](/api/category/widget/FactoryCache/method.GetName.md) - всегда возвращает `__WidgetCache`
 - [FactoryCache:GetParent](/api/category/widget/FactoryCache/method.GetParent.md) - всегда возвращает `nil`
 - [FactoryCache:GetDebugInfo](/api/category/widget/FactoryCache/method.GetDebugInfo.md)
-- [FactoryCache:AddChild](/api/category/widget/FactoryCache/method.AddChild.md) - имеет упрощенную и оптимизированную реализацию, `noReposition` всегда `true`
-- [FactoryCache:CreateChildByDesc](/api/category/widget/FactoryCache/method.CreateChildByDesc.md) - имеет упрощенную и оптимизированную реализацию, `noReposition` всегда `true`, дополнительный параметр `noParent` - не добавлять родителя, использовать только если родитель будет немедленно (в том же кадре) задан через `AddChild`
+- [FactoryCache:AddChild](/api/category/widget/FactoryCache/method.AddChild.md) - имеет упрощенную и оптимизированную реализацию, `skipReposition` всегда `true`
+- [FactoryCache:CreateChildByDesc](/api/category/widget/FactoryCache/method.CreateChildByDesc.md) - имеет упрощенную и оптимизированную реализацию, `skipReposition` всегда `true`, дополнительный параметр `noParent` - не добавлять родителя, использовать только если родитель будет немедленно (в том же кадре) задан через `AddChild`
 
 ::: info
 Собственных специфических методов не имеет.

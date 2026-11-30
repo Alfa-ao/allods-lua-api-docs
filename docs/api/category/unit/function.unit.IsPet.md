@@ -8,9 +8,14 @@ description: Возвращает true, если указанный юнит я�
 
 ## Описание
 
+::: danger VERSION: <Badge type="warning" text="18.0.0" />
+
+DEPRECATED: Функция устарела и поммечена к удалению. Используйте `object.IsPet`
+
 ```lua
 unit.IsPet( unitId: ObjectId ): boolean
 ```
+:::
 
 Функция возвращает `true`, если указанный юнит является чьим-либо петом.
 

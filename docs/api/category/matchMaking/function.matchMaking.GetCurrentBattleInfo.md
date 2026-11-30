@@ -6,6 +6,8 @@ description: Извлекает общую информацию об инста�
 
 Извлекает общую информацию об инстанс-ивенте, в котором участвует аватар.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -30,7 +32,9 @@ matchMaking.GetCurrentBattleInfo(): table | nil
 
 - **`isCommonShard`** `(boolean)` - `true` если сражение межсерверное, иначе `false`
 
-- **`isPvE`** `(boolean)` - `true` если данный инстанс-ивент относится к сражениям против окружения, иначе `false`
+- **`isPvE`** `(boolean)` - `true` если данный инстанс-ивент относится к сражениям против окружения, иначе `false`.
+
+- **`isRatingShuffle`** `(boolean)` - `true` если данный инстанс-ивент является `зарубой 3х3`
 
 - **`mechanicsType`** `(number(ENUM_MatchMakingMechanicsType_*))` - тип игровой механики
 

@@ -31,11 +31,17 @@ guild.RequestOperationHistory( historyType: number, page: number, orderBy: numbe
 ::: info Перечисление
 Допустимые варианты для orderBy:
 
-- для `ENUM_GuildHistoryType_Money`: `ENUM_GuildHistoryOrder_*`
-
-- для `ENUM_GuildHistoryType_Items`: `ENUM_GuildItemsHistoryOrder_TIME`, `ENUM_GuildItemsHistoryOrder_AVATAR`, `ENUM_GuildItemsHistoryOrder_OPERATION`, `ENUM_GuildItemsHistoryOrder_TAB`
-
-- для `ENUM_GuildHistoryType_Vendor`: `ENUM_GuildItemsHistoryOrder_TIME`, `ENUM_GuildItemsHistoryOrder_AVATAR`, `ENUM_GuildItemsHistoryOrder_VENDOR`
+Для `ENUM_GuildHistoryType_Money`: 
+- `ENUM_GuildHistoryOrder_*`
+Для `ENUM_GuildHistoryType_Items`: 
+- `ENUM_GuildItemsHistoryOrder_TIME`
+- `ENUM_GuildItemsHistoryOrder_AVATAR`
+- `ENUM_GuildItemsHistoryOrder_OPERATION`
+- `ENUM_GuildItemsHistoryOrder_TAB`
+Для `ENUM_GuildHistoryType_Vendor`: 
+- `ENUM_GuildItemsHistoryOrder_TIME`
+- `ENUM_GuildItemsHistoryOrder_AVATAR`
+- `ENUM_GuildItemsHistoryOrder_VENDOR`
 :::
 
 - **`rearOrder`** `(boolean)` - обратный порядок

@@ -6,10 +6,12 @@ description: Возвращает таблицу с информацией о м
 
 Возвращает таблицу с информацией о мета-свойствах предмета.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-itemLib.GetMetaInfo( itemId: ObjectId ): table | nil
+itemLib.GetMetaInfo( itemId: ObjectId ): table
 ```
 
 Мета-предмет - это предмет, у которого существует 4 градации качества. Мета-предмет можно улучшать из одного качества в другое. При этом на каждом типе качества характеристики предмета соответствуют обычному предмету данного качества.
@@ -20,7 +22,7 @@ itemLib.GetMetaInfo( itemId: ObjectId ): table | nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil` - Если предмет найден, возвращается таблица со следующими полями.
+Возвращает `table` - таблица со следующими полями.
 
 - **`isInactive`** `(boolean)` - `true`, если предмет неактивирован, требует активации, без которой не может подвергаться апгрейду или апгрейдить другие предметы.
 
@@ -42,9 +44,7 @@ itemLib.GetMetaInfo( itemId: ObjectId ): table | nil
 
 ```lua
 local meta = itemLib.GetMetaInfo( itemId )
-if meta then
-    local isMetaItem = meta.isUpgradeAgent
-end
+local isMetaItem = meta.isUpgradeAgent
 ```
 
 ## Смотрите также

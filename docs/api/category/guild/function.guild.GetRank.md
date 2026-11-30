@@ -6,10 +6,12 @@ description: Возвращает ранг члена гильдии.
 
 Возвращает ранг члена гильдии.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-guild.GetRank( memberId: ObjectId ): number
+guild.GetRank( memberId: ObjectId ): number, rankId
 ```
 
 Функция извлекает и возвращает ранг члена гильдии по его идентификатору.
@@ -20,12 +22,15 @@ guild.GetRank( memberId: ObjectId ): number
 
 ## Возвращаемые значения
 
-Возвращает `number` - ранг игрока.
+Возвращает:
+
+- `number(int32_t)` - ранг игрока
+- `rankId(ResourceId)` - ресурс ранга игрока
 
 ## Примеры
 
 ### Получение ранга
 
 ```lua
-local rank = guild.GetRank( memberId )
+local rank, rankResource = guild.GetRank( memberId )
 ```

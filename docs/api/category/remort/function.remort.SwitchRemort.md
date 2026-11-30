@@ -6,19 +6,21 @@ description: Переключает на другого альтернативн
 
 Переключает на другого альтернативного персонажа.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-remort.SwitchRemort( name: WString, anonymous: boolean )
+remort.SwitchRemort( id: number, isAnonymus: boolean )
 ```
 
 Вызов функции возможен только после получения события `EVENT_REMORT_LIST_GAINED`.
 
 ## Список параметров
 
-- **`name`** `(WString)` - Имя персонажа.
+- **`id`** `(number(int64_t))` - серверный идентификатор персонажа.
 
-- **`anonymous`** `(boolean)` - Флаг анонимного переключения. Значение `true` указывает на необходимость анонимного переключения.
+- **`isAnonymus`** `(boolean)` - Флаг анонимного переключения. Значение `true` указывает на необходимость анонимного переключения.
 
 ## Возвращаемые значения
 
@@ -30,10 +32,9 @@ remort.SwitchRemort( name: WString, anonymous: boolean )
 
 ```lua
 if remort.CanGetRemortsList() then
-    local remorts = remort.GetRemortsList()
-    local remortInfo = remorts[ 0 ]
+    local remortInfo = remort.GetRemortsList()[ 1 ]
     if remortInfo and not remortInfo.isActive then
-        remort.SwitchRemort( remortInfo.name, false )
+        remort.SwitchRemort( remortInfo.id, false )
     end
 end
 ```

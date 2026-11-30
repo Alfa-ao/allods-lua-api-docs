@@ -6,6 +6,8 @@ description: Запрашивает у сервера исполнение оп�
 
 Запрашивает у сервера исполнение операции над заданными письмами.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -17,7 +19,7 @@ mailBox.RequestMailGroupOperation( operation: number, mailList: table )
 ## Список параметров
 
 - **`operation`** `(number(CmdMailGroupOperationOperationType_*))` - тип операции (`MARKREAD`, `GETATTACHMENT`, `DELETE`, `GETATTACHMENT_DELETE`)
-- **`mailList`** `(table)` - Список идентификаторов писем. Индексируется целыми числами от 0. Максимально допустимый размер - 20.
+- **`mailList`** `(table)` - Список идентификаторов писем. Индексируется целыми числами от `1`. Максимально допустимый размер - 20.
 
 ## Возвращаемые значения
 
@@ -28,7 +30,7 @@ mailBox.RequestMailGroupOperation( operation: number, mailList: table )
 ### Базовый вызов
 
 ```lua
-mailBox.RequestMailGroupOperation( CmdMailGroupOperationOperationType_MARKREAD, { [0] = mailId } )
+mailBox.RequestMailGroupOperation( CmdMailGroupOperationOperationType_MARKREAD, { mailId1, mailId2 } )
 ```
 
 ## Смотрите также

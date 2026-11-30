@@ -6,10 +6,12 @@ description: Определяет текущий виджет родительс
 
 Определяет текущий виджет родительским (Parent) по отношению к указанному.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-WidgetSafe:AddChild( wtChild: WidgetSafe, skipReposition : boolean | nil )
+WidgetSafe:AddChild( wtChild: WidgetSafe, skipReposition : boolean|nil )
 ```
 
 ::: warning Примечание 

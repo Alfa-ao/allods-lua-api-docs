@@ -1269,7 +1269,7 @@ EVENT_GUILD_SEASON_SECURE_AUTHORITY_CHANGED
 EVENT_GUILD_SELF_OPERATION_HISTORY_READY
 ```
 
-Событие присылается в ответ на запрос guild.RequestSelfOperationHistory( historyType ). После этого данные можно получить через guild.GetSelfOperationHistory( historyType ). 
+Событие присылается в ответ на запрос `guild.RequestSelfOperationHistory`. После этого данные можно получить через `guild.GetSelfOperationHistory`. 
 
 Доступность и корректность данных гарантированы только в процессе обработки данного события.
 

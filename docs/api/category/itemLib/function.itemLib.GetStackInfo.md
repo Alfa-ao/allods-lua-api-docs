@@ -6,13 +6,15 @@ description: Извлекает информацию о стеке предме�
 
 Извлекает информацию о стеке предмета.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-itemLib.GetStackInfo( itemId: ObjectId ): table | nil
+itemLib.GetStackInfo( itemId: ObjectId ): table
 ```
 
-Функция извлекает и возвращает таблицу с информацией о количестве и максимальном лимите предметов в стеке. Если предмет не найден, функция возвращает `nil`.
+Функция извлекает и возвращает таблицу с информацией о количестве и максимальном лимите предметов в стеке.
 
 ## Список параметров
 
@@ -20,13 +22,11 @@ itemLib.GetStackInfo( itemId: ObjectId ): table | nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil` - таблицу с информацией о стеке:
+Возвращает `table` - таблица с информацией о стеке:
 
-- **`count`** `(number)` - количество предметов в пачке.
+- **`count`** `(number(integer))` - количество предметов в пачке.
 
-- **`limit`** `(number)` - максимальное количество предметов в пачке.
-
-или `nil`, если предмет не найден.
+- **`limit`** `(number(integer))` - максимальное количество предметов в пачке.
 
 ## Примеры
 
@@ -34,7 +34,7 @@ itemLib.GetStackInfo( itemId: ObjectId ): table | nil
 
 ```lua
 local itemStack = itemLib.GetStackInfo( itemId )
-local itemStackCount = itemStack and itemStack.count
+local itemStackCount = itemStack.count
 ```
 
 ## Смотрите также

@@ -6,6 +6,8 @@ description: Возвращает список членов гильдии.
 
 Возвращает список членов гильдии.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -20,7 +22,7 @@ guild.GetMembers(): table
 
 ## Возвращаемые значения
 
-Возвращает `table` - индексированная с 0 таблица идентификаторов `(ObjectId)` членов гильдии.
+Возвращает `table` - индексированная с `1` таблица идентификаторов `(ObjectId)` членов гильдии.
 
 ## Примеры
 
@@ -28,8 +30,8 @@ guild.GetMembers(): table
 
 ```lua
 local members = guild.GetMembers()
-if members[ 0 ] then
-    local memberInfo = guild.GetMemberInfo( members[ 0 ] )
+if members[ 1 ] then
+    local memberInfo = guild.GetMemberInfo( members[ 1 ] )
     if memberInfo then
         local name = memberInfo.name
     end

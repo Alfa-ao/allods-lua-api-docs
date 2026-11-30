@@ -6,6 +6,8 @@ description: Извлекает статистику игрока по рейт�
 
 Извлекает статистику игрока по рейтинговой арене.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -16,6 +18,10 @@ matchMaking.GetRatingPvPScoreByUnitId( arenaType: number, unitId: ObjectId ): ta
 
 ::: warning Замечание
 В некоторых MM активностях функция недоступна. Проверить доступность можно посредством вызова `matchMaking.IsRatingPvPScoreAvailable`.
+:::
+
+::: tip Примечание
+Для разных типов событий используются разные данные. Например для `HPI` не имеют смысла `over_game` и `wins`, а для поединков `timeSpentMs` и `difficulty`
 :::
 
 ## Список параметров
@@ -31,26 +37,21 @@ matchMaking.GetRatingPvPScoreByUnitId( arenaType: number, unitId: ObjectId ): ta
 Поля возвращаемой таблицы:
 
 - **`currentSeason`** `(table)` - Данные по текущему сезону.
+    - **`over_game`** `(number)` - Всего игр.
+
+    - **`wins`** `(number)` - Количество побед.
+
+    - **`score`** `(number)` - Счет.
+
+    - **`top`** `(number)` - Место в рейтинге.
+
+    - **`timeSpentMs`** `(number)` - Затраченное время.
+
+    - **`difficulty`** `(table|nil)` - Сложность.
+        - **`name`** `(WString)` - Название.
 
 - **`lastSeason`** `(table|nil)` - Данные по прошлому сезону, структура аналогична `currentSeason`.
 
-Поля таблицы `currentSeason`:
-
-- **`over_game`** `(number)` - Всего игр.
-
-- **`wins`** `(number)` - Количество побед.
-
-- **`score`** `(number)` - Счет.
-
-- **`top`** `(number)` - Место в рейтинге.
-
-- **`timeSpentMs`** `(number)` - Затраченное время.
-
-- **`difficulty`** `(table|nil)` - Сложность.
-
-Поля таблицы `difficulty`:
-
-- **`name`** `(string)` - Название.
 
 ## Примеры
 
@@ -62,10 +63,6 @@ if ratingInfo then
     LogInfo( "Current player position in top 6x6: ", ratingInfo.currentSeason.top )
 end
 ```
-
-::: info Описание примера
-В примере запрашивается статистика игрока для арены 6x6. Если функция возвращает таблицу, из нее извлекается и выводится в лог текущее место игрока в рейтинге.
-:::
 
 ## Смотрите также
 

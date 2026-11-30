@@ -6,6 +6,8 @@ description: Возвращает информацию о балансе чле�
 
 Возвращает информацию о балансе члена гильдии в гильдейском банке.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -16,11 +18,11 @@ guild.GetMemberBalance( memberId: ObjectId ): number
 
 ## Список параметров
 
-- **`memberId`** `(ObjectId)` - идентификатор члена гильдии
+- **`memberId`** `(ObjectId|nil)` - идентификатор члена гильдии, если `nil`, то возвращает баланс аватара.
 
 ## Возвращаемые значения
 
-Возвращает `number` - баланс члена гильдии в меди.
+Возвращает `number(integer)` - баланс члена гильдии в меди.
 
 ## Примеры
 
@@ -28,8 +30,8 @@ guild.GetMemberBalance( memberId: ObjectId ): number
 
 ```lua
 local members = guild.GetMembers()
-if members[ 0 ] then
-    local value = guild.GetMemberBalance( members[ 0 ] )
+if members[ 1 ] then
+    local value = guild.GetMemberBalance( members[ 1 ] )
 end
 ```
 

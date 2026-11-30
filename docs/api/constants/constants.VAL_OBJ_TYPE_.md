@@ -2,6 +2,9 @@
 
 Типы идентификаторов значений:
 <!-- A:\GitHub\allods-lua-api-docs\docs\api\types\ValuedObjectLua.md -->
+
+<!-- #region basic-usage -->
+
 ```lua
 VAL_OBJ_TYPE_UNKNOWN, -- 0
 VAL_OBJ_TYPE_ITEM, -- 1
@@ -29,6 +32,15 @@ VAL_OBJ_TYPE_STRONGHOLD_CATEGORY, -- 22
 VAL_OBJ_TYPE_CHARACTER_CLASS, -- 23
 VAL_OBJ_TYPE_LFG_DESTINATION, -- 24
 VAL_OBJ_TYPE_ACTION_GROUP -- 25
+
+
+-- 18.0.0
+VAL_OBJ_TYPE_GLOSSARY
+VAL_OBJ_TYPE_SETBONUS
+VAL_OBJ_TYPE_SPECIAL_STAT
+VAL_OBJ_TYPE_NAVIGATION_LINK
 ```
+
+<!-- #endregion basic-usage -->
 
 [ValuedObject](/api/types/ValuedObjectLua.md)

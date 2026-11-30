@@ -43,4 +43,4 @@ description: ValuedObject - это обёртка игрового объект�
 
 ## Перечисления (Константы)
 
-<!--@include: @/api/constants/constants.VAL_OBJ_TYPE_.md{5,32}-->
+<!--@include: @/api/constants/constants.VAL_OBJ_TYPE_.md#basic-usage-->

@@ -8,9 +8,14 @@ description: Проверяет возможность свободного пр
 
 ## Описание
 
+::: danger VERSION: <Badge type="warning" text="18.0.0" />
+
+DEPRECATED: Функция устарела и помечена к удалению. Всегда возвращает `false`.
+
 ```lua
 lfgLib.IsFreePass( destinationId: LfgDestinationId ): boolean
 ```
+:::
 
 Функция проверяет возможность свободного прохода на указанную локацию без затрат ресурсов или альтвалюты.
 

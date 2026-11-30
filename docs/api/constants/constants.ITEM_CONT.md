@@ -29,3 +29,5 @@
 - **`ITEM_CONT_POWEREDLSWEAPON`** `(number)` - Святое оружие.
 
 - **`ITEM_CONT_GEMS`** `(number)` - Не актуально.
+
+- **`ITEM_CONT_GUILD_STORAGE`** `(number)` - Хранилище гильдии

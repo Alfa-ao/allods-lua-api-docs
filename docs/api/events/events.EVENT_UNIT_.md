@@ -24,54 +24,62 @@ EVENT_UNIT_CLASS_CHANGED
 EVENT_UNIT_DAMAGE_RECEIVED
 ```
 
-Событие присылается при нанесении повреждения юниту. Тип повреждения соответствует перечислению `ENUM_SubElement_...`. Для срабатывания данного события требуется указание идентификатора объекта `ObjectId(number)` в качестве параметра функции `common.RegisterEventHandler( eventFunction, sysEventName, params, requireMainThread )`.
+Событие присылается при нанесении урона юниту. 
 
-В зависимости от того, чем был нанесен урон, одно из следующих полей будет не nil. Следующие поля заполняются, если был факт срабатывания соответствующего модификатора. В данный момент: `overallAbsorbedDamage` = `absorb` + `barrier` + `toMount`, `overallPreventedDamage` = `multipliersAbsorb` + `runesAbsorb`.
+Для срабатывания данного события требуется срабатывание персонального фильтра по источнику, получателю или их владельцам. Смотри `common.RegisterEventHandler` и `common.EnablePersonalEvent`
 
 ::: warning Замечание
-- Если повреждений нет, то может быть несколько факторов, повлиявших на это (вовсе не обязательно, что такой фактор только один).
-- Если повреждений нет и ни один из факторов не сработал, то можно считать, что урон был полностью поглощен (full absorb).
+- Если урона нет, то может быть несколько факторов, повлиявших на это (вовсе не обязательно, что такой фактор только один).
+- Если урона нет и ни один из факторов не сработал, то можно считать, что урон был полностью поглощен (full absorb).
 :::
+
+Для данного события существует событие обновления информации о источнике и цели, подробности смотри в `EVENT_UNIT_DAMAGE_RECEIVED_UPDATE`
 
 ### Список параметров
 
-- **`source`** `(ObjectId|nil)` - Идентификатор того, кто наносит повреждения.
-- **`sourceName`** `(WString)` - Имя того, кто наносит повреждения.
-- **`target`** `(ObjectId)` - Идентификатор того, кто получает повреждения. Этот объект может уже исчезнуть, и надо проверять его на существование (см. object.IsExist()).
-- **`amount`** `(number)` - Количество нанесенных повреждений.
+- **`amount`** `(number)` - общее значение урона.
 - **`ability`** `(WString)` - Имя спелла или умения.
-- **`sysSubElement`** `(string(ENUM_SubElement_...))` - Тип повреждения. Значения соответствуют перечислению `ENUM_SubElement_...`.
-- **`lethal`** `(boolean|nil)` - Этот удар был финальным. Юнит умер.
-- **`spellId`** (`SpellId``(ResourceId)` | `nil`) - Id спелла, если били спеллом.
-- **`abilityId`** (`AbilityId``(ResourceId)` | `nil`) - Id абилки, если били абилкой.
-- **`buffId`** (`BuffId``(ResourceId)` | `nil`) - Id буффа, если били буффом.
-- **`mapModifierId`** (`MapModifierId``(ResourceId)` | `nil`) - Модификатор карты, если повреждения от модификатора карты.
-- **`isFall`** `(boolean)` - Повреждение от падения.
-- **`isExploit`** `(boolean)` - Повреждения от эксплойта.
-- **`isDodge`** `(boolean|nil)` - Увернулась ли цель от удара.
-- **`isMiss`** `(boolean|nil)` - Был ли промах.
-- **`isCritical`** `(boolean|nil)` - Был ли нанесён Critical Damage (увеличенное повреждение).
-- **`isGlancing`** `(boolean|nil)` - Был ли нанесён glancing damage (уменьшенное повреждение).
-- **`shieldBlock`** `(number)` - Величина заблокированного урона, если был Shield Block, иначе 0.
-- **`parry`** `(number)` - Величина парированного урона, если был Parry, иначе 0.
-- **`resist`** `(number)` - Величина зарезистенного урона, если был резист, иначе 0.
-- **`barrier`** `(number)` - Величина урона, поглощенного барьером, если последний сработал, иначе 0.
-- **`absorb`** `(number)` - Неотрицательная величина урона, поглощенного бафами.
-- **`toMount`** `(number)` - Неотрицательная величина урона, поглощенного маунтом.
-- **`multipliersAbsorb`** `(number)` - Величина, на которую уменьшился урон из-за множителей урона на цели (может быть отрицательной, если урон увеличился).
-- **`runesAbsorb`** `(number)` - Неотрицательная величина урона, отраженного защитными рунами.
-- **`damageSource`** `(string)` - Тип источника урона. Возможные значения: 
-    - `DamageSource_SPELL`
-    - `DamageSource_DOT`
-    - `DamageSource_MAINATTACK`
-    - `DamageSource_RANGEDATTACK`
-    - `DamageSource_BARRIER`
-    - `DamageSource_DAMAGEPOOL`
-    - `DamageSource_OTHER`
-- **`overallAbsorbedDamage`** `(number)` - Величина всего поглощенного урона (урон ушёл в какую-то сущность).
-- **`overallPreventedDamage`** `(number)` - Величина всего предотвращённого урона (урон вообще не попал в игрока).
-- **`sourceTags`** (`table` of `CombatTagId` | `nil`) - Список усиливающих и ослабляющих эффектов на том, кто наносит повреждения.
-- **`targetTags`** (`table` of `CombatTagId` | `nil`) - Список усиливающих и ослабляющих эффектов на том, кто получает повреждения.
+- **`sysSubElement`** `(string(ENUM_SubElement_...))` - Тип урона.
+- **`damageSource`** `(number(ENUM_DamageSource_*))` - тип источника урона.
+- **`sourceTags`** `(table of CombatTagId|nil)` - Список (индексирован с `1`) усиливающих и ослабляющих эффектов на том, кто наносит урон.
+- **`targetTags`** `(table of CombatTagId|nil)` - Список (индексирован с `1`) усиливающих и ослабляющих эффектов на том, кто получает урон.
+
+- В зависимости от того, чем был нанесен урон, одно из следующих полей будет не `nil`:
+
+    - **`spellId`** `(SpellId(ResourceId))` - Id спелла.
+    - **`abilityId`** `(AbilityId(ResourceId))` - Id абилки.
+    - **`buffId`** `(BuffId(ResourceId))` - Id буффа.
+    - **`mapModifierId`** `(MapModifierId(ResourceId))` - Id модификатора карты.
+    - **`isFall`** `(boolean)` - Урон от падения.
+    - **`isExploit`** `(boolean)` - Урон от эксплойта.
+    - **`isAstralHit`** `(boolean)` - Урон от астрала.
+
+- Следующие поля заполняются, если был факт срабатывания соответствующего модификатора:
+
+    - **`isDodge`** `(boolean|nil)` - Увернулась ли цель от удара.
+    - **`isMiss`** `(boolean|nil)` - Был ли промах.
+    - **`isCritical`** `(boolean|nil)` - Был ли нанесён Critical Damage (увеличенный урон).
+    - **`isGlancing`** `(boolean|nil)` - Был ли нанесён glancing damage (уменьшенный урон).
+    - **`lethal`** `(boolean|nil)` - этот удар был финальным. Юнит умер.
+
+
+- **`shieldBlock`** `(number(int))` - Величина заблокированного урона, если был Shield Block, иначе 0.
+- **`parry`** `(number(int))` - Величина парированного урона, если был Parry, иначе 0.
+- **`resist`** `(number(int))` - Величина зарезистенного урона, если был резист, иначе 0.
+- **`barrier`** `(number(int))` - Величина урона, поглощенного барьером, если последний сработал, иначе 0.
+- **`absorb`** `(number(int))` - Неотрицательная величина урона, поглощенного бафами.
+- **`toMount`** `(number(int))` - Неотрицательная величина урона, поглощенного маунтом.
+- **`multipliersAbsorb`** `(number(int))` - Величина, на которую уменьшился урон из-за множителей урона на цели (может быть отрицательной, если урон увеличился).
+- **`runesAbsorb`** `(number(int))` - Неотрицательная величина урона, отраженного защитными рунами.
+- **`overallAbsorbedDamage`** `(number(int))` - Величина всего поглощенного урона (урон ушёл в какую-то сущность).
+- **`overallPreventedDamage`** `(number(int))` - Величина всего предотвращённого урона (урон вообще не попал в игрока).
+
+
+
+В данный момент:
+
+- `overallAbsorbedDamage` = `absorb` + `barrier` + `toMount`
+- `overallPreventedDamage` = `multipliersAbsorb` + `runesAbsorb`.
 
 ### Примеры
 
@@ -147,6 +155,7 @@ common.RegisterEventHandler( OnFunc, "EVENT_UNIT_DAMAGE_RECEIVED", {
 
 - [CombatTagId](/api/types/CombatTagId.md)
 - [ENUM_SubElement](/api/enums/enums.ENUM_SubElement.md)
+- [ENUM_DamageSource](/api/enums/enums.ENUM_DamageSource.md)
 
 ---
 

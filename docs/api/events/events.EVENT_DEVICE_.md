@@ -154,7 +154,7 @@ common.RegisterEventHandler( OnDeviceCooldownStarted, "EVENT_DEVICE_COOLDOWN_STA
 EVENT_DEVICE_DAMAGE_RECEIVED
 ```
 
-Событие присылается при нанесении повреждения устройству.
+Событие присылается при нанесении урона устройству.
 
 Для данного события существует событие обновления информации о источнике и цели, подробности смотри в `EVENT_DEVICE_DAMAGE_RECEIVED_UPDATE`
 

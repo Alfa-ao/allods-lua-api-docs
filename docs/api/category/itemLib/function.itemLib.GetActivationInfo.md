@@ -6,35 +6,29 @@ description: Возвращает информацию об активации �
 
 Возвращает информацию об активации созданных предметов.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-itemLib.GetActivationInfo( itemId: ObjectId ): table | nil
+itemLib.GetActivationInfo( itemId: ObjectId ): table
 ```
 
-Функция возвращает таблицу с информацией об активации указанного созданного предмета или `nil` в случае возникновения ошибки.
+Функция возвращает таблицу с информацией об активации указанного созданного предмета.
 
 ## Список параметров
 
-- **`itemId`** `(ObjectId)`
-
-  Идентификатор предмета.
+- **`itemId`** `(ObjectId)` - Идентификатор предмета.
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil` - таблица с информацией об активации предмета или `nil` при возникновении ошибки.
+Возвращает `table` - таблица с информацией об активации предмета.
 
-- **`isInactive`** `(boolean)`
+- **`isInactive`** `(boolean)` - Предмет неактивирован и требует активации.
 
-  Предмет неактивирован и требует активации.
+- **`cost`** `(number(integer)|nil)` - Стоимость активации предмета. Значение `nil` возвращается, если предмет не требует активации или активация бесплатна.
 
-- **`cost`** `(number|nil)`
-
-  Стоимость активации предмета. Значение `nil` возвращается, если предмет не требует активации или активация бесплатна.
-
-- **`isItemActivator`** `(boolean)`
-
-  Предмет является инструментом для активации других предметов.
+- **`isItemActivator`** `(boolean)` - Предмет является инструментом для активации других предметов.
 
 ## Примеры
 
@@ -42,7 +36,7 @@ itemLib.GetActivationInfo( itemId: ObjectId ): table | nil
 
 ```lua
 local info = itemLib.GetActivationInfo( instrumentId )
-if info and info.isItemActivator then
+if info.isItemActivator then
     avatar.ActivateItem( itemId, instrumentId )
 end
 ```

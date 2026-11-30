@@ -6,13 +6,15 @@ description: Возвращает список альтернативных пе
 
 Возвращает список альтернативных персонажей, на которых может переключиться главный игрок.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
 remort.GetRemortsList(): table
 ```
 
-Функция возвращает индексированный с `0` список информации об альтернативных персонажах. Вызов функции допускается только после получения события `EVENT_REMORT_LIST_GAINED`.
+Функция возвращает индексированный с `1` список информации об альтернативных персонажах. Вызов функции допускается только после получения события `EVENT_REMORT_LIST_GAINED`.
 
 ## Список параметров
 
@@ -20,7 +22,9 @@ remort.GetRemortsList(): table
 
 ## Возвращаемые значения
 
-Возвращает `table` - индексированный с 0 список информации об альтернативных персонажах. Каждая вложенная таблица содержит следующие поля:
+Возвращает `table of tables` - индексированный с `1` список информации об альтернативных персонажах. Каждая вложенная таблица содержит следующие поля:
+
+- **`id`** `(number(integer))` - серверный идентификатор персонажа
 
 - **`name`** `(WString)` - Имя персонажа.
 
@@ -42,10 +46,8 @@ remort.GetRemortsList(): table
 
 ```lua
 if remort.CanGetRemortsList() then
-    local remorts = remort.GetRemortsList()
-    for i = 0, table.nkeys( remorts ) - 1 do
-        local remort = remorts[ i ]
-        LogInfo( remort.name )
+    for _, remortInfo in ipairs( remort.GetRemortsList() ) do
+        LogInfo( remortInfo.id, remortInfo.name )
     end
 end
 ```

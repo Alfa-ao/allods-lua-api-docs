@@ -11,10 +11,7 @@ description: Возвращает текущий особый визуальны
 ## Описание
 
 ```lua
-unit.GetPlayerRegalia( 
-    playerId: ObjectId, 
-    regaliaType: number 
-): TitleId|BannerId|PortraitId|nil
+unit.GetPlayerRegalia( playerId: ObjectId, regaliaType: number ): TitleId|BannerId|PortraitId|nil
 ```
 
 Функция возвращает особый визуальный элемент (регалию) указанного игрока по её типу. Регалии - это объекты, которые визуально `висят` над игроком или отображаются при наведении: титул, знамя, портрет. Тип запрашиваемой регалии задаётся перечислением `ENUM_PLAYER_REGALIA`.

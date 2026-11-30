@@ -1,10 +1,13 @@
 ## GUILD_MEMBER_RIGHT
+
 Определяет права члена гильдии.
 
 ### Описание
+
 Числовое перечисление.
 
 ### Список значений
+
 - **`GUILD_MEMBER_RIGHT_CHAT`** `(number)` - Доступ в чат гильдии.
 
 - **`GUILD_MEMBER_RIGHT_OFFICER_CHAT`** `(number)` - Доступ в чат офицеров.
@@ -40,3 +43,10 @@
 - **`GUILD_MEMBER_RIGHT_DISTRIBUTE_TABARDS`** `(number)` - Право распределять гербы.
 
 - **`GUILD_MEMBER_RIGHT_CREATE_GUILD_HALL`** `(number)` - Право создавать зал гильдии.
+
+
+
+- **`GUILD_MEMBER_RIGHT_MANAGE_FLAGS`** `(number)`
+- **`GUILD_MEMBER_RIGHT_USE_GUILD_STORAGE`** `(number)`
+- **`GUILD_MEMBER_RIGHT_MANAGE_GUILD_STORAGE`** `(number)`
+- **`GUILD_MEMBER_RIGHT_UNLOCK_GUILD_STORAGE_TAB`** `(number)`

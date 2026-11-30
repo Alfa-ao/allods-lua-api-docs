@@ -6,13 +6,15 @@ description: Проверяет возможность обмена предме
 
 Проверяет возможность обмена предмета на бирже наград.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-itemLib.GetExchangeInfo( itemId: ObjectId ): table | nil
+itemLib.GetExchangeInfo( itemId: ObjectId ): table
 ```
 
-Функция возвращает таблицу с информацией о возможности обмена предмета на бирже наград или `nil`, если идентификатор предмета некорректен.
+Функция возвращает таблицу с информацией о возможности обмена предмета на бирже наград.
 
 ## Список параметров
 
@@ -20,11 +22,11 @@ itemLib.GetExchangeInfo( itemId: ObjectId ): table | nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil` - таблица с информацией об обмене или `nil`, если идентификатор предмета некорректен.
+Возвращает `table` - таблица с информацией об обмене.
 
-- **`isRewardsExchange`** `(boolean)` - Признак наличия предмета на бирже наград.
+- **`isRewardsExchange`** `(boolean)` - `true`, если такой предмет есть на бирже.
 
-- **`canExchange`** `(boolean)` - Признак возможности продажи предмета на биржу.
+- **`canExchange`** `(boolean)` - `true`, если предмет можно продать на биржу.
 
 ## Примеры
 
@@ -32,7 +34,7 @@ itemLib.GetExchangeInfo( itemId: ObjectId ): table | nil
 
 ```lua
 local info = itemLib.GetExchangeInfo( itemId )
-if info and info.isRewardsExchange then
+if info.isRewardsExchange then
     LogInfo( "Обмен возможен" )
 end
 ```

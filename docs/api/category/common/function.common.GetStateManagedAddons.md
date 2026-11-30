@@ -6,7 +6,7 @@ description: Возвращает информацию об аддонах, до
 
 Возвращает информацию об аддонах, доступных для программного управления.
 
-[<Badge type="warning" text="16.0.00.46" />](/changelog/16.0.0.md#16.0.0-ADDON_LOAD)
+[<Badge type="warning" text="16.0.00.46" />](/changelog/16.0.0.md#16.0.0-ADDON_LOAD) <Badge type="warning" text="18.0.0" />
 
 ## Описание
 
@@ -28,6 +28,8 @@ common.GetStateManagedAddons(): table
 - **`name`** `(string)` - имя аддона.
 
 - **`state`** `(number)` - текущий статус аддона. Значения соответствуют перечислению `ADDON_STATE_*`.
+
+- **`userAddon`** `(boolean)` - является ли пользовательским аддоном
 
 ## Примеры
 

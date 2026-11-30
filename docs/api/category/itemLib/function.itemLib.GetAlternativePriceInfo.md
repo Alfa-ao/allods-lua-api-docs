@@ -6,6 +6,8 @@ description: Извлекает информацию об альтернатив
 
 Извлекает информацию об альтернативной цене предмета.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -20,13 +22,13 @@ itemLib.GetAlternativePriceInfo( itemId: ObjectId ): table|nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil` - индексированная с `0` таблица цен в альтернативных валютах или `nil`, если альтернативная цена отсутствует.
+Возвращает `table` | `nil` - индексированная с `1` таблица цен в альтернативных валютах или `nil`, если альтернативная цена отсутствует.
 
 Каждая цена представлена таблицей со следующими полями:
 
 - **`currencyId`** `(CurrencyId)` - Идентификатор ресурса альтернативной валюты.
 
-- **`value`** `(number)` - Цена в этой валюте.
+- **`value`** `(number(integer))` - Цена в этой валюте.
 
 ## Примеры
 
@@ -34,7 +36,7 @@ itemLib.GetAlternativePriceInfo( itemId: ObjectId ): table|nil
 
 ```lua
 local alternativePriceInfo = itemLib.GetAlternativePriceInfo( itemId )
-local value = alternativePriceInfo and alternativePriceInfo[0] and alternativePriceInfo[0].value
+local value = alternativePriceInfo and alternativePriceInfo[1] and alternativePriceInfo[1].value
 ```
 
 ## Смотрите также

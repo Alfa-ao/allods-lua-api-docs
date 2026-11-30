@@ -1,10 +1,12 @@
 ---
-description: Выделяет юнит заданным декалом и цветом типа Color.
+description: Выделяет юнит заданными декалью и цветом типа Color.
 ---
 
 # unit.Select
 
-Выделяет юнит заданным декалом и цветом типа Color.
+Выделяет юнит заданными декалью и цветом типа Color.
+
+<Badge type="warning" text="18.0.0" />
 
 ## Описание
 
@@ -12,7 +14,7 @@ description: Выделяет юнит заданным декалом и цве
 unit.Select( unitId: ObjectId, visible: boolean, decalId: DecalObjectId, color: Color | nil, thickness: float | nil )
 ```
 
-Функция выделяет юнит заданным декалом и цветом типа `Color`.
+Функция выделяет заданными декалью и цветом типа `Color`.
 
 ## Список параметров
 
@@ -20,11 +22,11 @@ unit.Select( unitId: ObjectId, visible: boolean, decalId: DecalObjectId, color: 
 
 - **`visible`** `(boolean)` - Определяет, показать или убрать выделение.
 
-- **`decalId`** `(DecalObjectId)` - Идентификатор декала.
+- **`decalId`** `(DecalObjectId|nil)` - идентификатор декали, должен быть задан если `visible == true`.
 
-- **`color`** `(Color|nil)` - Цвет выделения.
+- **`color`** `(Color|nil)` - цвет выделения, должен быть задан если `visible == true`.
 
-- **`thickness`** `(float|nil)` - Толщина выделения.
+- **`thickness`** `(float|nil)` - толщина, должна быть задана если `visible == true`.
 
 ## Возвращаемые значения
 
@@ -36,6 +38,7 @@ unit.Select( unitId: ObjectId, visible: boolean, decalId: DecalObjectId, color: 
 
 ```lua
 local color = { r = 1, g = 1, b = 1, a = 0 }
+local decalId = common.GetStateRelatedResourceGroup( "Common" ):GetResource( "TargetSelect", ENUM_UIAliasResourceType_DecalTemplate )
 unit.Select( unitId, true, decalId, color, 2 )
 
 unit.Select( unitId, false, nil, nil, nil )

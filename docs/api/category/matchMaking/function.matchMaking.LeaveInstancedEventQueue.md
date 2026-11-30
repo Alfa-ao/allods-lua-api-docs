@@ -6,10 +6,12 @@ description: Выходит из очереди на инстанс-ивент.
 
 Выходит из очереди на инстанс-ивент.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-matchMaking.LeaveInstancedEventQueue( eventId: ObjectId )
+matchMaking.LeaveInstancedEventQueue( eventId: ObjectId|InstancedEventResourceId )
 ```
 
 Функция инициирует выход главного персонажа из очереди на указанный инстанс-ивент. Если аватар не состоит в очереди на заданный инстанс-ивент, вызов функции считается ошибкой. Для предварительной проверки состояния очереди используется функция `matchMaking.GetEventInfo` (поле `isAvatarJoined`).
@@ -20,7 +22,7 @@ matchMaking.LeaveInstancedEventQueue( eventId: ObjectId )
 
 ## Список параметров
 
-- **`eventId`** `(ObjectId)` - Идентификатор соответствующего инстанс-ивента.
+- **`eventId`** `(ObjectId|InstancedEventResourceId)` - Идентификатор соответствующего инстанс-ивента.
 
 ## Возвращаемые значения
 

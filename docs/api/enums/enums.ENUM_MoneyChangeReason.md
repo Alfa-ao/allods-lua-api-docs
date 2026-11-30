@@ -19,3 +19,5 @@
 - **`ENUM_MoneyChangeReason_Taxes`** `(number|string)`
 
 - **`ENUM_MoneyChangeReason_Correction`** `(number|string)`
+
+- **`ENUM_MoneyChangeReason_StorageTabPayment`** `(number|string)`

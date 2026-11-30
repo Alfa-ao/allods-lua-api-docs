@@ -1,10 +1,12 @@
 ---
-description: Управляет отображением системного тултипа (всплывающего описания).
+description: Отправляет команду системному тултипу (всплываюшие описания).
 ---
 
 # common.CallTooltip
 
-Управляет отображением системного тултипа (всплывающего описания).
+Отправляет команду системному тултипу (всплываюшие описания).
+
+<Badge type="warning" text="18.0.0" />
 
 ## Описание
 
@@ -12,7 +14,7 @@ description: Управляет отображением системного т
 common.CallTooltip( isActive: boolean, tooltipData: table | nil )
 ```
 
-Функция управляет отображением системного тултипа (всплывающего описания). При передаче `true` в параметре `isActive` инициируется показ тултипа на основе данных из таблицы `tooltipData`. При передаче `false` активный тултип скрывается.
+Функция отправляет команду системному тултипу (всплываюшие описания). При передаче `true` в параметре `isActive` инициируется показ тултипа на основе данных из таблицы `tooltipData`. При передаче `false` активный тултип скрывается.
 
 ::: details Описание tooltipData
 > [!WARNING]
@@ -20,24 +22,24 @@ common.CallTooltip( isActive: boolean, tooltipData: table | nil )
 
 **Обязательные поля:**
 
-- **`tooltip`** `(number)` - тип тултипа, подробнее смотри в разделе `TOOLTIP_*`
+- **`tooltip`** `(number(TOOLTIP_*))` - тип тултипа.
 - Обязательные поля конкретного типа (подробнее в разделе `Типы тултипов`).
 
 **Опциональные поля:**
 
-- **`tooltipLocker`** `(boolean)` `false` - принудительно разрешает блокировку тултипа. По умолчанию блокировка разрешена для некоторых типов тултипов и тултипов, содержащих активные ссылки.
+- **`tooltipLocker`** `(boolean)` `[false]` - принудительно разрешает блокировку тултипа. По умолчанию блокировка разрешена для некоторых типов тултипов и тултипов, содержащих активные ссылки.
 
-- **`tooltipNoDelay`** `(boolean)` `false` - отображает тултип без задержки. По умолчанию задержка составляет 300 мс. Используется только при обновлении существующего тултипа.
+- **`tooltipNoDelay`** `(boolean)` `[false]` - отображает тултип без задержки. По умолчанию задержка составляет `300 мс`. Используется только при обновлении существующего тултипа.
 
-- **`forceHideCompare`** `(boolean)` `false` - отключает вычисление и отображение дополнительных тултипов сравнения.
+- **`forceHideCompare`** `(boolean)` `[false]` - не вычислять и не показывать дополнительные тултипы.
 
-- **`customCompare`** `(table)` - таблица с описателями дополнительных тултипов (индексация от 1). Порядок отображения: сверху вниз.
+- **`customCompare`** `(table of tables (tooltipData))` - таблица с описателями дополнительных тултипов (индексация от `1`). Порядок отображения: сверху вниз.
 
-- **`rect`** `(table)` - `WidgetRect` виджет привязки тултипа (подробнее в разделе `Позиционирование тултипа`).
+- **`rect`** `(table(WidgetRect))` - виджет привязки тултипа (подробнее в разделе `Позиционирование тултипа`).
 
-- **`shortcut`** `(table)` - `tooltipShortcutData` таблица параметров шортката (подробнее в разделе `Описание tooltipShortcutData`).
+- **`shortcut`** `(table(tooltipShortcutData))` - таблица параметров шортката (подробнее в разделе `Описание tooltipShortcutData`).
 
-- **`number`** `(table)` - таблица, описывающая кастомный элемент тултипа (подробнее в разделе `Компоненты тултипа`).
+- **`[number (int)]`** `(table)` - таблица, описывающая кастомный элемент тултипа (подробнее в разделе `Компоненты тултипа`).
 
 - Опциональные поля конкретного типа (подробнее в разделе `Типы тултипов`).
 :::
@@ -47,33 +49,33 @@ common.CallTooltip( isActive: boolean, tooltipData: table | nil )
 
 **Поля таблицы (все являются опциональными):**
 
-- **`LMB`** (`table(ValuedText:SetTextValues)`) - описание для клика левой кнопкой мыши.
+- **`[LMB]`** `(table(ValuedText:SetTextValues))` - описание для клика левой кнопкой мыши.
 
-- **`LMBDOUBLE`** (`table(ValuedText:SetTextValues)`) - описание для двойного клика левой кнопкой мыши.
+- **`[LMBDOUBLE]`** `(table(ValuedText:SetTextValues))` - описание для двойного клика левой кнопкой мыши.
 
-- **`RMB`** (`table(ValuedText:SetTextValues)`) - описание для клика правой кнопкой мыши.
+- **`[RMB]`** `(table(ValuedText:SetTextValues))` - описание для клика правой кнопкой мыши.
 
-- **`MMB`** (`table(ValuedText:SetTextValues)`) - описание для клика колесиком мыши.
+- **`[MMB]`** `(table(ValuedText:SetTextValues))` - описание для клика колесиком мыши.
 
-- **`LMBALT`** (`table(ValuedText:SetTextValues)`) - описание для клика левой кнопкой мыши с зажатым Alt.
+- **`[LMBALT]`** `(table(ValuedText:SetTextValues))` - описание для клика левой кнопкой мыши с зажатым Alt.
 
-- **`LMBSHIFT`** (`table(ValuedText:SetTextValues)`) - описание для клика левой кнопкой мыши с зажатым Shift.
+- **`[LMBSHIFT]`** `(table(ValuedText:SetTextValues))` - описание для клика левой кнопкой мыши с зажатым Shift.
 
-- **`LMBCTRL`** (`table(ValuedText:SetTextValues)`) - описание для клика левой кнопкой мыши с зажатым Ctrl.
+- **`[LMBCTRL]`** `(table(ValuedText:SetTextValues))` - описание для клика левой кнопкой мыши с зажатым Ctrl.
 
-- **`RMBALT`** (`table(ValuedText:SetTextValues)`) - описание для клика правой кнопкой мыши с зажатым Alt.
+- **`[RMBALT]`** `(table(ValuedText:SetTextValues))` - описание для клика правой кнопкой мыши с зажатым Alt.
 
-- **`RMBCTRL`** (`table(ValuedText:SetTextValues)`) - описание для клика правой кнопкой мыши с зажатым Ctrl.
+- **`[RMBCTRL]`** `(table(ValuedText:SetTextValues))` - описание для клика правой кнопкой мыши с зажатым Ctrl.
 
-- **`RMBSHIFT`** (`table(ValuedText:SetTextValues)`) - описание для клика правой кнопкой мыши с зажатым Shift.
+- **`[RMBSHIFT]`** `(table(ValuedText:SetTextValues))` - описание для клика правой кнопкой мыши с зажатым Shift.
 
-- **`LMBDRAG`** (`table(ValuedText:SetTextValues)`) - описание для Drag&Drop.
+- **`[LMBDRAG]`** `(table(ValuedText:SetTextValues))` - описание для Drag&Drop.
 
-- **`LRMB`** (`table(ValuedText:SetTextValues)`) - описание для зажатия левой и правой кнопок мыши.
+- **`[LRMB]`** `(table(ValuedText:SetTextValues))` - описание для зажатия левой и правой кнопок мыши.
 
-- **`sysSectionName`** `(string)` - имя секции клавиатурной реакции.
+- **`[sysSectionName]`** `(string)` - имя секции клавиатурной реакции.
 
-- **`sysBindName`** `(string)` - имя бинда клавиатурной реакции.
+- **`[sysBindName]`** `(string)` - имя бинда клавиатурной реакции.
 :::
 
 ::: details Правила сборки тултипа {open}
@@ -81,7 +83,7 @@ common.CallTooltip( isActive: boolean, tooltipData: table | nil )
 - Если в тултипе задан шаблон `TOOLTIP_NONE` и присутствуют кастомные компоненты, сборка производится из кастомных компонентов в порядке индексов.
 - Если имеются и шаблон, и кастомные компоненты, шаблон резолвится в индексы и объединяется с кастомными компонентами.
 
-Логика сборки в коде:
+В коде выглядит так:
 ```lua
 local content = GetTemplateContent( params )
 local customContent = GetCustomContent( params )
@@ -120,7 +122,7 @@ end
   + Сверху (нижние границы тултипа и виджета совпадают) `ИЛИ`
   + По центру экрана (таргет игнорируется) - без проверки границ.
 
-**Дополнительные тултипы (тултипы сравнения)** всегда склеиваются в стопку. Алгоритм пытается разместить стопку:
+**Дополнительные тултипы (тултипы сравнения)** всегда склеены в стопку, стараемся разместить ее:
 - **По X:**
   + Обязательно формируется цепочка 
   
@@ -128,7 +130,7 @@ end
     
     Приоритетно слева направо, но в случае выхода за границы экрана - справа налево (без проверки границ). 
     
-    Основной тултип при этом может быть перепозиционирован по X.
+    Основной тултип при этом может быть перепозиционирован по `X`.
 - **По Y:**
   + Верхние границы основного и стопки дополнительных тултипов совпадают `ИЛИ`
   + Нижние границы совпадают `ИЛИ`
@@ -139,17 +141,17 @@ end
 Для каждого типа тултипа определяются специфичные параметры. 
 Параметры без квадратных скобок являются обязательными, со скобками - опциональными. 
 > [!IMPORTANT]
-> Звездочкой (`*`) отмечены специфические параметры, задавать которые не рекомендуется. 
+> Звездочкой `*` отмечены `специфические` параметры, задавать которые не рекомендуется. 
 
-Под `ValidText` подразумевается непустой `WString`, `ValuedText` или `ValuedObject`.
+В данном блоке под `ValidText` подразумевается непустой `WString` / `ValuedText` / `ValuedObject`.
 
 - **`TOOLTIP_NONE`** - шаблон отсутствует, собирается полностью вручную.
 
 ---
 
 - **`TOOLTIP_SIMPLE`** - простой тултип.
-  - `name` `(ValidText)` - текст. Формат: 
-    ```
+  - `name` `(ValidText)` - текст. Формат (в одну строку): 
+    ```xml
     <header>
         <tip_white>
             <r name = "value" parsing = "smart" />
@@ -160,16 +162,16 @@ end
 ---
 
 - **`TOOLTIP_SIMPLEDESC`** - простой тултип-описание.
-  - `name` `(ValidText)` - имя. Формат: 
-    ```
+  - `name` `(ValidText)` - имя. Формат (в одну строку): 
+    ```xml
     <header>
         <tip_white>
             <r name = "value" parsing = "smart" />
         </tip_white>
     </header>
     ```
-  - `desc` `(ValidText)` - описание. Формат: 
-    ```
+  - `desc` `(ValidText)` - описание. Формат (в одну строку): 
+    ```xml
     <tip_golden alignx = "left" >
         <r name = "value" parsing = "smart" />
     </tip_golden>
@@ -180,36 +182,36 @@ end
 
 - **`TOOLTIP_UNIT`** - тултип юнита.
   - `unitId` `(ObjectId)` - идентификатор юнита.
-  - `name` `(ValidText)` - оверрайд имени.
+  - `[name]` `(ValidText)` - оверрайд имени.
 
 ---
 
 - **`TOOLTIP_ITEM`** - тултип предмета.
   - `itemId` `(ObjectId)` - идентификатор предмета.
-  - `name` `(ValidText)` - оверрайд имени.
-  - `desc` `(ValidText)` - оверрайд описания.
-  - `ignoreBinding` `(boolean)` - если `true`, предмет считается непривязанным.
-  - `binding` `(number)` - `enum ITEM_BINDING_*` оверрайд биндинга.
-  - `bindResult` `(boolean)` - если `true`, считается, что предмет привязывается при получении.
-  - `isCursed` `(boolean)` - оверрайд статуса проклятости.
-  - `count` `(number|int)` - оверрайд количества предметов в стаке.
+  - `[name]` `(ValidText)` - оверрайд имени.
+  - `[desc]` `(ValidText)` - оверрайд описания.
+  - `[ignoreBinding]` `(boolean)` - если `true`, предмет считается непривязанным.
+  - `[binding]` `(number(ITEM_BINDING_*))` - оверрайд биндинга.
+  - `[bindResult]` `(boolean)` - если `true`, считается, что предмет привязывается при получении.
+  - `[isCursed]` `(boolean)` - оверрайд статуса проклятости.
+  - `[count]` `(number(int))` - оверрайд количества предметов в стаке.
   - `*canExchange` `(boolean)` - возможность выставить предмет на биржу негоциантов.
-  - `*endTime` `(number|int)` - время завершения предложения.
-  - `*lotteryPrice` `(number|int)` - цена в лотерее.
-  - `*lotteryDiscount` `(number|int)` - скидка в лотерее.
+  - `*endTime` `(number(int))` - время завершения предложения.
+  - `*lotteryPrice` `(number(int))` - цена в лотерее.
+  - `*lotteryDiscount` `(number(int))` - скидка в лотерее.
   - `*lotteryIsSuperPrize` `(boolean)` - является ли предмет суперпризом в лотерее.
 
 ---
 
 - **`TOOLTIP_ITEM_VENDOR`** - тултип предмета в продаже. Аналогично `TOOLTIP_ITEM`. Дополнительно:
-  - `quantity` `(number|int)` - количество предметов в продаже.
-  - `showReputation` `(boolean)` - отображение информации о требуемой для покупки репутации.
-  - `requiredUnlocks` `(table)` - `index from 1 of UnlockId` список возможностей, требуемых для покупки.
-  - `requiredAchievements` `(table)` - `index from 1 of tables` список рейтинговых достижений, требуемых для покупки. Каждое значение - таблица с полями: 
-    + `ruleId` `(RuleId)` - идентификатор ресурса рейтингового события.
-    + `achievement` `(number|int)` - требуемое значение достижения.
-  - `price` `(number|int)` - оверрайд цены покупки.
-  - `*alternativePrice` `(table)` - `param for moneyCountAdvanced` альтернативная цена.
+    - `[quantity]` `(number(int))` - количество предметов в продаже.
+    - `showReputation` `(boolean)` - отображение информации о требуемой для покупки репутации.
+    - `requiredUnlocks` `(table(index from 1 of UnlockId))` - список возможностей, требуемых для покупки.
+    - `requiredAchievements` `(table(index from 1 of tables))` - список рейтинговых достижений, требуемых для покупки. Каждое значение - таблица с полями: 
+        + `ruleId` `(RuleId)` - идентификатор ресурса рейтингового события.
+        + `achievement` `(number(int))` - требуемое значение достижения.
+    - `price` `(number(int))` - оверрайд цены покупки.
+    - `*alternativePrice` `(table)` - `param for moneyCountAdvanced` альтернативная цена.
 
 ---
 
@@ -233,7 +235,7 @@ end
   - `spellId` `(SpellId)` - идентификатор ресурса спелла.
   - `name` `(ValidText)` - оверрайд имени.
   - `desc` `(ValidText)` - оверрайд описания.
-  - `customRank` `(number|int)` - оверрайд ранга.
+  - `customRank` `(number(int))` - оверрайд ранга.
   - `*tactics` `(boolean)` - обрезает большую часть информации (для тактик гильдии).
 
 ---
@@ -261,7 +263,7 @@ end
   - `abilityId` `(AbilityId)` - идентификатор ресурса способности.
   - `name` `(ValidText)` - оверрайд имени.
   - `desc` `(ValidText)` - оверрайд описания.
-  - `customRank` `(number|int)` - оверрайд ранга.
+  - `customRank` `(number(int))` - оверрайд ранга.
 
 ---
 
@@ -293,7 +295,7 @@ end
 
 - **`TOOLTIP_USABLE_DEVICE_ACTION`** - тултип действия UsableDevice.
   - `deviceId` `(ObjectId)` - идентификатор устройства.
-  - `index` `(number|int)` - индекс действия.
+  - `index` `(number(int))` - индекс действия.
   - `name` `(ValidText)` - оверрайд имени.
   - `desc` `(ValidText)` - оверрайд описания.
 
@@ -314,15 +316,15 @@ end
 
 - **`TOOLTIP_BASE_TALENT`** - тултип таланта.
   - `position` `(table)` - позиция таланта: 
-    + `row` `(number|int)` - строка (с 1)
-    + `column` `(number|int)` - столбец (с 1)
-    + `rank` `(number|int)` - ранг.
+    + `row` `(number(int))` - строка (с 1)
+    + `column` `(number(int))` - столбец (с 1)
+    + `rank` `(number(int))` - ранг.
   - `isLocked` `(boolean)` - статус блокировки таланта.
   - `cost` `(table)` - данные о стоимости изучения: 
-    + `value` `(number|int)` - стоимость в очках умений.
-    + `spentValue` `(number|int)` - всего потрачено очков умений.
-    + `count` `(number|int)` - доступно очков умений.
-  - `parentRank` `(number|int)` - ранг родительского таланта.
+    + `value` `(number(int))` - стоимость в очках умений.
+    + `spentValue` `(number(int))` - всего потрачено очков умений.
+    + `count` `(number(int))` - доступно очков умений.
+  - `parentRank` `(number(int))` - ранг родительского таланта.
 
 ---
 
@@ -331,10 +333,10 @@ end
     + `field` (`number` | `int`, с 1), 
     + `row` (`number` | `int`, с 1), 
     + `column` (`number` | `int`, с 1).
-    + `rank` `(number|int)` - ранг.
+    + `rank` `(number(int))` - ранг.
   - `cost` `(table)` - данные о стоимости изучения: 
-    + `value` `(number|int)` - стоимость в вехах развития
-    + `count` `(number|int)` - доступно вех развития.
+    + `value` `(number(int))` - стоимость в вехах развития
+    + `count` `(number(int))` - доступно вех развития.
     + `isAvailable` `(boolean)` - доступность для изучения (по соседним клеткам).
 
 ---
@@ -348,7 +350,7 @@ end
 - **`TOOLTIP_CURRENCY`** - тултип альтернативной валюты.
   - `currencyId` `(CurrencyId)` - идентификатор ресурса валюты.
   - `short` `(boolean)` - использование сокращенного варианта описания.
-  - `couponBuyLimit` `(number|int)` - если задано, значение валюты принимается за `(couponBuyLimit - значение)`.
+  - `couponBuyLimit` `(number(int))` - если задано, значение валюты принимается за `(couponBuyLimit - значение)`.
 
 ---
 
@@ -455,9 +457,9 @@ end
 ---
 
 - **`TOOLTIP_GUILD_TALENT`** - тултип таланта гильдии.
-  - `field` `(number|int)` - поле.
-  - `row` `(number|int)` - строка.
-  - `column` `(number|int)` - столбец.
+  - `field` `(number(int))` - поле.
+  - `row` `(number(int))` - строка.
+  - `column` `(number(int))` - столбец.
   - `shortDescription` `(boolean)` - если `true`, по возможности используется короткое описание.
 
 ---
@@ -633,7 +635,7 @@ end
 - **`TC_PRICE`** - цена. Параметр напрямую передается в `moneyCountAdvanced`. Может быть:
   - `number` `(int)` - число денег в меди. *(Важно: в одном тултипе может быть только одна такая цена).*
   - `table` (`[1-3] of tables`) - набор до трех валют (порядок справа налево), каждая это таблица с полями. Поля: 
-    + `value` `(number|int)` - значение валюты
+    + `value` `(number(int))` - значение валюты
     + `currencyId` `(CurrencyId)` - идентификатор ресурса валюты, если задано, то: при наведении будет генерироваться суб-тултип валюты, текстура может быть взята из валюты
     + `texture` `(UITextureId|TextureId)` - текстура, должна быть задана либо явно, либо через currencyId
     + `text` `(ValidText)` - Текст вместо иконки / значения валюты, если задано, то currencyId, texture, value игнорируются
@@ -650,8 +652,8 @@ end
   - `color` `(Color)` - (table or string or uint32_t) цвет (по умолчанию `{ a = 1, r = 128/255, g = 184/255, b = 96/255 }`).
   - `label` `(table)` - `ValuedText:SetTextValues` кастомный текст.
   - `progressType` `(string)` - если `"reputation"`, то: 
-    + `stateCur` `(number|int)` - текущее значение
-    + `stateNext` `(number|int)` - максимальное значение 
+    + `stateCur` `(number(int))` - текущее значение
+    + `stateNext` `(number(int))` - максимальное значение 
   - Иначе: 
     + `state` `(number)` - `[0-100]` процент прогрессбара 
     + `isMeta` `(boolean)` - если true, то точность до сотых долей процента.

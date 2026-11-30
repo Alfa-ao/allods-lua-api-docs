@@ -6,6 +6,8 @@ description: Объявляет сбор в гильдейском банке.
 
 Объявляет сбор в гильдейском банке.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -16,13 +18,13 @@ guild.RaiseFunds( sum: number, comment: WString, ranks: table, tabards: table )
 
 ## Список параметров
 
-- **`sum`** `(number)` - сумма сбора в меди
+- **`sum`** `(number(integer))` - сумма сбора в меди.
 
-- **`comment`** `(WString)` - комментарий при объявлении сбора
+- **`comment`** `(WString)` - комментарий при объявлении сбора.
 
-- **`ranks`** `(table)` - индексы рангов гильдии, попавших в транзакцию. Может быть пустым
+- **`ranks`** `(table[1] of RankId(ResourceId))` - ранги гильдии, носители которых попали в транзакцию. Индексировано с `1`. Может быть пустым.
 
-- **`tabards`** `(table)` - `EnumTabardType` накидки гильдии, носители которых попали в транзакцию. Может быть пустым
+- **`tabards`** `(table[1] of number(ENUM_TabardType_*))` - накидки гильдии, носители которых попали в транзакцию. Индексировано с `1`. Может быть пустым.
 
 ## Возвращаемые значения
 
@@ -38,4 +40,4 @@ guild.RaiseFunds( 10000, comment, {}, {} )
 
 ## Смотрите также
 
-- [EnumTabardType](/api/enums/enums.ENUM_TabardType.md)
+- [ENUM_TabardType](/api/enums/enums.ENUM_TabardType.md)

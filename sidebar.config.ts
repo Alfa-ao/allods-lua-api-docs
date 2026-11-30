@@ -8099,6 +8099,10 @@ export default [
                         link: "/api/enums/enums.ENUM_GuildHistoryType"
                     },
                     {
+                        text: "ENUM_GuildItemOperationType",
+                        link: "/api/enums/enums.ENUM_GuildItemOperationType"
+                    },
+                    {
                         text: "ENUM_GuildItemsHistoryOrder",
                         link: "/api/enums/enums.ENUM_GuildItemsHistoryOrder"
                     },
@@ -9490,6 +9494,10 @@ export default [
                     {
                         text: "WidgetPlacementLua",
                         link: "/api/types/WidgetPlacementLua"
+                    },
+                    {
+                        text: "WidgetPlacementXY",
+                        link: "/api/types/WidgetPlacementXY"
                     },
                     {
                         text: "WishmasterResourceId",

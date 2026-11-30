@@ -6,6 +6,8 @@ description: Возвращает описание свойств гильдей
 
 Возвращает описание свойств гильдейского банка.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -20,25 +22,33 @@ guild.GetBankInfo(): table|nil
 
 ## Возвращаемые значения
 
-Возвращает таблицу `(table)` или `nil`.
+Возвращает таблицу `table` или `nil`.
 
-- **`realMinimumTransaction`** `(number)` - минимальное реальное ограничение в данный момент по величине транзакции в меди.
+- **`realMinimumTransaction`** `(number(integer))` - минимальное реальное ограничение в данный момент по величине транзакции в меди.
 
-- **`minimumTransaction`** `(number)` - ограничение на минимальное реальное ограничение по величине транзакции в меди.
+- **`minimumTransaction`** `(number(integer))` - ограничение на минимальное реальное ограничение по величине транзакции в меди.
 
-- **`maximumTransaction`** `(number)` - максимальное ограничение по величине транзакции в меди.
+- **`maximumTransaction`** `(number(integer))` - максимальное ограничение по величине транзакции в меди.
 
-- **`maximumGuildMoney`** `(number)` - максимальное количество меди в банке.
+- **`maximumGuildMoney`** `(number(integer))` - максимальное количество меди в банке.
 
-- **`operationHistorySize`** `(number)` - глубина истории операций.
+- **`operationHistorySize`** `(number(integer))` - глубина истории операций.
 
-- **`moneyHistorySize`** `(number)` - глубина истории оплат.
+- **`moneyHistorySize`** `(number(integer))` - глубина истории оплат.
 
-- **`memberHistorySize`** `(number)` - глубина истории по отдельному члену.
+- **`memberHistorySize`** `(number(integer))` - глубина истории по отдельному члену.
 
-- **`guildHistoryPageSize`** `(number)` - максимальное количество записей на одной странице истории операций в банке.
+- **`guildHistoryPageSize`** `(number(integer))` - максимальное количество записей на одной странице истории операций в банке.
 
-- **`guildHistorySize`** `(number)` - текущее общее количество записей истории операций в банке.
+- **`guildHistorySize`** `(number(integer))` - текущее общее количество записей истории операций в банке.
+
+- **`storageTabsLimit`** `(number(integer))` - максимальное число вкладок в хранилище
+
+- **`storageTabSlots`** `(number(integer))` - число слотов во вкладке хранилища
+
+- **`storageTabNameLimit`** `(number(integer))` - максимальная длинна имени вкладки хранилища
+
+- **`storageTabColorsCount`** `(number(integer))` - число цветов вкладок хранилища (не используется интерфейсом)
 
 ## Примеры
 

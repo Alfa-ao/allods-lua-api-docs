@@ -6,13 +6,15 @@ description: Извлекает информацию о ценах предме�
 
 Извлекает информацию о ценах предмета при покупке и продаже.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-itemLib.GetPriceInfo( itemId: ObjectId ): table|nil
+itemLib.GetPriceInfo( itemId: ObjectId ): table
 ```
 
-Функция возвращает таблицу с информацией о ценах предмета при покупке и продаже, либо `nil`, если информация недоступна.
+Функция возвращает таблицу с информацией о ценах предмета при покупке и продаже.
 
 ## Список параметров
 
@@ -20,9 +22,7 @@ itemLib.GetPriceInfo( itemId: ObjectId ): table|nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil`.
-
-Если информация успешно получена, возвращается таблица со следующими полями:
+Возвращает `table` - таблица со следующими полями:
 
 - **`sellPrice`** `(number)` - Цена предмета при продаже текущему торговцу или по умолчанию. Значение `-1` указывает на невозможность продажи вендору.
 
@@ -42,5 +42,5 @@ itemLib.GetPriceInfo( itemId: ObjectId ): table|nil
 
 ```lua
 local itemPrice = itemLib.GetPriceInfo( itemId )
-local itemSellPrice = itemPrice and itemPrice.sellPrice
+local itemSellPrice = itemPrice.sellPrice
 ```

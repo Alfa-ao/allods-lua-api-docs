@@ -1,38 +1,34 @@
 ---
-description: Возвращает имя шарда игрока.
+description: Возвращает имя сервера игрока.
 ---
 
 # unit.GetPlayerShardName
 
-Возвращает имя шарда игрока.
+Возвращает имя сервера игрока.
+
+<Badge type="warning" text="18.0.0" />
 
 ## Описание
 
 ```lua
-unit.GetPlayerShardName( unitId: ObjectId ): WString | nil
+unit.GetPlayerShardName( playerId : ObjectId ): WString
 ```
 
-Функция возвращает название шарда, на котором находится игрок с указанным идентификатором.
-
-::: warning Замечание
-Если игрок не найден или передан идентификатор NPC или моба, возвращается `nil`.
-:::
+Функция возвращает имя сервера, на котором находится игрок с указанным идентификатором.
 
 ## Список параметров
 
-- **`unitId`** `(ObjectId)` - Идентификатор игрока.
+- **`playerId `** `(ObjectId)` - Идентификатор игрока.
 
 ## Возвращаемые значения
 
-Возвращает `WString` | `nil` - Имя шарда игрока, или `nil`, если игрок не найден или передан идентификатор NPC или моба.
+Возвращает `WString` - имя сервера.
 
 ## Примеры
 
 ### Получение имени шарда игрока
 
 ```lua
-local shardName = unit.GetPlayerShardName( unitId )
-if shardName then
-    common.LogInfo( "Шард игрока: " .. shardName )
-end
+local shardName = unit.GetPlayerShardName( avatar.GetId() )
+LogInfo( "Вы играете на сервере", shardName )
 ```

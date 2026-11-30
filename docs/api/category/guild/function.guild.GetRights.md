@@ -6,6 +6,8 @@ description: Возвращает права члена гильдии.
 
 Возвращает права члена гильдии.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
@@ -20,16 +22,16 @@ guild.GetRights( memberId: ObjectId ): table
 
 ## Возвращаемые значения
 
-Возвращает `table` - таблицу с правами игрока, индексация [0..]. Элементы таблицы: `number` (enum `GUILD_MEMBER_RIGHT_...`) - права игрока.
+Возвращает `table` - таблица `(hash_set<GUILD_MEMBER_RIGHT>)` с правами игрока, ключ - номер права, значение - true.
 
 ## Примеры
 
 ### Получение прав члена гильдии
 
 ```lua
-local rigths = guild.GetRights( memberName )
+local rigths = guild.GetRights( memberId )
 ```
 
 ## Смотрите также
 
-- [GUILD_MEMBER_RIGHT_...](/api/constants/constants.GUILD_MEMBER_RIGHT.md)
+- [GUILD_MEMBER_RIGHT](/api/constants/constants.GUILD_MEMBER_RIGHT.md)

@@ -6,13 +6,15 @@ description: Извлекает информацию о количестве з�
 
 Извлекает информацию о количестве зарядов в предмете.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-itemLib.GetCountInfo( itemId: ObjectId ): table | nil
+itemLib.GetCountInfo( itemId: ObjectId ): table
 ```
 
-Функция извлекает и возвращает таблицу с информацией о количестве зарядов в указанном предмете. Если информация недоступна, возвращается `nil`.
+Функция извлекает и возвращает таблицу с информацией о количестве зарядов в указанном предмете.
 
 ## Список параметров
 
@@ -20,7 +22,7 @@ itemLib.GetCountInfo( itemId: ObjectId ): table | nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil` - таблица с информацией о зарядах предмета или `nil`, если данные недоступны.
+Возвращает `table` - таблица с информацией о зарядах предмета.
 
 - **`count`** `(number)` - Количество зарядов в предмете.
 
@@ -32,7 +34,7 @@ itemLib.GetCountInfo( itemId: ObjectId ): table | nil
 
 ```lua
 local itemCharges = itemLib.GetCountInfo( itemId )
-local itemChargesCount = itemCharges and itemCharges.count
+local itemChargesCount = itemCharges.count
 ```
 
 ## Смотрите также

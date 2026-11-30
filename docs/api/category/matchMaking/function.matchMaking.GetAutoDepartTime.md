@@ -6,17 +6,19 @@ description: Получает время автоматической отпра
 
 Получает время автоматической отправки группы в активность.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
-matchMaking.GetAutoDepartTime( eventId: ObjectId ): table|nil
+matchMaking.GetAutoDepartTime( eventId: ObjectId|InstancedEventResourceId ): table|nil
 ```
 
 Функция возвращает время автоматической отправки группы в указанную активность. Время возвращается в формате `LuaFullDateTime`. Если время не установлено, функция возвращает `nil`.
 
 ## Список параметров
 
-- **`eventId`** `(ObjectId)` - Идентификатор активности, в которую собирается группа.
+- **`eventId`** `(ObjectId|InstancedEventResourceId)` - Идентификатор активности, в которую собирается группа.
 
 ## Возвращаемые значения
 

@@ -7,14 +7,20 @@ description: Описание расположение виджета в скр�
 Описание расположение виджета в скрипте - таблица с полями
 
 ```
-sizingX  / sizingY:  number (enum) - тип масштабирования
+sizingX  / sizingY:  number (enum) - тип масштабирования (задается только в ресурсе, изменение в рантайме запрещено)
 alignX   / alignY:   number (enum) - тип выравнивания
-sizeX    / sizeY:    number (float) - размер
-posX     / posY:     number (float) - смещение относительно родителя (или ребенка при WIDGET_SIZING_CHILDREN) по левому / верхнему краю
-highPosX / highPosY: number (float) - смещение относительно родителя (или ребенка при WIDGET_SIZING_CHILDREN) по правому / нижнему краю
+sizeX    / sizeY:    number (float) - размер (примечание 1)
+posX     / posY:     number (float) - смещение относительно родителя по левому / верхнему краю (примечание 1)
+highPosX / highPosY: number (float) - смещение относительно родителя по правому / нижнему краю (примечание 1)
+minSizeX / minSizeY  number (float) - минимальный размер виджета (примечание 2)
+maxSizeX / maxSizeY  number (float) - максимальный размер виджета (примечание 2)
 ```
 
-Про типы масштабирования и выравнивания смотреть (HELP)
+Примечание 1: Логика зависит от типа масштабирования и выравнивания, подробнее смотри в `WidgetPlacementXY`
+
+Примечание 2: Используется только для виджетов с `WIDGET_SIZING_INTERNAL` или `WIDGET_SIZING_CHILDREN`, в иных случаях `nil`
+
+Про типы масштабирования и выравнивания смотреть `WidgetPlacementXY`
 
 Валидность значений в геттерах / сеттерах. Если в описании API явно не указано иное, то при указанных условиях геттеры могут выдавать недействительные значения а сеттеры игнорировать поля
 
@@ -53,5 +59,13 @@ table(WidgetPlacementLua:10) {
     -- По умолчанию (sizingX / sizingY): number (WIDGET_SIZING_DEFAULT(0))
     ["sizingX"] => number(WIDGET_SIZING_DEFAULT(0))
     ["sizingY"] => number(WIDGET_SIZING_DEFAULT(0))
+    
+    
+    
+    -- При WIDGET_SIZING_INTERNAL или WIDGET_SIZING_CHILDREN
+    ["minSizeX"] => number(0)
+    ["minSizeY"] => number(0)
+    ["maxSizeX"] => number(0)
+    ["maxSizeY"] => number(0)
 }
 ```

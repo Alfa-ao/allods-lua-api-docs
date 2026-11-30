@@ -23,6 +23,8 @@ EVENT_CHECKROOM_CHANGED
 
 ## EVENT_CHECKROOM_ITEM_ADDED
 
+<Badge type="warning" text="18.0.0" />
+
 ### Описание
 
 ```
@@ -34,6 +36,8 @@ EVENT_CHECKROOM_ITEM_ADDED
 ### Список параметров
 
 - **`itemId`** `(ObjectId)` - идентификатор добавленного предмета.
+
+- **`resourceId`** `(ItemId)` - идентификатор ресурса добавленного предмета
 
 ### Смотрите также
 

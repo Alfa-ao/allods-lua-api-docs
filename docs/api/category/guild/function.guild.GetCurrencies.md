@@ -6,13 +6,15 @@ description: Возвращает таблицу идентификаторов 
 
 Возвращает таблицу идентификаторов валют, имеющихся у гильдии главного игрока.
 
+<Badge type="warning" text="18.0.0" />
+
 ## Описание
 
 ```lua
 guild.GetCurrencies(): table
 ```
 
-Функция возвращает индексированную с 0 таблицу идентификаторов валют, имеющихся у гильдии главного игрока.
+Функция возвращает индексированную с `1` таблицу идентификаторов валют, имеющихся у гильдии главного игрока.
 
 ## Список параметров
 
@@ -20,7 +22,7 @@ guild.GetCurrencies(): table
 
 ## Возвращаемые значения
 
-Возвращает `table` - индексированная с 0 таблица идентификаторов валют.
+Возвращает `table` - индексированная с `1` таблица идентификаторов валют.
 
 ## Примеры
 
@@ -28,8 +30,8 @@ guild.GetCurrencies(): table
 
 ```lua
 local currencies = guild.GetCurrencies()
-if currencies[ 0 ] then
-    local currencyInfo = avatar.GetCurrencyInfo( currencies[ 0 ] )
+if currencies[ 1 ] then
+    local currencyInfo = avatar.GetCurrencyInfo( currencies[ 1 ] )
 end
 ```
 
