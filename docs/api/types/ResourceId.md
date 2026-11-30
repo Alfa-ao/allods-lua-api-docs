@@ -13,7 +13,7 @@ description: Группа типов, являющихся идентифика�
 
 - [ResourceId:GetInfo](/api/category/ResourceId/method.GetInfo.md) - возвращает информацию из файла ресурса.
 
-- [ResourceId:GeetIntId](/api/category/ResourceId/method.GeetIntId.md) - постоянный числовой идентификатор ресурса (доступен не для всех типов ресурсов).
+- [ResourceId:GetIntId](/api/category/ResourceId/method.GetIntId.md) - постоянный числовой идентификатор ресурса (доступен не для всех типов ресурсов).
 
 - [ResourceId:GetPath](/api/category/ResourceId/method.GetPath.md) - возвращает путь к ресурсу.
 
