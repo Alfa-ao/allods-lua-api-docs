@@ -1,5 +1,15 @@
-TextViewSafe:SetTextAttributes( isRTag, tagName, tagAttributes )
+---
+description: Изменить атрибуты тега текста у виджета.
+---
 
-FunctionTextViewSetTextAttributes.html
+# TextViewSafe:SetTextAttributes
 
-(HELP)
+Изменить атрибуты тега текста у виджета.
+
+## Описание
+
+```lua
+TextViewSafe:SetTextAttributes( isRTag: bool, tagName: WString, tagAttributes: table )
+```
+
+Параметры, возвращаемые значения, механизм работы, рекомендации и ограничения полностью идентичны [ValuedText:SetTagAttributes](/api/category/ValuedText/method.SetTagAttributes.md)

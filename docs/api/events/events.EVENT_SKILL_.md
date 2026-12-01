@@ -42,7 +42,7 @@ EVENT_SKILL_REMOVED
 
 ### Список параметров
 
-- **`skillId`** `(SkillId)` - Id ресурса скилла (можно получить `avatar.GetSkillInfo(skillId)`).(HELP)
+- **`skillId`** `(SkillId)` - Id ресурса скилла (можно получить [avatar.GetSkillInfo](/api/category/avatar/function.avatar.GetSkillInfo.md)).
 
 ---
 

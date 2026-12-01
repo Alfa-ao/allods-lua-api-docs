@@ -16,16 +16,12 @@ EVENT_SHOW_ITEMS_INFO
 
 - **`items`** `(table)` - Индексированный с 0 список объектов, содержащий информацию о предметах.
 
-- **`reason`** `(number(ENUM_ShowItemsInfoReason_...))` - Причина, из-за которой необходимо показать информацию. Значения соответствуют перечислению `ENUM_ShowItemsInfoReason_...`.
+- **`reason`** `(number(ENUM_ShowItemsInfoReason_*))` - Причина, из-за которой необходимо показать информацию. Значения соответствуют перечислению `ENUM_ShowItemsInfoReason_*`.
 
 ::: info Перечисления
-(HELP)
-Значения соответствуют перечислению `ENUM_ShowItemsInfoReason_...`:
-
+Значения соответствуют перечислению `ENUM_ShowItemsInfoReason_*`:
 - `ENUM_ShowItemsInfoReason_Unknown` - причина неизвестна.
-
 - `ENUM_ShowItemsInfoReason_XRayLootChest` - спец. устройство прислало список предметов в астральном сундуке.
-
 :::
 
 ---

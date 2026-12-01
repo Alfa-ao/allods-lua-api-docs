@@ -14,7 +14,7 @@ description: WString - описание цели
 finishPredicates: table со списком предикатов
 locations: table - список ключевых локаций, каждый элемент представляет собой таблицу с полями
 locator: QuestLocation - таблица с описаниями точек цели задания
-rewards: table of GoalReward(HELP) - список наград
+rewards: table of GoalReward(HELP) - список наград (HELP) проверить common.GetAllodsGoalsOnLoadingScreen
 shortDescription: WString - краткое описание, для экрана загрузки
 showPredicates: table, список предикатов для отображения
 stages: table, список этапов типа GoalId
@@ -25,3 +25,4 @@ customFinishMessage: WString - кастомное сообщение выпол�
 ## Смотрите также
 
 - [QuestLocation](/api/types/QuestLocation.md)
+- [common.GetAllodsGoalsOnLoadingScreen](/api/category/common/function.common.GetAllodsGoalsOnLoadingScreen.md)

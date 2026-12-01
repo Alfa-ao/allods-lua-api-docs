@@ -36,7 +36,7 @@ remortCreation.GetAvatarTemplatesInfo(): table
 
         - **`sysName`** `(string)` - системное название расы.
 
-        - **`raceChangeType`** `(number(ENUM_RedefineRaceType))` - режим смены расы, для которого подходит данная раса. (HELP)
+        - **`raceChangeType`** `(number(ENUM_RedefineRaceType))` - режим смены расы, для которого подходит данная раса. (HELP) ENUM_RedefineRaceType 15.0 Удалён. Need test
 
         - **`classes`** `(table of tables)` - таблица с доступными классами, индексированная `[0..]` и содержащая таблицы со следующими полями:
 

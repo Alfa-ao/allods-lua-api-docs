@@ -15,21 +15,14 @@ EVENT_SLASH_COMMAND_FAILED
 - **`sysReason`** `(sysString)` - Причина неудачной отправки сообщения.
 
 ::: info Перечисления
-(HELP)
 Значения `sysReason`:
 
 - `ENUM_SLASH_COMMAND_INVITE_FAILED_WRONG_FORMAT` - неверный формат команды `/invite`.
-
 - `ENUM_SLASH_COMMAND_KICK_FAILED_WRONG_FORMAT` - неверный формат команды `/kick`.
-
 - `ENUM_SLASH_COMMAND_CUSTOM_EMOTE_FAILED_WRONG_FORMAT` - неверный формат команды `/emote`.
-
 - `ENUM_SLASH_COMMAND_TRADE_FAILED_WRONG_FORMAT` - неверный формат команды `/trade`.
-
 - `ENUM_SLASH_COMMAND_GUILD_INVITE_FAILED_WRONG_FORMAT` - неверный формат команды `/ginvite`.
-
 - `ENUM_SLASH_COMMAND_GUILD_KICK_FAILED_WRONG_FORMAT` - неверный формат команды `/gkick`.
-
 :::
 
 ---

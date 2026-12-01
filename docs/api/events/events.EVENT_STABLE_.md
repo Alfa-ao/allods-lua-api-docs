@@ -136,7 +136,7 @@ EVENT_STABLE_MOUNT_SKINS_CHANGED
 EVENT_STABLE_MOUNT_TALENTS_CHANGED
 ```
 
-Событие присылается каждый раз, когда у одного из ездовых животных главного игрока меняются активные (выбранные) таланты в результате вызова функции `mount.SelectTalents(mountId, talents)`.(HELP)
+Событие присылается каждый раз, когда у одного из ездовых животных главного игрока меняются активные (выбранные) таланты в результате вызова функции [mount.SelectTalents](/api/category/mount/function.mount.SelectTalents.md).
 
 ### Список параметров
 

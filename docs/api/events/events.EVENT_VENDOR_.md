@@ -1,12 +1,15 @@
 ## EVENT_VENDOR_BUY_NOT_ENOUGH_PLACE
 
 ### Описание
+
 ```
 EVENT_VENDOR_BUY_NOT_ENOUGH_PLACE
 ```
+
 Событие присылается, если не хватает места для покупки. Если была попытка покупки в определенный слот, то проверяется, не пуст ли он, и, если не пустой, то можно ли увеличить количество товара в нём на заданную величину. Если слот не был задан, то значит подходящего слота вообще нет.
 
 ### Список параметров
+
 Параметры отсутствуют.
 
 ---
@@ -14,12 +17,15 @@ EVENT_VENDOR_BUY_NOT_ENOUGH_PLACE
 ## EVENT_VENDOR_BUY_REPUTATION_IS_TOO_SMALL
 
 ### Описание
+
 ```
 EVENT_VENDOR_BUY_REPUTATION_IS_TOO_SMALL
 ```
+
 Событие присылается, если не хватает репутации для покупки.
 
 ### Список параметров
+
 Параметры отсутствуют.
 
 ---
@@ -27,12 +33,15 @@ EVENT_VENDOR_BUY_REPUTATION_IS_TOO_SMALL
 ## EVENT_VENDOR_BUY_REQUIRED_ACHIEVEMENT
 
 ### Описание
+
 ```
 EVENT_VENDOR_BUY_REQUIRED_ACHIEVEMENT
 ```
+
 Событие присылается, если для покупки не хватает очков, заработанных за участие в событии.
 
 ### Список параметров
+
 Параметры отсутствуют.
 
 ---
@@ -40,12 +49,15 @@ EVENT_VENDOR_BUY_REQUIRED_ACHIEVEMENT
 ## EVENT_VENDOR_ITEM_ALREADY_SOLD
 
 ### Описание
+
 ```
 EVENT_VENDOR_ITEM_ALREADY_SOLD
 ```
+
 Событие присылается, если во время покупки предмета он уже был продан кому-то другому.
 
 ### Список параметров
+
 Параметры отсутствуют.
 
 ---
@@ -53,9 +65,11 @@ EVENT_VENDOR_ITEM_ALREADY_SOLD
 ## EVENT_VENDOR_ITEM_NOT_FOR_SALE
 
 ### Описание
+
 ```
 EVENT_VENDOR_ITEM_NOT_FOR_SALE
 ```
+
 Событие присылается при невозможности продать предмет (предмет не продается).
 
 ::: warning Замечание
@@ -63,6 +77,7 @@ EVENT_VENDOR_ITEM_NOT_FOR_SALE
 :::
 
 ### Список параметров
+
 - **`itemId`** `(ObjectId)` - идентификатор предмета, который не удалось продать.
 
 ---
@@ -70,11 +85,13 @@ EVENT_VENDOR_ITEM_NOT_FOR_SALE
 ## EVENT_VENDOR_LIST_UPDATED
 
 ### Описание
+
 ```
 EVENT_VENDOR_LIST_UPDATED
 ```
-Событие присылается в ответ на запрос наличия доступных вещей на продажу у NPC-торговца `avatar.RequestVendor()`. Также приходит при изменении ассортимента NPC-торговца.
+
+Событие присылается в ответ на запрос наличия доступных вещей на продажу у NPC-торговца [avatar.RequestVendor()](/api/category/avatar/function.avatar.RequestVendor.md). Также приходит при изменении ассортимента NPC-торговца.
 
 ### Список параметров
+
 Параметры отсутствуют.
-(HELP)
