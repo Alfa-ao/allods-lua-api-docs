@@ -71,7 +71,6 @@ options.GetOptionInfo( id: ObjectId | string ): table
 ::: info Перечисление
 
 **dataType** `(number)`:
-(HELP) спиздить UI_ в константы (тип данных)
 - `UI_OPTION_DATA_FIXED` - Неизменяемая опция.
 - `UI_OPTION_DATA_BOOLEAN` - Два состояния, 0 и 1.
 - `UI_OPTION_DATA_DISCRETE` - Диапазон значений: `[0..N]`.
@@ -83,7 +82,6 @@ options.GetOptionInfo( id: ObjectId | string ): table
 ::: info Перечисление
 
 **viewType** `(number)`:
-(HELP) спиздить UI_ в константы (тип визуала)
 - `UI_OPTION_VIEW_LABEL` - Label, TextView и т.п. для показа заголовков.
 - `UI_OPTION_VIEW_CHECKBOX` - CheckButton и т.п. для показа состояния включено/выключено.
 - `UI_OPTION_VIEW_RADIO` - RadioButton, RadioGroup и т.п. зарезервировано.

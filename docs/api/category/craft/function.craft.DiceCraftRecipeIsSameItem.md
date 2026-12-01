@@ -22,21 +22,17 @@ craft.DiceCraftRecipeIsSameItem( recipeItemId: ObjectId, inventoryItemId: Object
 
 ## Возвращаемые значения
 
-`boolean` - `true`, если предмет, идентификатор которого указан вторым, может быть использован в рецепте на месте предмета, идентификатор которого указан первым.
+Возвращает `boolean` - `true` если предмет, чей id указан вторым, может быть использован в рецепте на месте предмета, чей id указан первым.
 
 ## Примеры
 
 ### Проверка соответствия предмета рецепту
-(HELP)UseItem( inventoryItemId )
+
 ```lua
 if craft.DiceCraftRecipeIsSameItem( recipeItemId, inventoryItemId ) then
-    UseItem( inventoryItemId )
+    ...
 end
 ```
-
-::: info Описание примера
-Проверяется, может ли предмет из инвентаря быть использован в рецепте. Если проверка успешна, предмет используется.
-:::
 
 ## Смотрите также
 

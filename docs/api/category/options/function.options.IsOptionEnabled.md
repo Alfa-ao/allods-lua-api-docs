@@ -42,4 +42,4 @@ end
 
 - [options.GetOptionIndex](/api/category/options/function.options.GetOptionIndex.md)
 - [options.GetOptionValue](/api/category/options/function.options.GetOptionValue.md)
-- [UI_OPTION_DATA_*] (HELP)
+- [UI_OPTION_DATA_*](/api/constants/constants.UI_OPTION_DATA.md)

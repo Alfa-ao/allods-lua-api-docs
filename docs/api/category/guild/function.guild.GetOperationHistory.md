@@ -72,4 +72,4 @@ end
 
 - [ENUM_MoneyChangeReason](/api/enums/enums.ENUM_MoneyChangeReason.md)
 - [ENUM_TabardType](/api/enums/enums.ENUM_TabardType.md)
-- [ENUM_GuildItemOperationType] (HELP)
+- [ENUM_GuildItemOperationType](/api/enums/enums.ENUM_GuildItemOperationType.md)

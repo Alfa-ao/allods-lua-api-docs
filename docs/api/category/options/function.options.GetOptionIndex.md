@@ -26,14 +26,14 @@ options.GetOptionIndex( id: ObjectId | string ): number
 
 ## Возвращаемые значения
 
-Возвращает `number` - номер варианта опции.
+Возвращает `number(int)` - номер варианта опции.
 
 ## Примеры
 
 ### Проверка номера варианта опции
 
 ```lua
-if options.GetOptionIndex( id ) == 2 then -- (HELP) 2 ?
+if options.GetOptionIndex( id ) == 2 then
     -- ...
 end
 ```
@@ -41,5 +41,5 @@ end
 ## Смотрите также
 
 - [options.IsOptionEnabled](/api/category/options/function.options.IsOptionEnabled.md)
-- [UI_OPTION_DATA_*] (HELP)
+- [UI_OPTION_DATA_*](/api/constants/constants.UI_OPTION_DATA.md)
 - [options.GetOptionInfo](/api/category/options/function.options.GetOptionInfo.md)

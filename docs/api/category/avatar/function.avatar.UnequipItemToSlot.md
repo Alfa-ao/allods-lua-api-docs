@@ -18,7 +18,7 @@ avatar.UnequipItemToSlot( itemId: ObjectId, inventorySlot: number )
 
 - **`itemId`** `(ObjectId)` - Уникальный идентификатор предмета, который необходимо снять с персонажа.
 
-- **`inventorySlot`** `(number)` - Индекс целевой ячейки в инвентаре, куда будет перемещен предмет. Допустимый диапазон значений: от `0` до `GetInventorySize() - 1`.
+- **`inventorySlot`** `(number(int))` - Индекс целевой ячейки в инвентаре, куда будет перемещен предмет. Допустимый диапазон значений: от `0` до `GetInventorySize() - 1`.
 
 ## Возвращаемые значения
 
@@ -26,19 +26,6 @@ avatar.UnequipItemToSlot( itemId: ObjectId, inventorySlot: number )
 
 ## Примеры
 
-### Снятие предмета в последнюю ячейку инвентаря
-
 ```lua
-local inventorySize = avatar.GetInventorySize()
-local targetSlot = inventorySize - 1
-
 avatar.UnequipItemToSlot( itemId, targetSlot )
 ```
-
-::: info Описание примера
-В примере с помощью функции `avatar.GetInventorySize` определяется общий размер инвентаря. На основе полученного значения вычисляется индекс последней ячейки `targetSlot`. Затем вызывается функция `avatar.UnequipItemToSlot` для перемещения предмета `itemId` в рассчитанную ячейку.
-:::
-
-## Смотрите также
-
-- [avatar.GetInventorySize] - HELP

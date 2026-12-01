@@ -43,4 +43,4 @@ options.SetOptionIndex( id, index, false )
 ## Смотрите также
 
 - [options.SetOptionEnabled](/api/category/options/function.options.SetOptionEnabled.md)
-- [UI_OPTION_DATA_*] (HELP)
+- [UI_OPTION_DATA_*](/api/constants/constants.UI_OPTION_DATA.md)

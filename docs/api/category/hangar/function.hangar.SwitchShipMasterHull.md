@@ -28,14 +28,10 @@ hangar.SwitchShipMasterHull( hullId: VisualShipId )
 
 ```lua
 local hulls = hangar.GetAvailableHulls()
-if hulls and hulls[0] then
-    local hullInfo = hangar.SwitchShipMasterHull( hulls[0] ) -- (HELP) Возвращаемое значение отсутствует.
+if hulls and hulls[1] then
+    hangar.SwitchShipMasterHull( hulls[1] )
 end
 ```
-
-::: info Описание примера
-В примере запрашивается список доступных корпусов. Если список не пуст и содержит хотя бы один элемент, происходит попытка смены корпуса активного корабля на первый доступный из списка.
-:::
 
 ## Смотрите также
 

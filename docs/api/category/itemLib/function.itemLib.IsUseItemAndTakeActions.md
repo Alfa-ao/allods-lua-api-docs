@@ -21,7 +21,7 @@ itemLib.IsUseItemAndTakeActions( itemId: ObjectId ): boolean
 ## Возвращаемые значения
 
 Возвращает `boolean` - `true`, если предмет можно использовать с выполнением кастомных действий.
-(HELP)
+
 ## Смотрите также
 
 - [avatar.UseItemAndTakeActions](/api/category/avatar/function.avatar.UseItemAndTakeActions.md)

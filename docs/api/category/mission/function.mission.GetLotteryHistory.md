@@ -20,27 +20,27 @@ mission.GetLotteryHistory(): table|nil
 
 ## Возвращаемые значения
 
-Возвращает `table` | `nil`.
+Возвращает `table of tables` | `nil`.
 
 Если информация успешно получена, возвращается таблица со следующими полями:
 
 - **`avatar`** `(WString)` - Имя победителя.
 
-- **`lotteryTime`** `(number)` - Начало розыгрыша, в UTC.
+- **`lotteryTime`** `(number(integer))` - Начало розыгрыша, в UTC.
 
 - **`prize`** `(ObjectId)` - Полученный приз.
 
-- **`state`** `(number)` - Состояние лотереи.
+- **`state`** `(number(integer))` - Состояние лотереи.
 
 - **`lotteryResource`** `(table)` - Общая информация о лотерее.
 
-  - **`maxWinners`** `(number)` - Количество разыгрываемых призов.
+    - **`maxWinners`** `(number)` - Количество разыгрываемых призов.
 
-  - **`prizes`** `(table)` - Список возможных призов, каждый элемент является `ObjectId` предмета-приза.
+    - **`prizes`** `(table)` - Список возможных призов, каждый элемент является `ObjectId` предмета-приза.
 
-  - **`ticketCounter`** `(CurrencyId)` - Идентификатор альтернативной валюты-счётчика для числа активированных билетов.
+    - **`ticketCounter`** `(CurrencyId)` - Идентификатор альтернативной валюты-счётчика для числа активированных билетов.
 
-  - **`ticketResource`** `(ObjectId)` - Идентификатор предмета-лотерейного билета.
+    - **`ticketResource`** `(ObjectId)` - Идентификатор предмета-лотерейного билета.
 
 ## Примеры
 
@@ -49,6 +49,6 @@ mission.GetLotteryHistory(): table|nil
 ```lua
 local info = mission.GetLotteryHistory()
 if info then
-    local winner = info[0]["avatar"] -- (HELP) проверить функцию
+    local winner = info[0]["avatar"]
 end
 ```

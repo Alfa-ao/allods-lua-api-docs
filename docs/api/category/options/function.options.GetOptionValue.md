@@ -44,4 +44,4 @@ local floatValue, stringValue = options.GetOptionValue( id )
 
 - [options.GetOptionInfo](/api/category/options/function.options.GetOptionInfo.md)
 - [options.IsOptionEnabled](/api/category/options/function.options.IsOptionEnabled.md)
-- [UI_OPTION_DATA_*] (HELP)
+- [UI_OPTION_DATA_*](/api/constants/constants.UI_OPTION_DATA.md)
