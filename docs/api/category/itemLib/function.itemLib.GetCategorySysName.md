@@ -11,7 +11,7 @@ description: Возвращает системное имя категории �
 ## Описание
 
 ```lua
-itemLib.GetCategorySysName( itemId: ObjectId ): ItemCategoryId|nil
+itemLib.GetCategorySysName( itemId: ObjectId ): string | nil
 ```
 
 Функция возвращает системное имя категории, к которой относится предмет.
@@ -22,11 +22,9 @@ itemLib.GetCategorySysName( itemId: ObjectId ): ItemCategoryId|nil
 
 ## Возвращаемые значения
 
-Возвращает `ItemCategoryId` | `nil` - id категории, `nil` при отсутствии категории.
+Возвращает `string` - системное имя категории, `nil` при отсутствии категории.
 
 ## Примеры
-
-### Получение системного имени категории предмета
 
 ```lua
 local itemCategorySysName = itemLib.GetCategorySysName( itemId )

@@ -60,7 +60,7 @@ EVENT_PLAYER_REGALIA_LIST_CHANGED
 
 ### Список параметров
 
-- **`type`** `(number (enum ENUM_PLAYER_REGALIA_*))` - тип элемента изменившегося списка.
+- **`type`** `(number(ENUM_PLAYER_REGALIA_*))` - тип элемента изменившегося списка.
 
 ### Смотрите также
 
@@ -83,8 +83,8 @@ EVENT_PLAYER_REGALIA_CHANGED
 
 ### Список параметров
 
-- **`playerId`** `(ObjectId (not nil))` - идентификатор игрока.
-- **`type`** `(number (enum ENUM_PLAYER_REGALIA_*))` - тип изменившейся регалии.
+- **`playerId`** `(ObjectId)` - идентификатор игрока.
+- **`type`** `(number(ENUM_PLAYER_REGALIA_*))` - тип изменившейся регалии.
 
 ### Смотрите также
 

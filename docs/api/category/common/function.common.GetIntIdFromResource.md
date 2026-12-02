@@ -11,7 +11,7 @@ description: Возвращает постоянный числовой иден
 ## Описание
 
 ```lua
-common.GetIntIdFromResource(resourceId)
+common.GetIntIdFromResource( resourceId: ResourceId ): number|nil
 ```
 
 Не все типы ресурсов имеют числовой идентификатор, при отсутствии функция возвращает `nil`. Является обратной функцией для `common.GetResourceFromIntId`. Эквивалентно методу `ResourceId:GetIntId()`.
@@ -26,8 +26,6 @@ common.GetIntIdFromResource(resourceId)
 
 ## Примеры
 
-### Получить числовой идентификатор ресурса
-
 ```lua
 local resourceIntId = common.GetIntIdFromResource( resourceId )
 if resourceIntId then
@@ -36,10 +34,6 @@ else
     LogInfo( "No resource id" )
 end
 ```
-
-::: info Описание примера
-Получает числовой идентификатор ресурса и выводит его в лог. При отсутствии идентификатора выводит соответствующее сообщение.
-:::
 
 ## Смотрите также
 
