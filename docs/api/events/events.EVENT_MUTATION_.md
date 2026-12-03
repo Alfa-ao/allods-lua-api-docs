@@ -26,8 +26,8 @@ EVENT_MUTATION_ZONE_POPULATION_CHANGED
 
 ### Список параметров
 
-- **`table`** `(table)` - список (индексация от 0), каждый элемент которого `ObjectId` (идентификатор Track-a).
+- **`table`** `(table)` - список (индексация от `0`), каждый элемент которого `ObjectId` (идентификатор Track-a).
 
 ### Смотрите также
 
-- [objects.GetTrackInfo](/api/category/object/function.objects.GetTrackInfo.md)
+- [objects.GetTrackInfo](/api/category/objects/function.objects.GetTrackInfo.md)

@@ -5181,14 +5181,20 @@ export default [
                             {
                                 text: "StopVisualAction",
                                 link: "/api/category/object/function.object.StopVisualAction"
-                            },
+                            }
+                        ]
+                    },
+                    {
+                        text: "Objects",
+                        collapsed: true,
+                        items: [
                             {
                                 text: "GetTrackInfo",
-                                link: "/api/category/object/function.objects.GetTrackInfo"
+                                link: "/api/category/objects/function.objects.GetTrackInfo"
                             },
                             {
                                 text: "GetTracks",
-                                link: "/api/category/object/function.objects.GetTracks"
+                                link: "/api/category/objects/function.objects.GetTracks"
                             }
                         ]
                     },
@@ -5276,8 +5282,7 @@ export default [
                                 text: "Update",
                                 link: "/api/category/options/function.options.Update"
                             }
-                        ],
-                        link: "/api/category/options/index"
+                        ]
                     },
                     {
                         text: "Order",
@@ -7879,6 +7884,14 @@ export default [
                     {
                         text: "TAKE_ITEMS_RESULT",
                         link: "/api/constants/constants.TAKE_ITEMS_RESULT"
+                    },
+                    {
+                        text: "UI_OPTION_DATA",
+                        link: "/api/constants/constants.UI_OPTION_DATA"
+                    },
+                    {
+                        text: "UI_OPTION_VIEW",
+                        link: "/api/constants/constants.UI_OPTION_VIEW"
                     },
                     {
                         text: "USDEV",
