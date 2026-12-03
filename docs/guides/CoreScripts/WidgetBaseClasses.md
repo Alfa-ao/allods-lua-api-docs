@@ -530,7 +530,7 @@ end
 ```lua
 -- Включение наследования обработчиков в классе-наследнике
 -- Задается в таблице класса, до вызова Init
-Class( "myWidget", advWidgetObjectMonitor(), { __deriveHandlers = true } )
+Class( "myWidget", advWidgetObjectMonitor { __deriveHandlers = true } )
 ```
 
 ## Пример полного класса
