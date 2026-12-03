@@ -78,6 +78,8 @@ mailBox.GetMails(): table | nil
 
 - **`clientDataParams`** `(table|nil)` - `nil`, если письмо не системное (см. поле flags.fromSystem); иначе таблица с параметрами для шаблонов из systemMail, по формату аналогична полю values из `EVENT_CLIENT_MESSAGE`
 
+(HELP) flags.fromSystem
+
 ## Примеры
 
 ### Получение списка писем

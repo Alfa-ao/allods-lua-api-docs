@@ -2,17 +2,22 @@
 outline: deep
 ---
 
-
 # Lua API Release
 
 Список изменений в игровом API.
 
-
-:::: success <Badge type="success" text="Release" /> <Badge type="success" text="30.11" />
+:::: success <Badge type="success" text="Release" /> <Badge type="success" text="03.12" />
 
 ::: details Новые / Изменённые страницы {open}
 
 ---
+
+CoreScripts:
+
+- [AdvancedHandlersUserMods](/guides/CoreScripts/AdvancedHandlersUserMods.md) - <Badge type="success" text="Добавлено" />
+- [ClassesImplementation](/guides/CoreScripts/ClassesImplementation.md) - <Badge type="success" text="Добавлено" />
+- [WidgetBaseClasses](/guides/CoreScripts/WidgetBaseClasses.md) - <Badge type="success" text="Добавлено" />
+- [WidgetCoreUserMods](/guides/CoreScripts/WidgetCoreUserMods.md) - <Badge type="success" text="Добавлено" />
 
 Функции:
 
@@ -123,6 +128,7 @@ outline: deep
 ---
 
 Методы:
+
 - [ResourceId:GetIntId](/api/category/ResourceId/method.GetIntId.md) - <Badge type="success" text="Добавлено" />
 - [Widget:Reposition](/api/category/widget/Widget/method.Reposition.md) - <Badge type="success" text="Добавлено" />
 - [Widget:AddChild](/api/category/widget/Widget/method.AddChild.md)
@@ -137,6 +143,7 @@ outline: deep
 ---
 
 Константы:
+
 - [GUILD_MEMBER_RIGHT](/api/constants/constants.GUILD_MEMBER_RIGHT.md)
 - [ITEM_CONT](/api/constants/constants.ITEM_CONT.md)
 - [VAL_OBJ_TYPE_](/api/constants/constants.VAL_OBJ_TYPE_.md)
@@ -144,6 +151,7 @@ outline: deep
 ---
 
 Перечисления:
+
 - [ENUM_DamageSource](/api/enums/enums.ENUM_DamageSource.md) - <Badge type="success" text="Добавлено" />
 - [ENUM_GuildFinderSortColumn](/api/enums/enums.ENUM_GuildFinderSortColumn.md) - <Badge type="success" text="Добавлено" />
 - [ENUM_GuildFocus](/api/enums/enums.ENUM_GuildFocus.md) - <Badge type="success" text="Добавлено" />
@@ -160,6 +168,7 @@ outline: deep
 ---
 
 События:
+
 - [EVENT_AVATAR_WARRIOR_COMBAT_ADVANTAGE_CHANGED](/api/events/events.EVENT_AVATAR_.md#event-avatar-warrior-combat-advantage-changed) - <Badge type="info" text="Удалено" />
 - [EVENT_CHECKROOM_ITEM_ADDED](/api/events/events.EVENT_CHECKROOM_.md#event-checkroom-item-added)
 - [EVENT_DEVICE_](/api/events/events.EVENT_DEVICE_.md)
@@ -193,6 +202,7 @@ outline: deep
 ---
 
 Типы:
+
 - [AuctionId](/api/types/AuctionId.md) - <Badge type="success" text="Добавлено" />
 - [BannerId](/api/types/BannerId.md) - <Badge type="success" text="Добавлено" />
 - [FactoryCache](/api/types/FactoryCache.md)

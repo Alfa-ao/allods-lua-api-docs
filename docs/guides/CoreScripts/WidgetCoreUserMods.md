@@ -14,7 +14,7 @@ description: Документация по библиотеке ядра сис�
 
 В данном документе под `RawWidget` понимается один из типов нативных виджетов, предоставляемых клиентом: `Widget_PanelSafe`, `Widget_ButtonSafe` и т.д.
 
-## Подключение в UIAddon
+### Подключение в UIAddon
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -78,7 +78,9 @@ local wtById = GetTWidgetById( 12345 )
 - `GetRaw()` - возвращает `RawWidget`. Получение `RawWidget` необходимо при передаче виджета в качестве аргумента в нативные API (например, `WidgetControl3d:AddWidget3D`, `WidgetScrollableContainer:PushBack`).
 - `SetParent( tWidgetParent, [skipReposition = false], [newName] )` - эквивалент `tWidgetParent:AddChild( self, skipReposition, newName )`.
 - `GetFullName()` - возвращает полное имя виджета, включающее в себя имена всех родителей (формат: `FormName.ParentNName...Parent01Name.WidgetName`).
-- `SetRealRect( newRect, forceAlign, autoRealign )` - задает положение виджета в реальных координатах. Может привести к некорректному отображению при выходе за границы родителя. Дополнительные флаги несовместимы между собой. `forceAlign` - задать align принудительно, `autoRealign` - подобрать "наиболее естественный" align.
+- `SetRealRect( newRect, forceAlign, autoRealign )` - задает положение виджета в реальных координатах. Может привести к некорректному отображению при выходе за границы родителя. Дополнительные флаги несовместимы между собой. 
+    - `forceAlign` - задать align принудительно.
+    - `autoRealign` - подобрать "наиболее естественный" align.
 - `SetName( name )` - задать имя виджета. **НЕ РЕКОМЕНДУЕТСЯ** к использованию.
 
 ```lua

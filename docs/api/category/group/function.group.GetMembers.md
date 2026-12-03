@@ -30,7 +30,7 @@ group.GetMembers(): table|nil
 
   - **`name`** `(WString)` - имя персонажа.
 
-  - **`state`** `(number)` - состояние персонажа (см. `GROUP_MEMBER_STATE_...`).
+  - **`state`** `(number(GROUP_MEMBER_STATE_*))` - состояние персонажа.
 
   - **`isInCombat`** `(boolean)` - если `true`, то игрок в бою.
 
