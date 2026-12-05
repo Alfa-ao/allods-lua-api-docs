@@ -89,14 +89,17 @@ description: WidgetButton
 	<Variants><!-- Опционально. Описание вариантов кнопки. -->
 		<Item><!-- Вариант -->
 			<TextFileRef href="SimpleButtonLabel.txt" /><!-- Опционально. 
-			Локализуемый текст надписи на кнопке, ссылка на текстовый файл. Кодировка "UTF-16 LE". -->
+			Дефолтный "Hello" текст для подстановки в различные состояния FormatFileRef.
+            Локализуемый текст надписи на кнопке, ссылка на текстовый файл. Кодировка "UTF-16 LE". -->
 			<LayerHighlight href="Highlight.(WidgetLayerSimpleTexture).xdb" /><!-- Опционально. 
 			Слой с текстурой подсветки, накладываемый на кнопку при наведении на нее курсора мыши. -->
 			<PushedOffset x="0" y="0" /><!-- Опционально. 
 			Параметр задает смещение надписи на кнопке в нажатом состоянии. -->
 			<StateNormal><!-- Опционально. Параметры для нормального состояния кнопки. -->
 				<LayerMain href="Normal.(WidgetLayerSimpleTexture).xdb" /><!-- Опционально. -->
-				<FormatFileRef href="Normal.txt" /><!-- Опционально. Кодировка "UTF-16 LE". -->
+				<FormatFileRef href="Normal.txt" /><!-- Опционально. 
+                <button><r name="button_label"/></button>
+                Кодировка "UTF-16 LE". -->
 			</StateNormal>
 			<StatePushed><!-- Опционально. Параметры для нажатого состояния кнопки. -->
 				<LayerMain href="Pushed.(WidgetLayerSimpleTexture).xdb" /><!-- Опционально. -->
@@ -114,7 +117,8 @@ description: WidgetButton
 			<StateDisabled><!-- Опционально. 
 			Параметры для отключенного состояния кнопки (виджет деактивирован). -->
 				<LayerMain href="Disabled.(WidgetLayerSimpleTexture).xdb" /><!-- Опционально. -->
-				<FormatFileRef href="Disabled.txt" /><!-- Опционально. -->
+				<FormatFileRef href="Disabled.txt" /><!-- Опционально. 
+                <button class="disabled"><r name="button_label"/></button> -->
 			</StateDisabled>
 			<Reaction>mouse_left_click</Reaction><!-- Опционально. 
 			Идентификатор реакции на нажатие левой кнопки мыши. -->
