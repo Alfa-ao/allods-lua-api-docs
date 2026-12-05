@@ -83,53 +83,214 @@ EVENT_UNIT_DAMAGE_RECEIVED
 
 ### Примеры
 
-::: details
-Игрок с ником `ТвойНикАватара` (поле `sourceName`) наносит урон по `Манекен` (поле `targetName`).
+::: details По аватару наносит урон - Королевский скорпион
 
 ```lua
-table(19) {
-    ["ability"] => WString(9) "Покушение"
-    ["absorb"] => number(0)
-    ["amount"] => number(248701)
-    ["barrier"] => number(0)
-    ["damageSource"] => string(18) "DamageSource_SPELL"
-    ["multipliersAbsorb"] => number(0)
-    ["overallAbsorbedDamage"] => number(0)
-    ["overallPreventedDamage"] => number(0)
-    ["parry"] => number(0)
-    ["resist"] => number(0)
-    ["runesAbsorb"] => number(0)
-    ["shieldBlock"] => number(0)
-    ["source"] => number(3901)
-    ["sourceName"] => WString(10) "ТвойНикАватара"
-    ["spellId"] => userdata(SpellId) = {
-        spellLib.GetActionGroups = table(4) {
-            [1] => userdata(ActionGroupId) = {
-                GetInfo = table(1) {
-                    ["name"] => WString(27) "Способности игровых классов"
+table(1) {
+    [1] => table(20) {
+        ["ability"] => WString(5) "Атака"
+        ["absorb"] => number(0)
+        ["amount"] => number(0)
+        ["barrier"] => number(0)
+        ["damageSource"] => number(0)
+        ["multipliersAbsorb"] => number(0)
+        ["overallAbsorbedDamage"] => number(0)
+        ["overallPreventedDamage"] => number(0)
+        ["parry"] => number(0)
+        ["resist"] => number(0)
+        ["runesAbsorb"] => number(0)
+        ["shieldBlock"] => number(0)
+        ["sourceHasMaster"] => boolean(false)
+        ["sourceId"] => number(56614)
+        ["sourceName"] => WString(20) "Королевский скорпион"
+        ["spellId"] => userdata(SpellId) = {
+            spellLib.GetActionGroups = table(2) {
+                [1] => userdata(ActionGroupId) = {
+                    GetInfo = table(2) {
+                        ["name"] => WString(20) "Автоматическая атака"
+                        ["sysName"] => string(0) ""
+                    }
                 }
-            }
-            [2] => userdata(ActionGroupId) = {
-                GetInfo = table(1) {
-                    ["name"] => WString(18) "Атаки ближнего боя"
-                }
-            }
-            [3] => userdata(ActionGroupId) = {
-                GetInfo = table(1) {
-                    ["name"] => WString(31) "Триггерные атакующие заклинания"
-                }
-            }
-            [4] => userdata(ActionGroupId) = {
-                GetInfo = table(1) {
-                    ["name"] => WString(30) "Смещающие персонажа заклинания"
+                [2] => userdata(ActionGroupId) = {
+                    GetInfo = table(2) {
+                        ["name"] => WString(18) "Атаки ближнего боя"
+                        ["sysName"] => string(0) ""
+                    }
                 }
             }
         }
+        ["sysSubElement"] => string(24) "ENUM_SubElement_PHYSICAL"
+        ["targetId"] => number(1785) -- avatar.GetId()
+        ["targetName"] => WString(10) "ТвойНикАватара"
+        ["toMount"] => number(0)
     }
-    ["sysSubElement"] => string(24) "ENUM_SubElement_PHYSICAL"
-    ["target"] => number(164241)
-    ["targetName"] => WString(7) "Манекен"
-    ["toMount"] => number(0)
+}
+```
+:::
+
+::: details Аватар наносит урон по - Королевский скорпион
+
+```lua
+table(1) {
+    [1] => table(21) {
+        ["ability"] => WString(9) "Выжигание"
+        ["absorb"] => number(0)
+        ["amount"] => number(382198)
+        ["barrier"] => number(0)
+        ["damageSource"] => number(0)
+        ["lethal"] => boolean(true)
+        ["multipliersAbsorb"] => number(0)
+        ["overallAbsorbedDamage"] => number(0)
+        ["overallPreventedDamage"] => number(0)
+        ["parry"] => number(0)
+        ["resist"] => number(0)
+        ["runesAbsorb"] => number(0)
+        ["shieldBlock"] => number(0)
+        ["sourceHasMaster"] => boolean(false)
+        ["sourceId"] => number(1785) -- avatar.GetId()
+        ["sourceName"] => WString(10) "ТвойНикАватара"
+        ["spellId"] => userdata(SpellId) = {
+            spellLib.GetActionGroups = table(5) {
+                [1] => userdata(ActionGroupId) = {
+                    GetInfo = table(2) {
+                        ["name"] => WString(21) "Вербальные заклинания"
+                        ["sysName"] => string(0) ""
+                    }
+                }
+                [2] => userdata(ActionGroupId) = {
+                    GetInfo = table(2) {
+                        ["name"] => WString(27) "Способности игровых классов"
+                        ["sysName"] => string(0) ""
+                    }
+                }
+                [3] => userdata(ActionGroupId) = {
+                    GetInfo = table(2) {
+                        ["name"] => WString(5) "Магия"
+                        ["sysName"] => string(6) "magics"
+                    }
+                }
+                [4] => userdata(ActionGroupId) = {
+                    GetInfo = table(2) {
+                        ["name"] => WString(16) "Магическая атака"
+                        ["sysName"] => string(12) "magicattacks"
+                    }
+                }
+                [5] => userdata(ActionGroupId) = {
+                    GetInfo = table(2) {
+                        ["name"] => WString(31) "Триггерные атакующие заклинания"
+                        ["sysName"] => string(0) ""
+                    }
+                }
+            }
+        }
+        ["sysSubElement"] => string(22) "ENUM_SubElement_ASTRAL"
+        ["targetId"] => number(56629)
+        ["targetName"] => WString(20) "Королевский скорпион"
+        ["toMount"] => number(0)
+    }
+}
+```
+:::
+
+::: details "Ледяной элементаль" атакует помощника "Тыллаах-Тынграх Сварливый Коготь" аватара
+
+```lua
+table(1) {
+    [1] => table(22) {
+        ["ability"] => WString(15) "Ледяные осколки"
+        ["absorb"] => number(0)
+        ["amount"] => number(3479)
+        ["barrier"] => number(0)
+        ["buffId"] => userdata(BuffId) = {
+            object.GetBuffInfo = table(14) {
+                ["buffId"] => userdata(BuffId) = *RECURSION*
+                ["canDetach"] => boolean(false)
+                ["gainSpells"] => table(0) {
+                }
+                ["groups"] => table(1) {
+                    ["magics"] => boolean(true)
+                }
+                ["isGradual"] => boolean(false)
+                ["isNeedVisualize"] => boolean(true)
+                ["isNeedVisualizeDuration"] => boolean(true)
+                ["isPositive"] => boolean(false)
+                ["isStackable"] => boolean(true)
+                ["name"] => WString(15) "Ледяные осколки"
+                ["priority"] => number(1)
+                ["stackLimit"] => number(5)
+                ["sysName"] => string(0) ""
+                ["texture"] => userdata(UITextureId) = {}
+            }
+        }
+        ["damageSource"] => number(1)
+        ["multipliersAbsorb"] => number(0)
+        ["overallAbsorbedDamage"] => number(0)
+        ["overallPreventedDamage"] => number(0)
+        ["parry"] => number(0)
+        ["resist"] => number(0)
+        ["runesAbsorb"] => number(0)
+        ["shieldBlock"] => number(0)
+        ["sourceHasMaster"] => boolean(false)
+        ["sourceId"] => number(77623)
+        ["sourceName"] => WString(18) "Ледяной элементаль"
+        ["sysSubElement"] => string(20) "ENUM_SubElement_COLD"
+        ["targetId"] => number(77627)
+        ["targetMasterId"] => number(1785)
+        ["targetMasterName"] => WString(10) "ТвойНикАватара"
+        ["targetName"] => WString(32) "Тыллаах-Тынграх Сварливый Коготь"
+        ["toMount"] => number(0)
+    }
+}
+```
+:::
+
+::: details Помощник "Мрак" аватара атакует "Ледяной элементаль"
+
+```lua
+table(1) {
+    [1] => table(22) {
+        ["ability"] => WString(10) "Рассечение"
+        ["absorb"] => number(0)
+        ["amount"] => number(888)
+        ["barrier"] => number(0)
+        ["buffId"] => userdata(BuffId) = {
+            object.GetBuffInfo = table(14) {
+                ["buffId"] => userdata(BuffId) = *RECURSION*
+                ["canDetach"] => boolean(false)
+                ["gainSpells"] => table(0) {
+                }
+                ["groups"] => table(0) {
+                }
+                ["isGradual"] => boolean(false)
+                ["isNeedVisualize"] => boolean(true)
+                ["isNeedVisualizeDuration"] => boolean(true)
+                ["isPositive"] => boolean(false)
+                ["isStackable"] => boolean(true)
+                ["name"] => WString(10) "Рассечение"
+                ["priority"] => number(1)
+                ["stackLimit"] => number(1)
+                ["sysName"] => string(0) ""
+                ["texture"] => userdata(UITextureId) = {}
+            }
+        }
+        ["damageSource"] => number(1)
+        ["multipliersAbsorb"] => number(0)
+        ["overallAbsorbedDamage"] => number(0)
+        ["overallPreventedDamage"] => number(0)
+        ["parry"] => number(0)
+        ["resist"] => number(0)
+        ["runesAbsorb"] => number(0)
+        ["shieldBlock"] => number(0)
+        ["sourceHasMaster"] => boolean(true)
+        ["sourceId"] => number(77628)
+        ["sourceMasterId"] => number(1785)
+        ["sourceMasterName"] => WString(10) "ТвойНикАватара"
+        ["sourceName"] => WString(4) "Мрак"
+        ["sysSubElement"] => string(24) "ENUM_SubElement_PHYSICAL"
+        ["targetId"] => number(77623)
+        ["targetName"] => WString(18) "Ледяной элементаль"
+        ["toMount"] => number(0)
+    }
 }
 ```
 :::
