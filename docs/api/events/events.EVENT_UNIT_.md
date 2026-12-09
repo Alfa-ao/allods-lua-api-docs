@@ -295,8 +295,6 @@ table(1) {
 ```
 :::
 
-### Примеры
-
 ```lua
 common.RegisterEventHandler( OnFunc, "EVENT_UNIT_DAMAGE_RECEIVED", {
     sourceId = petId, -- кто нанёс урон (источник)
