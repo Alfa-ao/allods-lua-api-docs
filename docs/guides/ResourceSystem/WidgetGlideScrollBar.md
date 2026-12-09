@@ -28,10 +28,7 @@ description: WidgetGlideScrollBar
             их размер можно менять только дискретно, по целым числам. 
             Соответственно, для сохранения пропорций контролов последние также должны менять свои размеры дискретно. 
         По умолчанию: false. -->
-		<sizingWidget href="Panel.(WidgetPanel).xdb" /><!-- Опционально. 
-		Виджет, по которому считается размер (используется в случае WIDGET_SIZING_CHILD) -->
 		<sizingWidgets><!-- Опционально. 
-		Аналогично sizingWidget. 
         Размер наибольшего из них будет влиять на размер родителя (используется в случае WIDGET_SIZING_CHILD). -->
 			<Item href="Panel.(WidgetPanel).xdb" />
 			<Item href="Panel2.(WidgetPanel).xdb" />
