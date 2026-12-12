@@ -2,63 +2,47 @@
 
 class SidebarGenerator
 {
+    private string $rootDir;
+    private array $config;
+    private array $ignoreRules = [];
 
-    /**
-     * @param string $rootDir Корневая папка (example, 'docs')
-     * @param array $config Конфигурация:
-     *   [
-     *     'rename' => ['text' => ['api' => 'Lua Api']],
-     *     'ignore' => ['.vitepress', 'node_modules', 'api/deprecated'],
-     *     'defaultPage' => [ '/docs/api/types' => [ 'name' => 'LuaApiTypes', 'link' => '/api/types/LuaApi.md' ] ],
-     *   ]
-     */
-    public function __construct(
-        private string $rootDir = 'docs', 
-        private array $config = []
-    )
+    public function __construct(string $rootDir = 'docs', array $config = [])
     {
-        $this->rootDir = rtrim($rootDir, '/\\');
+        $this->rootDir = rtrim(str_replace('\\', '/', $rootDir), '/');
         $this->config = $config;
+
+        // без префикса корня, без лишних слешей
+        foreach ($config['ignore'] ?? [] as $rule) {
+            $rule = $this->relativePath((string) $rule);
+            if ($rule !== '') {
+                $this->ignoreRules[] = $rule;
+            }
+        }
     }
 
     public function generate(): array
     {
         $dirIterator = new RecursiveDirectoryIterator(
-            $this->rootDir, 
-            RecursiveDirectoryIterator::SKIP_DOTS
+            $this->rootDir,
+            FilesystemIterator::SKIP_DOTS | FilesystemIterator::UNIX_PATHS
         );
-        
-        // Фильтр для игнорирования папок на уровне итератора
-        $ignoreList = $this->config['ignore'] ?? [];
-        
-        $filterIterator = new RecursiveCallbackFilterIterator($dirIterator, function ($current, $key, $iterator) use ($ignoreList) {
-            // Файлы всегда пропускаем через фильтр
-            if (!$current->isDir()) {
-                return true;
+
+        $filterIterator = new RecursiveCallbackFilterIterator(
+            $dirIterator,
+            function ($current, $key, $iterator) {
+                $relativePath = $this->relativePath($current->getPathname());
+
+                // Отказ для папки отсекает и всю вложенность
+                if ($this->isIgnored($relativePath, $current->getFilename())) {
+                    return false;
+                }
+
+                // Дальше только папки и md-файлы
+                return $current->isDir() || strtolower($current->getExtension()) === 'md';
             }
-            
-            $name = $current->getFilename();
-            
-            // Игнорирование по имени папки ('.vitepress')
-            if (in_array($name, $ignoreList, true)) {
-                return false; // Не показывать и не заходить внутрь
-            }
-            
-            // Игнорирование по относительному пути ('api/old_category')
-            $subPath = $iterator->getSubPath();
-            $relativePath = $subPath === '' ? $name : $subPath . '/' . $name;
-            
-            if (in_array($relativePath, $ignoreList, true)) {
-                return false; // Не показывать и не заходить внутрь
-            }
-            
-            return true;
-        });
-        
-        $iterator = new RecursiveIteratorIterator(
-            $filterIterator, 
-            RecursiveIteratorIterator::SELF_FIRST
         );
+
+        $iterator = new RecursiveIteratorIterator($filterIterator, RecursiveIteratorIterator::SELF_FIRST);
 
         $tree = [];
         $stack = [];
@@ -66,118 +50,123 @@ class SidebarGenerator
 
         foreach ($iterator as $file) {
             $depth = $iterator->getDepth();
-            $filename = $file->getFilename();
-            $subPath = method_exists($iterator, 'getSubPath') ? $iterator->getSubPath() : '';
-            
+            $relativePath = $this->relativePath($file->getPathname());
+
             $context = &$stack[$depth];
-            
+
             if ($file->isDir()) {
-                $hasIndex = file_exists($file->getPathname() . '/index.md');
-                
-                $item = [];
-                
-                $item['text'] = $this->resolveText($filename);
-                if ( $depth !== 0 ) $item['collapsed'] = true;
+                $item = ['text' => $this->resolveText($file->getFilename())];
+
+                if ($depth !== 0) {
+                    $item['collapsed'] = true;
+                }
                 $item['items'] = [];
-                
-                if ($hasIndex) {
-                    $linkPath = $subPath === '' ? $filename : $subPath . '/' . $filename;
-                    $item['link'] = $this->normalizeLink($linkPath . '/index');
+
+                // Ссылка на index.md внутри папки
+                if (file_exists($file->getPathname() . '/index.md')) {
+                    $item['link'] = $this->normalizeLink($relativePath . '/index');
                 }
-                
-                // --- Обработка параметра defaultPage ---
-                $defaultPages = $this->config['defaultPage'] ?? [];
-                $relativeDirPath = $subPath === '' ? $filename : $subPath . '/' . $filename;
 
-                foreach ($defaultPages as $configPath => $pageData) {
-                    // Нормализация пути из параметра
-                    $normalizedConfigPath = ltrim($configPath, '/');
-                    $normalizedConfigPath = preg_replace('#^' . preg_quote($this->rootDir, '#') . '/?#', '', $normalizedConfigPath);
-                    $normalizedConfigPath = trim($normalizedConfigPath, '/');
-
-                    
-                    if ($normalizedConfigPath === $relativeDirPath) {
-                        if (isset($pageData['text'])) {
-                            $item['text'] = $pageData['text'];
-                        }
-                        if (isset($pageData['link'])) {
-                            $item['link'] = $this->normalizeLink($pageData['link']);
-                        }
-                        break;
+                // Переопределение заголовка и ссылки
+                foreach ($this->config['defaultPage'] ?? [] as $configPath => $pageData) {
+                    if ($this->relativePath((string) $configPath) !== $relativePath) {
+                        continue;
                     }
+                    if (isset($pageData['text'])) {
+                        $item['text'] = $pageData['text'];
+                    }
+                    if (isset($pageData['link'])) {
+                        $item['link'] = $this->normalizeLink($pageData['link']);
+                    }
+                    break;
                 }
-                // -------------------------------------
-                
+
                 $context[] = $item;
                 $lastIndex = count($context) - 1;
-                
                 $stack[$depth + 1] = &$context[$lastIndex]['items'];
-                
-            } elseif ($file->isFile() && $file->getExtension() === 'md') {
-                // Фильтр для игнорирования файлов
-                $ignoreList = $this->config['ignore'] ?? [];
-            
-                if ( in_array ( $filename, $ignoreList ) )
-                {
-                    continue;
-                }
-                
-                $baseName = $file->getBasename('.md');
-                $parts = explode('.', $baseName);
-                $text = end($parts);
-                /* $text = $partFirst = array_first ( $parts );
-                
-                if ( ! in_array ( $partFirst, [ 'events', 'constants', 'enums', 'index' ] ) )
-                {
-                    $text = end($parts);
-                } */
-                
-                $linkPath = $subPath === '' ? $baseName : $subPath . '/' . $baseName;
-                
+            } else {
+                $parts = explode('.', $file->getBasename('.md'));
+
                 $context[] = [
-                    'text' => $this->resolveText($text),
-                    'link' => $this->normalizeLink($linkPath)
+                    'text' => $this->resolveText(end($parts)),
+                    'link' => $this->normalizeLink(preg_replace('/\.md$/', '', $relativePath)),
                 ];
             }
+
+            // Разрыв ссылки перед следующей итерацией
+            unset($context);
         }
 
         return $tree;
     }
 
+    private function relativePath(string $path): string
+    {
+        $path = trim(preg_replace('#/+#', '/', str_replace('\\', '/', $path)), '/');
+        $root = trim(preg_replace('#/+#', '/', str_replace('\\', '/', $this->rootDir)), '/');
+
+        // Срезание префикса корня: docs/api/types -> api/types
+        if ($root !== '' && str_starts_with($path, $root . '/')) {
+            $path = substr($path, strlen($root) + 1);
+        }
+
+        return $path;
+    }
+
+    private function isIgnored(string $relativePath, string $name): bool
+    {
+        foreach ($this->ignoreRules as $rule) {
+            // Маски вида guides/*/segments
+            if (str_contains($rule, '*')) {
+                if (fnmatch($rule, $relativePath) || fnmatch($rule, $name)) {
+                    return true;
+                }
+                continue;
+            }
+
+            // Правило без слеша - имя папки или файла на любом уровне
+            if (!str_contains($rule, '/')) {
+                if ($name === $rule) {
+                    return true;
+                }
+                continue;
+            }
+
+            // Точный путь плюс всё, что лежит внутри
+            if ($relativePath === $rule || str_starts_with($relativePath, $rule . '/')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private function resolveText(string $text): string
     {
-        $renameRules = $this->config['rename']['text'] ?? [];
-        
-        if (isset($renameRules[$text])) {
-            return $renameRules[$text];
-        }
-        
-        return ucfirst($text);
+        return $this->config['rename']['text'][$text] ?? ucfirst($text);
     }
 
     private function normalizeLink(string $path): string
     {
-        $path = ltrim($path, '/\\');
-        $path = str_replace('\\', '/', $path);
-        $path = preg_replace('#/+#', '/', '/' . $path);
-        return $path;
+        $path = str_replace('\\', '/', ltrim($path, '/\\'));
+        return preg_replace('#/+#', '/', '/' . $path);
     }
 
     public function saveAsTsConfig(string $filePath): void
     {
-        $data = $this->generate();
-        $json = json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-        
+        $json = json_encode(
+            $this->generate(),
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT
+        );
+
         $tsObject = strtr($json, [
             '"text"' => 'text',
             '"collapsed"' => 'collapsed',
             '"items"' => 'items',
             '"link"' => 'link',
         ]);
-        
-        $tsContent = "export default " . $tsObject . ";\n";
-        
-        file_put_contents($filePath, $tsContent);
+
+        file_put_contents($filePath, "export default " . $tsObject . ";\n");
     }
 }
 
@@ -190,6 +179,7 @@ $generator = new SidebarGenerator('docs', [
         'public',
         'index.md',
         'search.md',
+        'guides/ResourceSystem/segments'
     ],
     'rename' => [
         'text' => [

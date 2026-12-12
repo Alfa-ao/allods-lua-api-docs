@@ -171,6 +171,10 @@ export default [
                                 link: "/api/category/auction/function.auction.CanCreateForItem"
                             },
                             {
+                                text: "Close",
+                                link: "/api/category/auction/function.auction.Close"
+                            },
+                            {
                                 text: "CreateForItem",
                                 link: "/api/category/auction/function.auction.CreateForItem"
                             },
@@ -201,6 +205,10 @@ export default [
                             {
                                 text: "GetAuctionState",
                                 link: "/api/category/auction/function.auction.GetAuctionState"
+                            },
+                            {
+                                text: "GetCurrentState",
+                                link: "/api/category/auction/function.auction.GetCurrentState"
                             },
                             {
                                 text: "GetItemForegroundLevel",
@@ -9612,8 +9620,20 @@ export default [
                         link: "/guides/ResourceSystem/UIRelatedWidgets"
                     },
                     {
-                        text: "UITextFilter",
-                        link: "/guides/ResourceSystem/UITextFilter"
+                        text: "UISingleTexture",
+                        link: "/guides/ResourceSystem/UISingleTexture"
+                    },
+                    {
+                        text: "UITexture",
+                        link: "/guides/ResourceSystem/UITexture"
+                    },
+                    {
+                        text: "UITextureElement",
+                        link: "/guides/ResourceSystem/UITextureElement"
+                    },
+                    {
+                        text: "UIWidgetSound",
+                        link: "/guides/ResourceSystem/UIWidgetSound"
                     },
                     {
                         text: "WidgetButton",

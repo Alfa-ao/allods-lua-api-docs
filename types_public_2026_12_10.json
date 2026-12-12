@@ -1,0 +1,2389 @@
+[
+  {
+    "rawName": "client.UIState.UIAddon",
+    "abstract": false,
+    "typeName": "UIAddon",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "AutoStart",
+        "type": "bool",
+        "required": false,
+        "description": "Автоматически запускать аддон, игнорируется для пользовательских аддонов"
+      },
+      {
+        "name": "Form",
+        "type": "client.Widgets.WidgetForm",
+        "required": false,
+        "description": "Форма аддона"
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "required": true,
+        "description": "Системное имя аддона, обязано быть уникальным в рамках стейта"
+      },
+      {
+        "name": "ScriptFileRefs",
+        "type": "client.commonDBTypes.LuaFileRef[]",
+        "required": true,
+        "description": "Список скриптов аддона, загружаются в указанном порядке"
+      },
+      {
+        "name": "soundsGroups",
+        "type": "client.UIState.UIRelatedSoundsGroup[]",
+        "required": false,
+        "description": "Связанные звуковые группы",
+        "arrayType": "Dynamic:InstanceFirst"
+      },
+      {
+        "name": "styleSheets",
+        "type": "client.Widgets.WidgetCss[]",
+        "required": false,
+        "arrayType": "Dynamic:InstanceFirst"
+      },
+      {
+        "name": "textsGroups",
+        "type": "client.UIState.UIRelatedTextsGroup[]",
+        "required": false,
+        "description": "Связанные текстовые группы",
+        "arrayType": "Dynamic:InstanceFirst"
+      },
+      {
+        "name": "texturesGroups",
+        "type": "client.UIState.UIRelatedTexturesGroup[]",
+        "required": false,
+        "description": "Связанные текстурные группы",
+        "arrayType": "Dynamic:InstanceFirst"
+      },
+      {
+        "name": "userAddonInfo",
+        "type": "client.UIState.UIAddon$UserAddonInfo",
+        "required": false,
+        "description": "Дополнительная информация о пользовательском аддоне, игнорируется во встроенных аддонах"
+      },
+      {
+        "name": "widgetGroups",
+        "type": "client.UIState.UIRelatedWidgetsGroup[]",
+        "required": false,
+        "description": "Связанные группы виджетов",
+        "arrayType": "Dynamic:InstanceFirst"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetForm",
+    "abstract": false,
+    "typeName": "WidgetForm",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.commonDBTypes.LuaFileRef[]",
+    "abstract": true,
+    "typeName": "LuaFileRef[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.commonDBTypes.LuaFileRef",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UIRelatedSoundsGroup[]",
+    "abstract": true,
+    "typeName": "UIRelatedSoundsGroup[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.UIState.UIRelatedSoundsGroup",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetCss[]",
+    "abstract": true,
+    "typeName": "WidgetCss[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.WidgetCss",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UIRelatedTextsGroup[]",
+    "abstract": true,
+    "typeName": "UIRelatedTextsGroup[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.UIState.UIRelatedTextsGroup",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UIRelatedTexturesGroup[]",
+    "abstract": true,
+    "typeName": "UIRelatedTexturesGroup[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.UIState.UIRelatedTexturesGroup",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UIAddon$UserAddonInfo",
+    "abstract": false,
+    "typeName": "UIAddon$UserAddonInfo",
+    "superClass": "object",
+    "enclosingType": "client.UIState.UIAddon",
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "apiVersion",
+        "type": "int",
+        "required": false,
+        "description": "Совместимая версия API аддона"
+      },
+      {
+        "name": "author",
+        "type": "string",
+        "required": false,
+        "description": "Автор аддона"
+      },
+      {
+        "name": "buildTime",
+        "type": "long",
+        "required": false,
+        "description": "Время сборки аддона"
+      },
+      {
+        "name": "description",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false,
+        "description": "Описание аддона"
+      },
+      {
+        "name": "license",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false,
+        "description": "Лицензия аддона"
+      },
+      {
+        "name": "name",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false,
+        "description": "Название аддона"
+      },
+      {
+        "name": "sourceLink",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false,
+        "description": "Источник аддона"
+      },
+      {
+        "name": "supportLink",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false,
+        "description": "Ссылка на поддержку аддона"
+      },
+      {
+        "name": "useCommonScripts",
+        "type": "bool",
+        "required": false,
+        "description": "Загружать CoreScriptsUserMods"
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "required": false,
+        "description": "Версия аддона"
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIRelatedWidgetsGroup[]",
+    "abstract": true,
+    "typeName": "UIRelatedWidgetsGroup[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.UIState.UIRelatedWidgetsGroup",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.Widget",
+    "abstract": true,
+    "typeName": "Widget",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "BackLayer",
+        "type": "client.Widgets.WidgetLayer",
+        "required": false
+      },
+      {
+        "name": "Children",
+        "type": "client.Widgets.Widget[]",
+        "required": false,
+        "arrayType": "Dynamic:InstanceFirst"
+      },
+      {
+        "name": "Enabled",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "FrontLayer",
+        "type": "client.Widgets.WidgetLayer",
+        "required": false
+      },
+      {
+        "name": "IgnoreDblClick",
+        "type": "bool",
+        "required": false,
+        "description": "ignore double-click for widget itself and it's children"
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "PickChildrenOnly",
+        "type": "bool",
+        "required": false,
+        "description": "Обрабатывать мышиные реакции только для детей этого виджета, игнорируя сам виджет."
+      },
+      {
+        "name": "Placement",
+        "type": "client.Widgets.WidgetPlacementXY",
+        "required": false
+      },
+      {
+        "name": "Priority",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "TabOrder",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "TransparentInput",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "Visible",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "bindSections",
+        "type": "client.Widgets.Widget$BindSection[]",
+        "required": false,
+        "description": "bind sections with reactions"
+      },
+      {
+        "name": "clipContent",
+        "type": "bool",
+        "required": false,
+        "description": "Нужно ли обрезать содержимое, включая дочерние виджеты, по границам данного."
+      },
+      {
+        "name": "fade",
+        "type": "float",
+        "required": false,
+        "description": "Widget fade value [0, 1]",
+        "minValue": 0.0,
+        "maxValue": 1.0
+      },
+      {
+        "name": "forceWheel",
+        "type": "bool",
+        "required": false,
+        "description": "Игнорировать PickChildrenOnly при скролировании колесом мыши и наведении."
+      },
+      {
+        "name": "pickMask",
+        "type": "client.Widgets.UISingleTexture",
+        "required": false,
+        "description": "Черно-белая текстура (по степеням 2) для задания активной (белые пиксели) области для кликов мышью. Нужно вручную выставлять mipSW = 0 при экспорте - пока не будет сделана поддержка в редакторе."
+      },
+      {
+        "name": "reactionOnPointing",
+        "type": "string",
+        "required": false,
+        "description": "Уведомление о наведении на виджет. (Кроме виджетов со специальной обработкой - кнопок и т.д.)"
+      },
+      {
+        "name": "reactionWheelDown",
+        "type": "string",
+        "required": false,
+        "description": "Уведомление о прокрутке колёсика мыши вниз"
+      },
+      {
+        "name": "reactionWheelUp",
+        "type": "string",
+        "required": false,
+        "description": "Уведомление о прокрутке колёсика мыши вверх"
+      },
+      {
+        "name": "soundHide",
+        "type": "client.Widgets.WidgetSoundBase",
+        "required": false,
+        "description": "Звук на скрытие виджета."
+      },
+      {
+        "name": "soundShow",
+        "type": "client.Widgets.WidgetSoundBase",
+        "required": false,
+        "description": "Звук на показ виджета."
+      },
+      {
+        "name": "textureMask",
+        "type": "client.Widgets.UISingleTexture",
+        "required": false,
+        "description": "Текстура с альфой. Используется для задания маски, по которой будет обрезана основная текстура данного контрола и всех его детей"
+      }
+    ]
+  },
+  {
+    "rawName": "client.commonDBTypes.LuaFileRef",
+    "abstract": false,
+    "typeName": "LuaFileRef",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "isAttribute": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIRelatedSoundsGroup",
+    "abstract": false,
+    "typeName": "UIRelatedSoundsGroup",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "groupName",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "sounds",
+        "type": "client.UIState.UIRelatedSounds",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetCss",
+    "abstract": false,
+    "typeName": "WidgetCss",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Id",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "Selectors",
+        "type": "client.Widgets.WidgetCssSelector[]",
+        "required": false
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIRelatedTextsGroup",
+    "abstract": false,
+    "typeName": "UIRelatedTextsGroup",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "groupName",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "texts",
+        "type": "client.UIState.UIRelatedTexts",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIRelatedTexturesGroup",
+    "abstract": false,
+    "typeName": "UIRelatedTexturesGroup",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "groupName",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "textures",
+        "type": "client.UIState.UIRelatedTextures",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.commonDBTypes.TextFileRef",
+    "abstract": false,
+    "typeName": "TextFileRef",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "isAttribute": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIRelatedWidgetsGroup",
+    "abstract": false,
+    "typeName": "UIRelatedWidgetsGroup",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "groupName",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "widgets",
+        "type": "client.UIState.UIRelatedWidgets",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayer",
+    "abstract": true,
+    "typeName": "WidgetLayer",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "BlendEffect",
+        "type": "client.Widgets.BlendEffectType",
+        "required": false
+      },
+      {
+        "name": "Color",
+        "type": "int",
+        "required": false,
+		"hexInt": true
+      },
+      {
+        "name": "Grayed",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "flatPlacement",
+        "type": "bool",
+        "required": false,
+        "description": "Использовать точное позиционирование текстуры (мелкие детали могут размазываться) или дискретное (с шагом в пиксел, максимальная четкость)."
+      },
+      {
+        "name": "lazyLoad",
+        "type": "bool",
+        "required": false,
+        "description": "Позволяет использовать отложенную загрузку текстур для данного слоя."
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.Widget[]",
+    "abstract": true,
+    "typeName": "Widget[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.Widget",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetPlacementXY",
+    "abstract": false,
+    "typeName": "WidgetPlacementXY",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "QuantumScale",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "X",
+        "type": "client.Widgets.WidgetPlacement",
+        "required": false
+      },
+      {
+        "name": "Y",
+        "type": "client.Widgets.WidgetPlacement",
+        "required": false
+      },
+      {
+        "name": "sizingWidgets",
+        "type": "client.Widgets.Widget[]",
+        "required": false,
+        "description": "Виджеты, по которым считается размер (используется в случае WIDGET_SIZING_CHILDEN)"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.Widget$BindSection[]",
+    "abstract": true,
+    "typeName": "Widget$BindSection[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.Widget$BindSection",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.UISingleTexture",
+    "abstract": false,
+    "typeName": "UISingleTexture",
+    "superClass": "client.Widgets.UITextureItem",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetSoundBase",
+    "abstract": true,
+    "typeName": "WidgetSoundBase",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetButton",
+    "abstract": false,
+    "typeName": "WidgetButton",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "TextStyle",
+        "type": "client.Widgets.WidgetTextStyle",
+        "required": false
+      },
+      {
+        "name": "TextTag",
+        "type": "string",
+        "required": false,
+        "description": "тег для подстановки текста кнопки согласно форматированию"
+      },
+      {
+        "name": "Variants",
+        "type": "client.Widgets.WidgetButtonVariant[]",
+        "required": false,
+        "arrayType": "Static"
+      },
+      {
+        "name": "useDefaultSounds",
+        "type": "bool",
+        "required": false,
+        "description": "Разрешает использовать звуки по умолчанию"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetContainer",
+    "abstract": true,
+    "typeName": "WidgetContainer",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "border",
+        "type": "client.Widgets.WidgetPanel",
+        "required": false,
+        "description": "Окно, в котором отображаются добавленные элементы. Если не задано - создается автоматически по размеру контейнера"
+      },
+      {
+        "name": "elementFixedSize",
+        "type": "float",
+        "required": false,
+        "description": "Задает фиксированный размер элемента (отрицательное значение - вычислять динамически). Использовать только для оптимизации в контейнерах с одинаковыми элементами"
+      },
+      {
+        "name": "elementsInterval",
+        "type": "float",
+        "required": false,
+        "description": "Интервал между соседними элементами"
+      },
+      {
+        "name": "elementsLimit",
+        "type": "int",
+        "required": false,
+        "description": "Максимальное количество элементов (-1 не ограничено)"
+      },
+      {
+        "name": "scrollBar",
+        "type": "client.Widgets.WidgetGlideScrollBar",
+        "required": false,
+        "description": "Элемент для прокрутки содержимого"
+      },
+      {
+        "name": "widgetsArrangement",
+        "type": "client.Widgets.WidgetsArrangement",
+        "required": false,
+        "description": "Порядок добавления элементов"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetControl3D",
+    "abstract": false,
+    "typeName": "WidgetControl3D",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Reactions3D",
+        "type": "client.Widgets.WidgetControl3D$Reactions3D",
+        "required": false
+      },
+      {
+        "name": "sceneClearColor",
+        "type": "bool",
+        "required": false,
+        "description": "use black (true) or transparent (false) background"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetEditBase",
+    "abstract": true,
+    "typeName": "WidgetEditBase",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Cursor1Layer",
+        "type": "client.Widgets.WidgetLayer",
+        "required": true,
+        "description": "Слой для показа курсора в состоянии 1"
+      },
+      {
+        "name": "Cursor2Layer",
+        "type": "client.Widgets.WidgetLayer",
+        "required": true,
+        "description": "Слой для показа курсора в состоянии 2"
+      },
+      {
+        "name": "CursorChangeTimeMs",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "CursorWidth",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "ReactionChanged",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "ReactionEsc",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "TextStyle",
+        "type": "client.Widgets.WidgetTextStyle",
+        "required": false
+      },
+      {
+        "name": "canPaste",
+        "type": "bool",
+        "required": false,
+        "description": "Можно ли вставлять из буфера обмена"
+      },
+      {
+        "name": "filterAlias",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "globalClassName",
+        "type": "string",
+        "required": true,
+        "description": "Стиль оформления основного текста"
+      },
+      {
+        "name": "maxSymbolsCount",
+        "type": "int",
+        "required": false,
+        "description": "-1: there is no limit"
+      },
+      {
+        "name": "placeholder",
+        "type": "client.Widgets.Widget",
+        "required": false,
+        "description": "Заменяющий текст"
+      },
+      {
+        "name": "reactionCapsLock",
+        "type": "string",
+        "required": false,
+        "description": "Действие при нажатии на CapsLock"
+      },
+      {
+        "name": "reactionFocusChanged",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "reactionPaste",
+        "type": "string",
+        "required": false,
+        "description": "Действие при вставке из буфера обмена"
+      },
+      {
+        "name": "selectionClassName",
+        "type": "string",
+        "required": true,
+        "description": "Стиль оформления текста выделения"
+      },
+      {
+        "name": "selectionLayer",
+        "type": "client.Widgets.WidgetLayer",
+        "required": true,
+        "description": "Слой для отрисовки подложки выделения"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetPanel",
+    "abstract": false,
+    "typeName": "WidgetPanel",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetScrollBar",
+    "abstract": true,
+    "typeName": "WidgetScrollBar",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "decButton",
+        "type": "client.Widgets.WidgetButton",
+        "required": false,
+        "description": "Кнопка перемещения ползунка вначало"
+      },
+      {
+        "name": "incButton",
+        "type": "client.Widgets.WidgetButton",
+        "required": false,
+        "description": "Кнопка перемещения ползунка вниз"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetSlider",
+    "abstract": true,
+    "typeName": "WidgetSlider",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "moveArrangement",
+        "type": "client.Widgets.WidgetsArrangement",
+        "required": false,
+        "description": "Направления перемещения"
+      },
+      {
+        "name": "reactionChanged",
+        "type": "string",
+        "required": false,
+        "description": "Реакция на изменение положение ползунка (исключая прямое задание его позиции)"
+      },
+      {
+        "name": "sliderButton",
+        "type": "client.Widgets.WidgetButton",
+        "required": false,
+        "description": "Ползунок"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetTextView",
+    "abstract": false,
+    "typeName": "WidgetTextView",
+    "superClass": "client.Widgets.Widget",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "DefaultTag",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "FormatFileRef",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false
+      },
+      {
+        "name": "TextStyle",
+        "type": "client.Widgets.WidgetTextStyle",
+        "required": false
+      },
+      {
+        "name": "TextValues",
+        "type": "client.Widgets.WidgetTextTaggedValue[]",
+        "required": false,
+        "arrayType": "Static"
+      },
+      {
+        "name": "pickObjectsOnly",
+        "type": "bool",
+        "required": false,
+        "description": "Кликабельны только объекты в тексте, но не сам контрол"
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIRelatedSounds",
+    "abstract": false,
+    "typeName": "UIRelatedSounds",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Items",
+        "type": "client.UIState.UISoundResource[]",
+        "required": true
+      },
+      {
+        "name": "mergePolicy",
+        "type": "client.UIState.UIRelatedResourcesMergePolicy",
+        "required": false,
+        "description": "Политика мержа ресурсов при наличии в аддоне более одной группы с одинаковым именем."
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetCssSelector[]",
+    "abstract": true,
+    "typeName": "WidgetCssSelector[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.WidgetCssSelector",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UIRelatedTexts",
+    "abstract": false,
+    "typeName": "UIRelatedTexts",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "items",
+        "type": "client.UIState.UITextResource[]",
+        "required": true
+      },
+      {
+        "name": "mergePolicy",
+        "type": "client.UIState.UIRelatedResourcesMergePolicy",
+        "required": false,
+        "description": "Политика мержа ресурсов при наличии в аддоне более одной группы с одинаковым именем."
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIRelatedTextures",
+    "abstract": false,
+    "typeName": "UIRelatedTextures",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Items",
+        "type": "client.UIState.UITextureResource[]",
+        "required": true
+      },
+      {
+        "name": "mergePolicy",
+        "type": "client.UIState.UIRelatedResourcesMergePolicy",
+        "required": false,
+        "description": "Политика мержа ресурсов при наличии в аддоне более одной группы с одинаковым именем."
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIRelatedWidgets",
+    "abstract": false,
+    "typeName": "UIRelatedWidgets",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "items",
+        "type": "client.UIState.UIWidgetResource[]",
+        "required": true
+      },
+      {
+        "name": "mergePolicy",
+        "type": "client.UIState.UIRelatedResourcesMergePolicy",
+        "required": false,
+        "description": "Политика мержа ресурсов при наличии в аддоне более одной группы с одинаковым именем."
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.BlendEffectType",
+    "abstract": false,
+    "typeName": "BlendEffectType",
+    "superClass": "java.lang.Enum",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [
+      "BLEND_EFFECT_ALPHABLND",
+      "BLEND_EFFECT_HIGHLIGHT",
+      "BLEND_EFFECT_ADD",
+      "BLEND_EFFECT_MULTIPLY",
+      "BLEND_EFFECT_REPLACE"
+    ],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerAnimatedTexture",
+    "abstract": false,
+    "typeName": "WidgetLayerAnimatedTexture",
+    "superClass": "client.Widgets.WidgetLayer",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "delayMs",
+        "type": "int",
+        "required": true
+      },
+      {
+        "name": "frames",
+        "type": "client.Widgets.WidgetLayerAnimatedTexture$TextureFrames[]",
+        "required": false
+      },
+      {
+        "name": "playImmidiatly",
+        "type": "bool",
+        "required": false,
+        "description": "Стартовать анимацию сразу после загрузки"
+      },
+      {
+        "name": "repeatForever",
+        "type": "bool",
+        "required": false,
+        "description": "Повторять анимацию бесконечно"
+      },
+      {
+        "name": "scaling",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "stopLastFrame",
+        "type": "bool",
+        "required": false,
+        "description": "После остановки анимации показывать последний кадр"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerSimpleTexture",
+    "abstract": false,
+    "typeName": "WidgetLayerSimpleTexture",
+    "superClass": "client.Widgets.WidgetLayer",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Scaling",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "textureItem",
+        "type": "client.Widgets.UITextureItem",
+        "required": false,
+        "description": "Текстура."
+      },
+      {
+        "name": "textureMask",
+        "type": "client.Widgets.UISingleTexture",
+        "required": false,
+        "description": "Текстура с альфой. Используется для задания маски, по которой будет обрезана основная текстура."
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerTiledTexture",
+    "abstract": false,
+    "typeName": "WidgetLayerTiledTexture",
+    "superClass": "client.Widgets.WidgetLayer",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Layout",
+        "type": "client.Widgets.WidgetLayerTiledLayout",
+        "required": false
+      },
+      {
+        "name": "layoutTypeX",
+        "type": "client.Widgets.WidgetLayerTiledLayoutType",
+        "required": false,
+        "description": "Способ вывода текстуры по X (черепица, растягивание промежуточных элементов)."
+      },
+      {
+        "name": "layoutTypeY",
+        "type": "client.Widgets.WidgetLayerTiledLayoutType",
+        "required": false,
+        "description": "Способ вывода текстуры Y (черепица, растягивание промежуточных элементов)."
+      },
+      {
+        "name": "textureItem",
+        "type": "client.Widgets.UITextureItem",
+        "required": false
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetPlacement",
+    "abstract": false,
+    "typeName": "WidgetPlacement",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Align",
+        "type": "client.Widgets.WidgetAlign",
+        "required": false,
+        "description": "Выравнивание виджета"
+      },
+      {
+        "name": "HighPos",
+        "type": "float",
+        "required": false,
+        "description": "Смещение конечной позиции"
+      },
+      {
+        "name": "MaxSize",
+        "type": "float",
+        "required": false,
+        "description": "Максимальный размер виджета. При 0 не ограничен. Не поддерживается при Align = WIDGET_ALIGN_BOTH."
+      },
+      {
+        "name": "MinSize",
+        "type": "float",
+        "required": false,
+        "description": "Минимальный размер виджета. Не поддерживается при Align = WIDGET_ALIGN_BOTH."
+      },
+      {
+        "name": "Pos",
+        "type": "float",
+        "required": false,
+        "description": "Смещение начальной позиции"
+      },
+      {
+        "name": "Size",
+        "type": "float",
+        "required": false,
+        "description": "Исходный размер виджета."
+      },
+      {
+        "name": "Sizing",
+        "type": "client.Widgets.WidgetSizing",
+        "required": false,
+        "description": "Способ преобразования размеров"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.Widget$BindSection",
+    "abstract": false,
+    "typeName": "Widget$BindSection",
+    "superClass": "object",
+    "enclosingType": "client.Widgets.Widget",
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "bindSection",
+        "type": "string",
+        "required": true,
+        "description": "specific bind section (mostly for form or specific controls)"
+      },
+      {
+        "name": "bindedReactions",
+        "type": "string[]",
+        "required": false,
+        "description": "list of handled reactions from binds"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.UITextureItem",
+    "abstract": true,
+    "typeName": "UITextureItem",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "singleTexture",
+        "type": "client.Widgets.UITexture",
+        "required": false,
+        "description": "Текстура целиком."
+      },
+      {
+        "name": "sourceFile",
+        "type": "client.commonDBTypes.ImageFileRef",
+        "required": false,
+        "readOnly": true,
+        "description": "Служебное поле с исходным файлом текстуры. Нужно для переэкспорта и переименования."
+      },
+      {
+        "name": "sourceFileCRC",
+        "type": "int",
+        "required": false,
+        "readOnly": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIWidgetSound",
+    "abstract": false,
+    "typeName": "UIWidgetSound",
+    "superClass": "client.Widgets.WidgetSoundBase",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "sound",
+        "type": "client.Sound.Sound2D",
+        "required": false,
+        "description": "Звук для элементов системы Widgets"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetTextStyle",
+    "abstract": false,
+    "typeName": "WidgetTextStyle",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Align",
+        "type": "client.Widgets.WidgetTextStyle$AlignY",
+        "required": false,
+        "description": "Vertical alignment"
+      },
+      {
+        "name": "blendEffect",
+        "type": "client.Widgets.BlendEffectType",
+        "required": false
+      },
+      {
+        "name": "ellipsis",
+        "type": "bool",
+        "required": false,
+        "description": "Show ellipsis ('...') if text was clipped)."
+      },
+      {
+        "name": "lineSpacing",
+        "type": "float",
+        "required": false,
+        "description": "Fixed line spacing. 0 - not fixed"
+      },
+      {
+        "name": "multiline",
+        "type": "bool",
+        "required": false,
+        "description": "True if text is multiline. CRAP: Not used for TextView yet (default true)."
+      },
+      {
+        "name": "showClippedLine",
+        "type": "bool",
+        "required": false,
+        "description": "Show clipped (by height) slice of line"
+      },
+      {
+        "name": "showClippedSymbol",
+        "type": "bool",
+        "required": false,
+        "description": "Show clipped (by width) slice of symbol"
+      },
+      {
+        "name": "wrapText",
+        "type": "bool",
+        "required": false,
+        "description": "Wrap text by width if need (can use CSS style 'wordwrap')"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetButtonVariant[]",
+    "abstract": true,
+    "typeName": "WidgetButtonVariant[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.WidgetButtonVariant",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetGlideScrollBar",
+    "abstract": false,
+    "typeName": "WidgetGlideScrollBar",
+    "superClass": "client.Widgets.WidgetScrollBar",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "slider",
+        "type": "client.Widgets.WidgetGlideSlider",
+        "required": false,
+        "description": "Кнопка перемещения ползунка вниз"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetsArrangement",
+    "abstract": false,
+    "typeName": "WidgetsArrangement",
+    "superClass": "java.lang.Enum",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [
+      "WIDGETS_ARRANGEMENT_T2B",
+      "WIDGETS_ARRANGEMENT_L2R",
+      "WIDGETS_ARRANGEMENT_B2T",
+      "WIDGETS_ARRANGEMENT_R2L"
+    ],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetScrollableContainer",
+    "abstract": false,
+    "typeName": "WidgetScrollableContainer",
+    "superClass": "client.Widgets.WidgetContainer",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetTextContainer",
+    "abstract": false,
+    "typeName": "WidgetTextContainer",
+    "superClass": "client.Widgets.WidgetContainer",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "defaultTag",
+        "type": "string",
+        "required": false,
+        "description": "Тег подстановки в шаблоне форматирования для WString. Если не задан, то нельзя добавлять WString"
+      },
+      {
+        "name": "formatFileRef",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false,
+        "description": "Шаблон форматирования для WString. Если не задан, то нельзя добавлять WString"
+      },
+      {
+        "name": "pickObjectsOnly",
+        "type": "bool",
+        "required": false,
+        "description": "Кликабельны только объекты в тексте и скролл-бар, но не сам контрол и его запчасти, включая текстовые элементы"
+      },
+      {
+        "name": "rotateOnLimit",
+        "type": "bool",
+        "required": false,
+        "description": "При превышении лимита элементов не вызывать ошибку а удалять первый/последний элемент (соответственно при добавлении в конец/начало)"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetControl3D$Reactions3D",
+    "abstract": false,
+    "typeName": "WidgetControl3D$Reactions3D",
+    "superClass": "object",
+    "enclosingType": "client.Widgets.WidgetControl3D",
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "leftMouseDblClick",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "leftMouseDown",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "leftMouseUp",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "pointingChanged",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rightMouseDblClick",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rightMouseDown",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "rightMouseUp",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "selfMousePosChanged",
+        "type": "string",
+        "required": false
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetEditBox",
+    "abstract": false,
+    "typeName": "WidgetEditBox",
+    "superClass": "client.Widgets.WidgetEditBase",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "scrollBar",
+        "type": "client.Widgets.WidgetGlideScrollBar",
+        "required": false,
+        "description": "Элемент для прокрутки содержимого"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetEditLine",
+    "abstract": false,
+    "typeName": "WidgetEditLine",
+    "superClass": "client.Widgets.WidgetEditBase",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "ReactionEnter",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "reactionDown",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "reactionUp",
+        "type": "string",
+        "required": false
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetDiscreteScrollBar",
+    "abstract": false,
+    "typeName": "WidgetDiscreteScrollBar",
+    "superClass": "client.Widgets.WidgetScrollBar",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "slider",
+        "type": "client.Widgets.WidgetDiscreteSlider",
+        "required": false,
+        "description": "Кнопка перемещения ползунка вниз"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetDiscreteSlider",
+    "abstract": false,
+    "typeName": "WidgetDiscreteSlider",
+    "superClass": "client.Widgets.WidgetSlider",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "stepsCount",
+        "type": "int",
+        "required": false,
+        "description": "Количество дискретных позиций"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetGlideSlider",
+    "abstract": false,
+    "typeName": "WidgetGlideSlider",
+    "superClass": "client.Widgets.WidgetSlider",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "discreteStep",
+        "type": "float",
+        "required": false,
+        "description": "Шаг дискетного перемещения"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetTextTaggedValue[]",
+    "abstract": true,
+    "typeName": "WidgetTextTaggedValue[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.WidgetTextTaggedValue",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UISoundResource[]",
+    "abstract": true,
+    "typeName": "UISoundResource[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.UIState.UISoundResource",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UIRelatedResourcesMergePolicy",
+    "abstract": false,
+    "typeName": "UIRelatedResourcesMergePolicy",
+    "superClass": "java.lang.Enum",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [
+      "APPEND_ONLY",
+      "APPEND_AND_REPLACE",
+      "DENY"
+    ],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetCssSelector",
+    "abstract": false,
+    "typeName": "WidgetCssSelector",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Comment",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "Items",
+        "type": "client.Widgets.WidgetCssSelectorItem[]",
+        "required": false
+      },
+      {
+        "name": "Name",
+        "type": "string",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UITextResource[]",
+    "abstract": true,
+    "typeName": "UITextResource[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.UIState.UITextResource",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UITextureResource[]",
+    "abstract": true,
+    "typeName": "UITextureResource[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.UIState.UITextureResource",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UIWidgetResource[]",
+    "abstract": true,
+    "typeName": "UIWidgetResource[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.UIState.UIWidgetResource",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerAnimatedTexture$TextureFrames[]",
+    "abstract": true,
+    "typeName": "WidgetLayerAnimatedTexture$TextureFrames[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.WidgetLayerAnimatedTexture$TextureFrames",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerTiledLayout",
+    "abstract": false,
+    "typeName": "WidgetLayerTiledLayout",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "BottomY",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "LeftX",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "MiddleX",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "MiddleY",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "RightX",
+        "type": "int",
+        "required": false
+      },
+      {
+        "name": "TopY",
+        "type": "int",
+        "required": false
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerTiledLayoutType",
+    "abstract": false,
+    "typeName": "WidgetLayerTiledLayoutType",
+    "superClass": "java.lang.Enum",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [
+      "WIDGET_LAYER_TILED_LAYOUT_TYPE_TILED",
+      "WIDGET_LAYER_TILED_LAYOUT_TYPE_SCALED"
+    ],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetAlign",
+    "abstract": false,
+    "typeName": "WidgetAlign",
+    "superClass": "java.lang.Enum",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [
+      "WIDGET_ALIGN_LOW",
+      "WIDGET_ALIGN_HIGH",
+      "WIDGET_ALIGN_CENTER",
+      "WIDGET_ALIGN_BOTH",
+      "WIDGET_ALIGN_LOW_ABS"
+    ],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetSizing",
+    "abstract": false,
+    "typeName": "WidgetSizing",
+    "superClass": "java.lang.Enum",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [
+      "WIDGET_SIZING_DEFAULT",
+      "WIDGET_SIZING_INTERNAL",
+      "WIDGET_SIZING_CHILDREN"
+    ],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.UITexture",
+    "abstract": false,
+    "typeName": "UITexture",
+    "superClass": "client.RenderCommon.Texture",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.commonDBTypes.ImageFileRef",
+    "abstract": false,
+    "typeName": "ImageFileRef",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "isAttribute": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.UITextureElement",
+    "abstract": false,
+    "typeName": "UITextureElement",
+    "superClass": "client.Widgets.UITextureItem",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Sound.Sound2D",
+    "abstract": false,
+    "typeName": "Sound2D",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "FMOD Sound Event(with group path)"
+      },
+      {
+        "name": "project",
+        "type": "client.Sound.FMODProject",
+        "required": true,
+        "description": "Reference to FMOD Project"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetTextStyle$AlignY",
+    "abstract": false,
+    "typeName": "WidgetTextStyle$AlignY",
+    "superClass": "java.lang.Enum",
+    "enclosingType": "client.Widgets.WidgetTextStyle",
+    "componentType": null,
+    "enum": [
+      "ALIGNY_DEFAULT",
+      "ALIGNY_TOP",
+      "ALIGNY_MIDDLE",
+      "ALIGNY_BOTTOM"
+    ],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetButtonVariant",
+    "abstract": false,
+    "typeName": "WidgetButtonVariant",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "LayerHighlight",
+        "type": "client.Widgets.WidgetLayer",
+        "required": false,
+        "description": "Текстура подсветки"
+      },
+      {
+        "name": "PushedOffset",
+        "type": "client.commonDBTypes.vec2",
+        "required": false
+      },
+      {
+        "name": "Reaction",
+        "type": "string",
+        "required": false,
+        "description": "Main reaction (for left mouse button down/up)"
+      },
+      {
+        "name": "ReactionOnUp",
+        "type": "bool",
+        "required": false
+      },
+      {
+        "name": "ReactionRightClick",
+        "type": "string",
+        "required": false,
+        "description": "Reaction for right mouse button down/up"
+      },
+      {
+        "name": "StateDisabled",
+        "type": "client.Widgets.WidgetButtonState",
+        "required": false
+      },
+      {
+        "name": "StateHighlighted",
+        "type": "client.Widgets.WidgetButtonState",
+        "required": false
+      },
+      {
+        "name": "StateNormal",
+        "type": "client.Widgets.WidgetButtonState",
+        "required": false
+      },
+      {
+        "name": "StatePushed",
+        "type": "client.Widgets.WidgetButtonState",
+        "required": false
+      },
+      {
+        "name": "StatePushedHighlighted",
+        "type": "client.Widgets.WidgetButtonState",
+        "required": false
+      },
+      {
+        "name": "TextFileRef",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false,
+        "description": "Текст кнопки без оформления"
+      },
+      {
+        "name": "reactionDblClick",
+        "type": "string",
+        "required": false,
+        "description": "Reaction for left mouse button double-click (if not ignored at all)"
+      },
+      {
+        "name": "reactionWheelClick",
+        "type": "string",
+        "required": false,
+        "description": "Reaction for wheel click"
+      },
+      {
+        "name": "soundOver",
+        "type": "client.Widgets.WidgetSoundBase",
+        "required": false,
+        "description": "Звук, воспроизводимый при наведении на кнопку"
+      },
+      {
+        "name": "soundPress",
+        "type": "client.Widgets.WidgetSoundBase",
+        "required": false,
+        "description": "Звук, воспроизводимый при нажатии на кнопку"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetTextTaggedValue",
+    "abstract": false,
+    "typeName": "WidgetTextTaggedValue",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Tag",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "TagValueFileRef",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UISoundResource",
+    "abstract": false,
+    "typeName": "UISoundResource",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "resource",
+        "type": "client.Sound.Sound2D",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetCssSelectorItem[]",
+    "abstract": true,
+    "typeName": "WidgetCssSelectorItem[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.WidgetCssSelectorItem",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.UIState.UITextResource",
+    "abstract": false,
+    "typeName": "UITextResource",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "resource",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UITextureResource",
+    "abstract": false,
+    "typeName": "UITextureResource",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "textureItem",
+        "type": "client.Widgets.UITextureItem",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.UIState.UIWidgetResource",
+    "abstract": false,
+    "typeName": "UIWidgetResource",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "widget",
+        "type": "client.Widgets.Widget",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerAnimatedTexture$TextureFrames",
+    "abstract": false,
+    "typeName": "WidgetLayerAnimatedTexture$TextureFrames",
+    "superClass": "object",
+    "enclosingType": "client.Widgets.WidgetLayerAnimatedTexture",
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "rects",
+        "type": "client.Widgets.WidgetLayerAnimatedTexture$FrameRect[]",
+        "required": false,
+        "description": "Кадры."
+      },
+      {
+        "name": "textureItem",
+        "type": "client.Widgets.UITextureItem",
+        "required": true,
+        "description": "Текстура."
+      }
+    ]
+  },
+  {
+    "rawName": "client.RenderCommon.Texture",
+    "abstract": false,
+    "typeName": "Texture",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "alphaTex",
+        "type": "bool",
+        "required": false,
+        "description": "Содержит ли текстура альфа-канал",
+        "readOnly": true
+      },
+      {
+        "name": "binaryFile",
+        "type": "client.commonDBTypes.FileRef",
+        "required": false,
+        "description": "Бинарный файл текстуры",
+        "readOnly": true
+      },
+      {
+        "name": "binaryFile2",
+        "type": "client.commonDBTypes.FileRef",
+        "required": false,
+        "description": "Дополнительный бинарный файл текстуры",
+        "readOnly": true
+      },
+      {
+        "name": "binaryFileSize",
+        "type": "int",
+        "required": false,
+        "readOnly": true,
+        "description": "Размер бинарного файла в байтах"
+      },
+      {
+        "name": "binaryFileSize2",
+        "type": "int",
+        "required": false,
+        "readOnly": true,
+        "description": "Размер дополнительного бинарного файла в байтах"
+      },
+      {
+        "name": "height",
+        "type": "int",
+        "required": true,
+        "description": "Высота экспортированной текстуры, приведённая к степени двух",
+        "readOnly": true
+      },
+      {
+        "name": "mipSW",
+        "type": "int",
+        "required": false,
+        "description": "Количество MIP для SW-сэмплинга; только DXT1",
+        "readOnly": true
+      },
+      {
+        "name": "mipsNumber",
+        "type": "int",
+        "required": true,
+        "description": "Количество MIP-уровней"
+      },
+      {
+        "name": "realHeight",
+        "type": "int",
+        "required": true,
+        "description": "Реальная высота экспортированной текстуры",
+        "readOnly": true
+      },
+      {
+        "name": "realWidth",
+        "type": "int",
+        "required": true,
+        "description": "Реальная ширина экспортированной текстуры",
+        "readOnly": true
+      },
+      {
+        "name": "sourceFile",
+        "type": "client.commonDBTypes.ImageFileRef",
+        "required": false,
+        "readOnly": true,
+        "description": "Исходный файл текстуры"
+      },
+      {
+        "name": "sourceFileCRC",
+        "type": "int",
+        "required": false,
+        "readOnly": true,
+        "description": "Контрольная сумма исходного файла текстуры"
+      },
+      {
+        "name": "type",
+        "type": "client.RenderCommon.TextureElementType",
+        "required": true,
+        "description": "Формат экспортированной текстуры"
+      },
+      {
+        "name": "width",
+        "type": "int",
+        "required": true,
+        "description": "Ширина экспортированной текстуры, приведённая к степени двух",
+        "readOnly": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.Sound.FMODProject",
+    "abstract": false,
+    "typeName": "FMODProject",
+    "superClass": "resourceDB.resources.Resource",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "eventsInfo",
+        "type": "client.Sound.FMODProject$EventInfo[]",
+        "required": false,
+        "readOnly": true
+      },
+      {
+        "name": "fmodBanks",
+        "type": "client.commonDBTypes.FileRef[]",
+        "required": false,
+        "description": "References to FMOD banks",
+        "readOnly": true
+      },
+      {
+        "name": "fmodProject",
+        "type": "client.commonDBTypes.FileRef",
+        "required": true,
+        "description": "References to FMOD project binary",
+        "readOnly": true
+      },
+      {
+        "name": "sourceFile",
+        "type": "client.commonDBTypes.FileRef",
+        "readOnly": true,
+        "required": true
+      },
+      {
+        "name": "sourceFileCRC",
+        "type": "int",
+        "readOnly": true,
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.commonDBTypes.vec2",
+    "abstract": false,
+    "typeName": "vec2",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "x",
+        "type": "float",
+        "required": false,
+        "isAttribute": true
+      },
+      {
+        "name": "y",
+        "type": "float",
+        "required": false,
+        "isAttribute": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetButtonState",
+    "abstract": false,
+    "typeName": "WidgetButtonState",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "FormatFileRef",
+        "type": "client.commonDBTypes.TextFileRef",
+        "required": false,
+        "description": "форматирование текста (стиль оформления, тег подстановки)"
+      },
+      {
+        "name": "LayerMain",
+        "type": "client.Widgets.WidgetLayer",
+        "required": false,
+        "description": "основная текстура"
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetCssSelectorItem",
+    "abstract": false,
+    "typeName": "WidgetCssSelectorItem",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "Key",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "required": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerAnimatedTexture$FrameRect[]",
+    "abstract": true,
+    "typeName": "WidgetLayerAnimatedTexture$FrameRect[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Widgets.WidgetLayerAnimatedTexture$FrameRect",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.commonDBTypes.FileRef",
+    "abstract": false,
+    "typeName": "FileRef",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "isAttribute": true
+      }
+    ]
+  },
+  {
+    "rawName": "client.RenderCommon.TextureElementType",
+    "abstract": false,
+    "typeName": "TextureElementType",
+    "superClass": "java.lang.Enum",
+    "enclosingType": null,
+    "componentType": null,
+    "enum": [
+      "DXT1",
+      "DXT3",
+      "DXT5",
+      "RGBA"
+    ],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Sound.FMODProject$EventInfo[]",
+    "abstract": true,
+    "typeName": "FMODProject$EventInfo[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.Sound.FMODProject$EventInfo",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.commonDBTypes.FileRef[]",
+    "abstract": true,
+    "typeName": "FileRef[]",
+    "superClass": "object",
+    "enclosingType": null,
+    "componentType": "client.commonDBTypes.FileRef",
+    "enum": [],
+    "resourceFields": []
+  },
+  {
+    "rawName": "client.Widgets.WidgetLayerAnimatedTexture$FrameRect",
+    "abstract": false,
+    "typeName": "WidgetLayerAnimatedTexture$FrameRect",
+    "superClass": "object",
+    "enclosingType": "client.Widgets.WidgetLayerAnimatedTexture",
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "centerOffsetX",
+        "type": "float",
+        "required": false,
+        "description": "Коррекция центра по горизонтали."
+      },
+      {
+        "name": "centerOffsetY",
+        "type": "float",
+        "required": false,
+        "description": "Коррекция центра по вертикали."
+      },
+      {
+        "name": "offsetX",
+        "type": "int",
+        "required": true,
+        "description": "Отступ по горизонтали."
+      },
+      {
+        "name": "offsetY",
+        "type": "int",
+        "required": true,
+        "description": "Отступ по вертикали."
+      },
+      {
+        "name": "sizeX",
+        "type": "int",
+        "required": true,
+        "description": "Размер по горизонтали."
+      },
+      {
+        "name": "sizeY",
+        "type": "int",
+        "required": true,
+        "description": "Размер по вертикали."
+      }
+    ]
+  },
+  {
+    "rawName": "client.Sound.FMODProject$EventInfo",
+    "abstract": false,
+    "typeName": "FMODProject$EventInfo",
+    "superClass": "object",
+    "enclosingType": "client.Sound.FMODProject",
+    "componentType": null,
+    "enum": [],
+    "resourceFields": [
+      {
+        "name": "bankNames",
+        "type": "string[]",
+        "required": true
+      },
+      {
+        "name": "eventName",
+        "type": "string",
+        "required": true
+      }
+    ]
+  }
+]
