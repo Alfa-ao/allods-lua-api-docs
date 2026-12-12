@@ -6,7 +6,13 @@ outline: deep
 
 Список изменений в игровом API.
 
-:::: success <Badge type="success" text="Release" /> <Badge type="success" text="03.12" />
+:::: success <Badge type="success" text="Release" /> <Badge type="success" text="12.12" />
+
+::: details Справочник
+
+- [UIAddon](/guides/ResourceSystem/UIAddon.md) - Все доступные ресурсы `ResourceSystem`.
+
+:::
 
 ::: details Новые / Изменённые страницы {open}
 
@@ -22,6 +28,8 @@ CoreScripts:
 Функции:
 
 - [auction.Open](/api/category/auction/function.auction.Open.md) - <Badge type="success" text="Добавлено" />
+- [auction.Close](/api/category/auction/function.auction.Close.md) - <Badge type="success" text="Добавлено [12.12]" />
+- [auction.GetCurrentState](/api/category/auction/function.auction.GetCurrentState.md) - <Badge type="success" text="Добавлено [12.12]" />
 - [avatar.GetCurrencies](/api/category/avatar/function.avatar.GetCurrencies.md)
 - [avatar.GetRegaliaList](/api/category/avatar/function.avatar.GetRegaliaList.md) - <Badge type="success" text="Добавлено" />
 - [avatar.GetWarriorCombatAdvantage](/api/category/avatar/function.avatar.GetWarriorCombatAdvantage.md) - <Badge type="info" text="Удалено" />
@@ -169,6 +177,7 @@ CoreScripts:
 
 События:
 
+- [EVENT_AUCTION_CHANGED](/api/events/events.EVENT_AUCTION_.md#event-auction-changed) - <Badge type="success" text="Добавлено [12.12]" />
 - [EVENT_AVATAR_WARRIOR_COMBAT_ADVANTAGE_CHANGED](/api/events/events.EVENT_AVATAR_.md#event-avatar-warrior-combat-advantage-changed) - <Badge type="info" text="Удалено" />
 - [EVENT_CHECKROOM_ITEM_ADDED](/api/events/events.EVENT_CHECKROOM_.md#event-checkroom-item-added)
 - [EVENT_DEVICE_](/api/events/events.EVENT_DEVICE_.md)

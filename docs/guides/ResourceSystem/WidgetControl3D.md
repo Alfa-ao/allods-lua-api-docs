@@ -1,74 +1,49 @@
 ---
 description: WidgetControl3D
 ---
-
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <WidgetControl3D>
-	<Name>SimpleName</Name><!-- Имя описателя. -->
-	<Priority>0</Priority><!-- number (integer) - Приоритет видимости окна. 
-	По умолчанию: 0 -->
-	<Children><!-- Опционально. Список подключаемых дочерних виджетов -->
-		<Item href="Panel.(WidgetPanel).xdb" />
-		<Item href="Panel2.(WidgetPanel).xdb" />
-	</Children>
-	<Placement><!-- Опционально. Параметры размера, позиции, масштаб -->
-		<QuantumScale>false</QuantumScale><!-- Опционально. 
-		boolean - скалировать ли виджет стипенчато при изменении размеров окна. 
-        Поскольку шрифты могут быть четкими только при отображении пиксель в пиксель, 
-            их размер можно менять только дискретно, по целым числам. 
-            Соответственно, для сохранения пропорций контролов последние также должны менять свои размеры дискретно. 
-        По умолчанию: false. -->
-		<sizingWidgets><!-- Опционально. 
-        Размер наибольшего из них будет влиять на размер родителя (используется в случае WIDGET_SIZING_CHILD). -->
-			<Item href="Panel.(WidgetPanel).xdb" />
-			<Item href="Panel2.(WidgetPanel).xdb" />
-		</sizingWidgets>
-		<X><!-- Пояснение https://alfa-ao.github.io/allods-lua-api-docs/api/types/WidgetPlacementLua -->
-			<Align>WIDGET_ALIGN_LOW</Align>
-			<Sizing>WIDGET_SIZING_DEFAULT</Sizing>
-			<Pos>0</Pos>
-			<HighPos>0</HighPos>
-			<Size>0</Size>
-		</X>
-		<Y>
-			<Align>WIDGET_ALIGN_LOW</Align>
-			<Sizing>WIDGET_SIZING_DEFAULT</Sizing>
-			<Pos>0</Pos>
-			<HighPos>0</HighPos>
-			<Size>0</Size>
-		</Y>
-	</Placement>
-    <Visible>true</Visible><!-- Опционально. Видимость виджета
-	По умолчанию: true -->
-	<Enabled>true</Enabled><!-- Опционально. Включение виджета.
-	По умолчанию: true -->
-	<TabOrder>0</TabOrder><!-- Опционально. Порядок обхода виджетов по нажатию клавиши Tab
-	По умолчанию: 0 -->
-	<TransparentInput>false</TransparentInput><!-- Опционально. 
-	Устанавливает, является ли виджет прозрачным для ввода.
-	По умолчанию: false -->
-    <PickChildrenOnly>false</PickChildrenOnly><!-- Опционально. 
-	Указывает, необходимо ли обрабатывать мышиные реакции только для дочерних виджетов, игнорируя сам виджет.
-	По умолчанию: false -->
-	<IgnoreDblClick>false</IgnoreDblClick><!-- Опционально. 
-	Устанавливает, будет ли игнорироваться двойное нажатие левой кнопоки мыши.
-	По умолчанию: false -->
-	<fade>1</fade><!-- Опционально. 
-	Степень прозрачности виджета в диапазоне от 0 до 1, где 1.0 означает полную непрозрачность.
-	По умолчанию: 1 -->
-	<Reactions3D><!-- Опционально. Мышиные реакции -->
-		<leftMouseDown>left_mouse_down</leftMouseDown><!-- Нажатие левой кнопки -->
-		<leftMouseUp>left_mouse_up</leftMouseUp><!-- Отпускание левой кнопки -->
-		<leftMouseDblClick>left_mouse_dbl_click</leftMouseDblClick><!-- Двойной клик левой кнопки -->
-        
-		<rightMouseDown>right_mouse_down</rightMouseDown><!-- Нажатие правой кнопки -->
-		<rightMouseUp>right_mouse_up</rightMouseUp><!-- Отпускание правой кнопки -->
-		<rightMouseDblClick>right_mouse_dbl_click</rightMouseDblClick><!-- Двойной клик правой кнопки -->
-        
-		<pointingChanged>pointing_changed</pointingChanged><!-- Уведомление о наведении курсора, смена наведения. -->
-		<selfMousePosChanged>self_mouse_pos_changed</selfMousePosChanged><!-- Изменение позиции курсора над самим контролом -->
-	</Reactions3D>
-	<sceneClearColor>true</sceneClearColor><!-- Опционально. Очистка. -->
+<!--@include: @/guides/ResourceSystem/segments/Name.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/Header.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/Priority.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/Children.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/WidgetLayer.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/UISingleTexture.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/WidgetPlacementXY.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/WidgetSoundBase.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/Visible.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/Enabled.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/TabOrder.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/TransparentInput.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/PickChildrenOnly.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/IgnoreDblClick.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/fade.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/clipContent.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/forceWheel.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/reactionOnPointing.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/reactionWheelDown.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/reactionWheelUp.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/bindSections.md#basic-usage-->
+    <Reactions3D><!-- Опционально. Reactions3D -->
+        <leftMouseDblClick></leftMouseDblClick><!-- Опционально. 
+        string - Двойной клик левой кнопки -->
+        <leftMouseDown></leftMouseDown><!-- Опционально. 
+        string - Нажатие левой кнопки -->
+        <leftMouseUp></leftMouseUp><!-- Опционально. 
+        string - Отпускание левой кнопки -->
+        <pointingChanged></pointingChanged><!-- Опционально. 
+        string - Уведомление о наведении курсора, смена наведения -->
+        <rightMouseDblClick></rightMouseDblClick><!-- Опционально. 
+        string - Двойной клик правой кнопки -->
+        <rightMouseDown></rightMouseDown><!-- Опционально. 
+        string - Нажатие правой кнопки -->
+        <rightMouseUp></rightMouseUp><!-- Опционально. 
+        string - Отпускание правой кнопки -->
+        <selfMousePosChanged></selfMousePosChanged><!-- Опционально. 
+        string - Изменение позиции курсора над самим контролом -->
+    </Reactions3D>
+    <sceneClearColor>false</sceneClearColor><!-- Опционально. 
+    boolean - use black (true) or transparent (false) background -->
 </WidgetControl3D>
 ```

@@ -47,6 +47,36 @@ common.RegisterEventHandler( OnAuctionBidResult, "EVENT_AUCTION_BID_RESULT" )
 
 ---
 
+## EVENT_AUCTION_CHANGED
+
+Состояние аукциона
+
+<Badge type="success" text="18.0.00.26" />
+
+### Описание
+
+```lua
+EVENT_AUCTION_CHANGED
+```
+
+Событие приходит при изменении состояния аукциона.
+
+### Список параметров
+
+- **`isAvailable`** `(boolean)` - `true`, если можно открыть какой-нибудь аукцион (есть активное взаимодействие с аукционером).
+
+- **`isOpen`** `(boolean)` - `true`, если в данный момент открыт какой-либо аукцион.
+
+- **`id`** `(AuctionId|nil)` - Индентификатор ресурса текущего открытого аукциона, если имеется.
+
+### Смотрите также
+
+- [auction.Open](/api/category/auction/function.auction.Open.md)
+- [auction.Close](/api/category/auction/function.auction.Close.md)
+- [auction.GetCurrentState](/api/category/auction/function.auction.GetCurrentState.md)
+
+---
+
 ## EVENT_AUCTION_CREATION_RESULT
 
 Передает результат создания аукционного лота.

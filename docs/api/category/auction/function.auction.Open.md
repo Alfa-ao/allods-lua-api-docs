@@ -14,7 +14,7 @@ description: Открывает аукцион.
 auction.Open( auctionId: AuctionId )
 ```
 
-Функция требует активного взаимодействия с аукционером, предоставляющим доступ к данному аукциону.
+Функция требует активного взаимодействия с аукционером, предоставляющим доступ к данному аукциону. При изменении состояния аукциона приходит событие `EVENT_AUCTION_CHANGED`.
 
 ## Список параметров
 
@@ -42,3 +42,6 @@ end
 ## Смотрите также
 
 - [avatar.GetInteractorInfo](/api/category/avatar/function.avatar.GetInteractorInfo.md)
+- [auction.Close](/api/category/auction/function.auction.Close.md)
+- [auction.GetCurrentState](/api/category/auction/function.auction.GetCurrentState.md)
+- [EVENT_AUCTION_CHANGED](/api/events/events.EVENT_AUCTION_.md#event-auction-changed)

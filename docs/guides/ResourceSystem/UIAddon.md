@@ -1,72 +1,71 @@
 ---
 description: UIAddon
 ---
-
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
-<UIAddon><!-- Манифест описатель аддона -->
-	<Name>MyFirstAddon</Name><!-- Имя аддона. Должен совпадать с имененем папки -->
-	<AutoStart>false</AutoStart><!-- Опционально. boolean - Автоматический запуск аддона 
-    Важно! - Для пользовательских всегда false.
-	По умолчанию: false -->
-	<userAddonInfo>
-		<name href="AddonName.txt" /><!-- Ссылка на локальный файл с кодировкой "UTF-16 LE".
-		Содержит имя аддона для отображения в меню дополнений -->
-        <description href="AddonDescription.txt" /><!-- Ссылка на локальный файл с кодировкой "UTF-16 LE".
-		Содержит описание аддона для отображения в меню дополнений -->
-		<license href="LICENSE" /><!-- Опционально. Ссылка на локальный файл лицензии -->
-		<sourceLink href="" /><!-- Опционально. Ссылка на репозиторий -->
-		<supportLink href="" /><!-- Опционально. Ссылка на страницу техподдержки -->
-		<author>Author</author><!-- Опционально. Имя автора аддона -->
-		<version>1.0.0</version><!-- Опционально. Версия аддона -->
-		<apiVersion>18000000</apiVersion><!-- Опционально. number (int32_t) - Версия API аддона.
-		По умолчанию: -1 -->
-		<buildTime>0</buildTime><!-- Опционально. Unix‑время (timestamp).
-		По умолчанию: 0 -->
-		<useCommonScripts>false</useCommonScripts><!-- Опционально. 
-		boolean - Использование системных CoreScripts.
-		По умолчанию: false -->
-	</userAddonInfo>
-	<ScriptFileRefs><!-- Список последовательно подключаемых скриптов -->
-		<Item href="/Mods/SampleCommon/CoreScripts/AddonBase.lua" />
-		<Item href="Scripts/Main.lua" />
-	</ScriptFileRefs>
-	<Form href="Widgets/Main.(WidgetForm).xdb" /><!-- Опционально.
-	Ссылка на форму описателя аддона для реализации GUI. -->
-    <textsGroups><!-- Опционально. Группа текстовых описателей -->
+<UIAddon>
+    <AutoStart>false</AutoStart><!-- Опционально. 
+    boolean - Автоматически запускать аддон, игнорируется для пользовательских аддонов -->
+    <Form href="WidgetForm.(WidgetForm).xdb" /><!-- Опционально. 
+    WidgetForm - Форма аддона для реализации GUI. -->
+    <Name>SimpleName</Name><!-- Обязательно. 
+    string - Системное имя аддона, обязано быть уникальным в рамках стейта. -->
+    <userAddonInfo><!-- Опционально. 
+    UserAddonInfo - Дополнительная информация о пользовательском аддоне, 
+    игнорируется во встроенных аддонах -->
+        <apiVersion>-1</apiVersion><!-- Опционально. 
+        number (integer) - Совместимая версия API аддона
+        По умолчанию: -1 -->
+        <author>Author</author><!-- Опционально. string - Автор аддона -->
+        <buildTime>0</buildTime><!-- Опционально. 
+        number (int64) - Время сборки аддона -->
+        <description href="AddonDescription.txt" /><!-- Опционально. 
+        TextFileRef - Описание аддона -->
+        <license href="" /><!-- Опционально. TextFileRef - Лицензия аддона -->
+        <name href="AddonName.txt" /><!-- Опционально. TextFileRef - Название аддона -->
+        <sourceLink href="" /><!-- Опционально. TextFileRef - Источник аддона -->
+        <supportLink href="" /><!-- Опционально. TextFileRef - Ссылка на поддержку аддона -->
+        <useCommonScripts>false</useCommonScripts><!-- Опционально. 
+        boolean - Загружать CoreScriptsUserMods -->
+        <version>1.0.0</version><!-- Опционально. string - Версия аддона -->
+    </userAddonInfo>
+    <ScriptFileRefs><!-- Обязательно. 
+    LuaFileRef[] - Список скриптов аддона, загружаются в указанном порядке -->
+        <Item href="/Mods/SampleCommon/CoreScripts/AddonBase.lua" />
+        <Item href="Scripts/Main.lua" />
+    </ScriptFileRefs>
+    <soundsGroups><!-- Опционально. UIRelatedSoundsGroup[] - Связанные звуковые группы -->
         <Item>
-            <groupName>rus</groupName>
-            <texts href="Texts/lang/rus/Locale.(UIRelatedTexts).xdb" />
+            <groupName>common</groupName><!-- Обязательно. string-->
+            <sounds href="UIRelatedSounds.(UIRelatedSounds).xdb" /><!-- Обязательно. 
+            UIRelatedSounds -->
         </Item>
+    </soundsGroups>
+    <styleSheets><!-- Опционально. WidgetCss[] - Селекторы (стилизация) -->
+        <Item href="WidgetCss.(WidgetCss).xdb" />
+    </styleSheets>
+    <textsGroups><!-- Опционально. 
+    UIRelatedTextsGroup[] - Связанные текстовые группы -->
         <Item>
-            <groupName>eng</groupName>
-            <texts href="Texts/lang/eng/Locale.(UIRelatedTexts).xdb" />
-        </Item>
-        <Item>
-            <groupName>common</groupName>
-            <texts href="Texts/template/Locale.(UIRelatedTexts).xdb" />
+            <groupName>common</groupName><!-- Обязательно. string -->
+            <texts href="UIRelatedTexts.(UIRelatedTexts).xdb" /><!-- Обязательно. 
+            UIRelatedTexts -->
         </Item>
     </textsGroups>
-	<texturesGroups><!-- Опционально. Группа текстурных описателей -->
-		<Item>
-			<groupName>common</groupName>
-			<textures href="Textures/Textures.(UIRelatedTextures).xdb"/>
-		</Item>
-	</texturesGroups>
-	<widgetGroups><!-- Опционально. Группа виджетов описателей -->
-		<Item>
-			<groupName>common</groupName>
-			<widgets href="Widgets/Templates.(UIRelatedWidgets).xdb" />
-		</Item>
-	</widgetGroups>
-	<soundsGroups><!-- Опционально. Группа звуковых описателей -->
-		<Item>
-			<groupName>common</groupName>
-			<sounds href="Sounds/Sounds.(UIRelatedSounds).xdb" />
-		</Item>
-	</soundsGroups>
-	<styleSheets><!-- Опционально. Селекторы (стилизация) -->
-        <Item href="Widgets/Styles.(WidgetCss).xdb" />
-    </styleSheets>
+    <texturesGroups><!-- Опционально. 
+    UIRelatedTexturesGroup[] - Связанные текстурные группы -->
+        <Item>
+            <groupName>common</groupName><!-- Обязательно. string -->
+            <textures href="UIRelatedTextures.(UIRelatedTextures).xdb" /><!-- Обязательно. 
+            UIRelatedTextures -->
+        </Item>
+    </texturesGroups>
+    <widgetGroups><!-- Опционально. UIRelatedWidgetsGroup[] - Связанные группы виджетов -->
+        <Item>
+            <groupName>common</groupName><!-- Обязательно. string -->
+            <widgets href="UIRelatedWidgets.(UIRelatedWidgets).xdb" /><!-- Обязательно. 
+            UIRelatedWidgets -->
+        </Item>
+    </widgetGroups>
 </UIAddon>
 ```

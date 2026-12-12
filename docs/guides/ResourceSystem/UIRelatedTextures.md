@@ -1,19 +1,18 @@
 ---
 description: UIRelatedTextures
 ---
-
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <UIRelatedTextures>
-	<Items>
-		<Item>
-			<name>Button1</name>
-			<textureItem href="Button1.(UISingleTexture).xdb" />
-		</Item>
-		<Item>
-			<name>Button2</name>
-			<textureItem href="Button2.(UISingleTexture).xdb" />
-		</Item>
-	</Items>
+    <Items><!-- Обязательно. UITextureResource[] -->
+        <Item>
+            <name>Button1</name><!-- Обязательно. string -->
+            <textureItem href="UISingleTexture.(UISingleTexture).xdb" /><!-- Обязательно. UITextureItem -->
+        </Item>
+    </Items>
+    <mergePolicy>APPEND_ONLY</mergePolicy><!-- Опционально. 
+    enum UIRelatedResourcesMergePolicy - Политика мержа ресурсов при наличии в аддоне 
+    более одной группы с одинаковым именем. 
+    Значения: APPEND_ONLY, APPEND_AND_REPLACE, DENY. -->
 </UIRelatedTextures>
 ```
