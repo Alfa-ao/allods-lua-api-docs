@@ -27,23 +27,23 @@ description: WidgetControl3D
 <!--@include: @/guides/ResourceSystem/segments/bindSections.md#basic-usage-->
     <Reactions3D><!-- Опционально. Reactions3D -->
         <leftMouseDblClick></leftMouseDblClick><!-- Опционально. 
-        string - Двойной клик левой кнопки -->
+            string - Двойной клик левой кнопки -->
         <leftMouseDown></leftMouseDown><!-- Опционально. 
-        string - Нажатие левой кнопки -->
+            string - Нажатие левой кнопки -->
         <leftMouseUp></leftMouseUp><!-- Опционально. 
-        string - Отпускание левой кнопки -->
+            string - Отпускание левой кнопки -->
         <pointingChanged></pointingChanged><!-- Опционально. 
-        string - Уведомление о наведении курсора, смена наведения -->
+            string - Уведомление о наведении курсора, смена наведения -->
         <rightMouseDblClick></rightMouseDblClick><!-- Опционально. 
-        string - Двойной клик правой кнопки -->
+            string - Двойной клик правой кнопки -->
         <rightMouseDown></rightMouseDown><!-- Опционально. 
-        string - Нажатие правой кнопки -->
+            string - Нажатие правой кнопки -->
         <rightMouseUp></rightMouseUp><!-- Опционально. 
-        string - Отпускание правой кнопки -->
+            string - Отпускание правой кнопки -->
         <selfMousePosChanged></selfMousePosChanged><!-- Опционально. 
-        string - Изменение позиции курсора над самим контролом -->
+            string - Изменение позиции курсора над самим контролом -->
     </Reactions3D>
     <sceneClearColor>false</sceneClearColor><!-- Опционально. 
-    boolean - use black (true) or transparent (false) background -->
+        boolean - use black (true) or transparent (false) background -->
 </WidgetControl3D>
 ```

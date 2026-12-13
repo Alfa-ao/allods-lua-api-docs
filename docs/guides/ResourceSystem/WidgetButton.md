@@ -30,7 +30,7 @@ description: WidgetButton
 <!--@include: @/guides/ResourceSystem/segments/TextTag.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/WidgetButtonVariant.md#basic-usage-->
     <useDefaultSounds>true</useDefaultSounds><!-- Опционально. 
-    boolean - Разрешает использовать звуки по умолчанию при нажатии или отпускании кнопки
-	По умолчанию: true -->
+        boolean - Разрешает использовать звуки по умолчанию при нажатии или отпускании кнопки
+        По умолчанию: true -->
 </WidgetButton>
 ```

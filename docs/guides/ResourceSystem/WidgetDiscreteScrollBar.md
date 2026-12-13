@@ -26,10 +26,10 @@ description: WidgetDiscreteScrollBar
 <!--@include: @/guides/ResourceSystem/segments/reactionWheelUp.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/bindSections.md#basic-usage-->
     <decButton href="WidgetButton.(WidgetButton).xdb" /><!-- Опционально. 
-    WidgetButton - Кнопка перемещения ползунка вначало -->
+        WidgetButton - Кнопка перемещения ползунка вначало -->
     <incButton href="WidgetButton.(WidgetButton).xdb" /><!-- Опционально. 
-    WidgetButton - Кнопка перемещения ползунка вниз -->
+        WidgetButton - Кнопка перемещения ползунка вниз -->
     <slider href="WidgetDiscreteSlider.(WidgetDiscreteSlider).xdb" /><!-- Опционально. 
-    WidgetDiscreteSlider - Кнопка перемещения ползунка -->
+        WidgetDiscreteSlider - Кнопка перемещения ползунка -->
 </WidgetDiscreteScrollBar>
 ```

@@ -25,19 +25,12 @@ description: WidgetDiscreteSlider
 <!--@include: @/guides/ResourceSystem/segments/reactionWheelDown.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/reactionWheelUp.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/bindSections.md#basic-usage-->
-    <moveArrangement>WIDGETS_ARRANGEMENT_T2B</moveArrangement><!-- Опционально. 
-    enum WidgetsArrangement - Направления перемещения.
-    По умолчанию: WIDGETS_ARRANGEMENT_T2B
-    Значения:
-        WIDGETS_ARRANGEMENT_T2B - сверху вниз
-        WIDGETS_ARRANGEMENT_L2R - слева направо
-        WIDGETS_ARRANGEMENT_B2T - снизу вверх
-        WIDGETS_ARRANGEMENT_R2L - справа налево -->
+<!--@include: @/guides/ResourceSystem/segments/WidgetsArrangement.md#moveArrangement-->
     <reactionChanged></reactionChanged><!-- Опционально. 
-    string - Реакция на изменение положение ползунка (исключая прямое задание его позиции) -->
+        string - Реакция на изменение положение ползунка (исключая прямое задание его позиции) -->
     <sliderButton href="WidgetButton.(WidgetButton).xdb" /><!-- Опционально. 
-    WidgetButton - Ползунок -->
+        WidgetButton - Ползунок -->
     <stepsCount>0</stepsCount><!-- Опционально. 
-    number (integer) - Количество дискретных позиций -->
+        number (integer) - Количество дискретных позиций -->
 </WidgetDiscreteSlider>
 ```

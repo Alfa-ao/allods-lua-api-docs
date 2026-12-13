@@ -6,9 +6,9 @@ description: UIWidgetSound
 <UIWidgetSound>
     <sound><!-- Опционально. Sound2D - Звук для элементов системы Widgets -->
         <name></name><!-- Обязательно. 
-        string - FMOD Sound Event(with group path) -->
+            string - FMOD Sound Event(with group path) -->
         <project href="FMODProject.(FMODProject).xdb" /><!-- Обязательно. 
-        FMODProject - Reference to FMOD Project -->
+            FMODProject - Reference to FMOD Project -->
     </sound>
 </UIWidgetSound>
 ```

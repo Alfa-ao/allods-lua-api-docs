@@ -1,5 +1,7 @@
 ```xml
 <!-- #region basic-usage -->
-    <IgnoreDblClick>false</IgnoreDblClick><!-- Опционально. boolean - ignore double-click for widget itself and it's children -->
+    <IgnoreDblClick>false</IgnoreDblClick><!-- Опционально. 
+        boolean - будет ли игнорироваться двойное нажатие левой кнопоки мыши.
+        По умолчанию: false -->
 <!-- #endregion basic-usage -->
 ```

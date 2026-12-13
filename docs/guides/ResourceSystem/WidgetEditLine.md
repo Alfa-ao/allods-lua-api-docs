@@ -25,44 +25,49 @@ description: WidgetEditLine
 <!--@include: @/guides/ResourceSystem/segments/reactionWheelDown.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/reactionWheelUp.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/bindSections.md#basic-usage-->
-
 <!--@include: @/guides/ResourceSystem/segments/WidgetTextStyle.md#basic-usage-->
     <Cursor1Layer href="WidgetLayerSimpleTexture.(WidgetLayerSimpleTexture).xdb" /><!-- Обязательно. 
-    WidgetLayer - Слой для показа курсора в состоянии 1 -->
+        WidgetLayer - Слой для показа курсора в состоянии 1 -->
     <Cursor2Layer href="WidgetLayerSimpleTexture.(WidgetLayerSimpleTexture).xdb" /><!-- Обязательно. 
-    WidgetLayer - Слой для показа курсора в состоянии 2 -->
+        WidgetLayer - Слой для показа курсора в состоянии 2 -->
     <CursorChangeTimeMs>500</CursorChangeTimeMs><!-- Опционально. 
-    number (integer) - время переключения состояний курсора в миллисекундах. 
-    По умолчанию: 500 -->
-    <CursorWidth>2</CursorWidth><!-- Опционально. number (integer) - ширина курсора. 
-    По умолчанию: 2 -->
-    <ReactionChanged></ReactionChanged><!-- Опционально. string - в поле ввода изменилось значение -->
+        number (integer) - время переключения состояний курсора в миллисекундах. 
+        По умолчанию: 500 -->
+    <CursorWidth>2</CursorWidth><!-- Опционально. 
+        number (integer) - ширина курсора. 
+        По умолчанию: 2 -->
+    <ReactionChanged></ReactionChanged><!-- Опционально. 
+        string - в поле ввода изменилось значение -->
     <ReactionEsc></ReactionEsc><!-- Опционально. string - нажатие Esc -->
     <canPaste>true</canPaste><!-- Опционально. boolean - Можно ли вставлять из буфера обмена. 
-    По умолчанию: true -->
+        По умолчанию: true -->
     <filterAlias></filterAlias><!-- Опционально. 
-    string - название фильтра разрешающего только буквы, перечисленные в нём. 
-    Значения: "RUSSIAN", "NUMBERS", "INTEGER". -->
+        string - название фильтра разрешающего только буквы, перечисленные в нём. 
+        Значения: "RUSSIAN", "NUMBERS", "INTEGER". -->
     <globalClassName></globalClassName><!-- Обязательно. 
-    string - Стиль оформления основного текста (один из Name в WidgetCss) -->
+        string - Стиль оформления основного текста (один из Name в WidgetCss) -->
     <maxSymbolsCount>-1</maxSymbolsCount><!-- Опционально. 
-    number (integer) - максимальное количество символов в строке. 
-    По умолчанию: -1 - количество не ограниченно -->
+        number (integer) - максимальное количество символов в строке. 
+        По умолчанию: -1 - количество не ограниченно -->
     <placeholder href="WidgetPanel.(WidgetPanel).xdb" /><!-- Опционально. 
-    Widget - Заменяющий текст -->
+        Widget - Заменяющий текст -->
     <reactionCapsLock>reaction_caps_lock</reactionCapsLock><!-- Опционально. 
-    string - реакция на смену состояния клавиши Caps Lock 
-    (поле реакции active состояние CapsLock (true - включен, false - выключен) ) -->
+        string - реакция на смену состояния клавиши Caps Lock 
+            (поле реакции active состояние CapsLock (true - включен, false - выключен) ) -->
     <reactionFocusChanged></reactionFocusChanged><!-- Опционально. 
-    string - изменился фокус (поле реакции active = true - появился, false - исчез) -->
+        string - изменился фокус (поле реакции active = true - появился, false - исчез) -->
     <reactionPaste></reactionPaste><!-- Опционально. 
-    string - был вставлен текст, в случае canPaste == false можно оповестить о невозможности вставки текста -->
+        string - был вставлен текст, 
+            в случае canPaste == false можно оповестить о невозможности вставки текста -->
     <selectionClassName></selectionClassName><!-- Обязательно. 
-    string - Стиль оформления текста выделения (один из Name в WidgetCss) -->
+        string - Стиль оформления текста выделения (один из Name в WidgetCss) -->
     <selectionLayer href="WidgetLayerSimpleTexture.(WidgetLayerSimpleTexture).xdb" /><!-- Обязательно. 
-    WidgetLayer - Слой для отрисовки подложки выделения -->
-    <ReactionEnter></ReactionEnter><!-- Опционально. string -->
-    <reactionDown></reactionDown><!-- Опционально. string -->
-    <reactionUp></reactionUp><!-- Опционально. string -->
+        WidgetLayer - Слой для отрисовки подложки выделения -->
+    <ReactionEnter></ReactionEnter><!-- Опционально. string - нажатие Enter -->
+    <reactionDown></reactionDown><!-- Опционально. string - нажата клавиша на клавиатуре -->
+    <reactionUp></reactionUp><!-- Опционально. string - отпущена клавиша на клавиатуре -->
+    <isPassword>false</isPassword><!-- Опционально. (HELP)
+        boolean - если true, то в строке ввода находится секретная информация и текст выводится в виде звездочек. 
+        По умолчанию: false -->
 </WidgetEditLine>
 ```

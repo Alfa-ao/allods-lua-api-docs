@@ -26,10 +26,10 @@ description: WidgetGlideScrollBar
 <!--@include: @/guides/ResourceSystem/segments/reactionWheelUp.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/bindSections.md#basic-usage-->
     <decButton href="WidgetButton.(WidgetButton).xdb" /><!-- Опционально. 
-    WidgetButton - Кнопка перемещения ползунка вначало -->
+        WidgetButton - Кнопка перемещения ползунка вначало -->
     <incButton href="WidgetButton.(WidgetButton).xdb" /><!-- Опционально. 
-    WidgetButton - Кнопка перемещения ползунка вниз -->
+        WidgetButton - Кнопка перемещения ползунка вниз -->
     <slider href="WidgetGlideSlider.(WidgetGlideSlider).xdb" /><!-- Опционально. 
-    WidgetGlideSlider - Кнопка перемещения ползунка вниз -->
+        WidgetGlideSlider - Кнопка перемещения ползунка вниз -->
 </WidgetGlideScrollBar>
 ```
