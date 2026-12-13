@@ -25,7 +25,7 @@ description: WidgetGlideSlider
 <!--@include: @/guides/ResourceSystem/segments/reactionWheelDown.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/reactionWheelUp.md#basic-usage-->
 <!--@include: @/guides/ResourceSystem/segments/bindSections.md#basic-usage-->
-<!--@include: @/guides/ResourceSystem/segments/WidgetsArrangement.md#basic-usage-->
+<!--@include: @/guides/ResourceSystem/segments/WidgetsArrangement.md#moveArrangement-->
     <reactionChanged></reactionChanged><!-- Опционально. 
         string - Реакция на изменение положение ползунка (исключая прямое задание его позиции) -->
     <sliderButton href="WidgetButton.(WidgetButton).xdb" /><!-- Опционально. 
