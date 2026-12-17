@@ -17,7 +17,7 @@ description: Группа типов, являющихся идентифика�
 
 - [ResourceId:GetPath](/api/category/ResourceId/method.GetPath.md) - возвращает путь к ресурсу.
 
-- [ResourceId:GetInstanceId](/api/category/ResourceId/method.GetInstanceId.md) - возвращает уникальный идентификатор ресурса. `УСТАРЕЛО` `ligth userdata` для ресурса.
+- [ResourceId:GetInstanceId](/api/category/ResourceId/method.GetInstanceId.md) - возвращает уникальный идентификатор ресурса. `УСТАРЕЛО` `ligth userdata` для ресурса. (HELP)
 
 - [ResourceId:IsEqual](/api/category/ResourceId/method.IsEqual.md) - выполняет сравнение идентификаторов.
 
