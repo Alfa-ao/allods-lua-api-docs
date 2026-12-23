@@ -6,15 +6,17 @@ outline: deep
 
 Список изменений в игровом API.
 
-:::: success <Badge type="success" text="Release" /> <Badge type="success" text="12.12" />
+:::: success <Badge type="success" text="Release" />
 
-::: details Справочник
+::: details Справочник [24.12]
 
 - [UIAddon](/guides/ResourceSystem/UIAddon.md) - Все доступные ресурсы `ResourceSystem`.
+- [avatar.GetContextActions](/api/category/avatar/function.avatar.GetContextActions.md) - Недостающая функция. <Badge type="success" text="Добавлено [24.12]" />
+- [WString](/api/types/WString.md) - Дополнительное объяснение. <Badge type="warning" text="Изменено [24.12]" />
 
 :::
 
-::: details Новые / Изменённые страницы {open}
+::: details Новые / Изменённые страницы [12.12] {open}
 
 ---
 
