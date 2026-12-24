@@ -601,6 +601,10 @@ export default [
                                 link: "/api/category/avatar/function.avatar.GetContextActionInfo"
                             },
                             {
+                                text: "GetContextActions",
+                                link: "/api/category/avatar/function.avatar.GetContextActions"
+                            },
+                            {
                                 text: "GetContextActionShortInfo",
                                 link: "/api/category/avatar/function.avatar.GetContextActionShortInfo"
                             },
@@ -9555,10 +9559,6 @@ export default [
             {
                 text: "Portraits",
                 link: "/articles/Portraits"
-            },
-            {
-                text: "WidgetTextStyle",
-                link: "/articles/WidgetTextStyle"
             }
         ]
     },

@@ -4,7 +4,6 @@
         "module": "ESNext",
         "moduleResolution": "Bundler",
         "strict": true,
-        "esModuleInterop": true,
         "skipLibCheck": true,
         "paths": { // vitepress генераторы Markdown не робят с этим:
             "@/*": ["./*"],
